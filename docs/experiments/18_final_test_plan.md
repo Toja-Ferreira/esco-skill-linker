@@ -12,9 +12,10 @@ changed analysis.
 **Criteria**, fixed now:
 1. **At least 6** public University of Aveiro course-unit pages, read in English on the
    university's own site.
-2. **None from the dev courses' degrees**, and none of the 6 dev course units themselves. The dev
-   courses' degrees are not recorded in this repository. Before choosing any test page, look up
-   each of the 6 dev units on the UA site and record its degree(s) in §6.
+2. **None from the dev courses' degrees**, and none of the 6 dev course units themselves. The
+   dev courses' URLs and degrees are not recorded in this repository, in esco-course-agent or in
+   either git history (checked 26 Nov). Before choosing any test page, look up each of the 6 dev
+   units on the UA site and record its URL and degree(s) in §6.
 3. **At least 4 departments** (or schools) among the test pages.
 4. **A mix of page types:** at least 2 outcome-heavy pages (most lines are learning outcomes) and
    at least 2 contents-heavy pages (most lines are topic lists). The page type is judged from the
@@ -79,15 +80,15 @@ unchanged except for the course decision. Same sheet format as the dev uniform r
 except for the course decision. Same chunks, the same `check-gemini`, and a fresh chat per
 chunk. Record the model on offer. If the choice is again only "Auto", record that.
 
-**Human check (40 rows).** Sampled the same way as dev, after the Claude labels exist and before
+**Human check (60 rows).** Sampled exactly as on dev, with the same split, after the Claude labels exist and before
 you see any label, score or Gemini answer:
 
 | category | rows | how |
 |---|---:|---|
-| disagreement | 20 | rows in exactly one of the 4B profile's and the tool's top 3; round-robin over the courses; 3 from the 4B side for every 2 from the tool side, as on dev |
-| 4B rank 1 | 6 | the 4B profile's rank-1 items that the current linker's top 3 lacks |
-| Claude-wrong | 6 | one-sided items Claude labelled wrong: 3 from the tool's top 3, 3 from the 4B profile's; round-robin over the courses |
-| random | 8 | uniform over all rows |
+| disagreement | 30 | rows in exactly one of the 4B profile's and the tool's top 3; spread evenly over the courses (round-robin); 3 from the 4B side for every 2 from the tool side, as on dev |
+| 4B rank 1 | 10 | the 4B profile's rank-1 items that the current linker's top 3 lacks |
+| Claude-wrong | 10 | one-sided items Claude labelled wrong: 5 from the tool's top 3, 5 from the 4B profile's; round-robin over the courses |
+| random | 10 | uniform over all rows |
 
 Shown to you as on dev: course, line, skill and definition only, shuffled. You label with
 `python -m experiments.18_course_lines label`. Categories and sources stay in a separate answers
@@ -124,16 +125,17 @@ worse than on dev, or the tool wins.
 
 ## 6. Records (filled in before any system runs)
 
-Dev courses' degrees (looked up on the UA site):
+Dev courses' URLs and degrees. To look up on the UA site: no URL for them is recorded anywhere
+in either repository, so they could not be fetched.
 
-| dev course | degree(s) |
-|---|---|
-| industrial electronics | |
-| maths and statistics | |
-| molecular and cell biology labs | |
-| plurilingual and intercultural education | |
-| programming fundamentals | |
-| tourism economics | |
+| dev course (file in `data/courses/text/`) | URL | degree(s) |
+|---|---|---|
+| industrial electronics (`industrial-electronics.json`) | | |
+| maths and statistics (`maths-and-statistics.json`) | | |
+| molecular and cell biology labs (`molecular-cell-biology-labs.json`) | | |
+| plurilingual and intercultural education (`plurilingual-intercultural-education.json`) | | |
+| programming fundamentals (`programming-fundamentals.json`) | | |
+| tourism economics (`tourism-economics.json`, Portuguese title "Introdução à Economia do Turismo") | | |
 
 Test pages:
 

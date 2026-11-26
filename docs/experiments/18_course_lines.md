@@ -22,7 +22,8 @@ second condition: whatever is chosen must not lose on the repository's occupatio
 - **123 lines.** The tool splits each page into lines itself and marks some lines as noise. The
   123 lines it keeps are the units scored. Its top 5 per line are stored in
   `data/courses/esco-tool/`, run in English with Top K 15.
-- **The same 123 lines were also used for diagnosis** (Phase 0) before the configurations were
+- **The same 123 lines were also used for diagnosis** (Phase 0,
+  [`experiments/18_phase0/`](../../experiments/18_phase0/)) before the configurations were
   chosen. Nothing here is held out.
 - Each system's top 3 per line is labelled right / borderline / wrong for that line. All
   labelled rows are in `data/courses/2026-11-26_course_lines_eval.csv`: 1,713 distinct
@@ -30,27 +31,47 @@ second condition: whatever is chosen must not lose on the repository's occupatio
 
 ## Phase 0: what the diagnosis found
 
-The diagnostic runs were interactive and their outputs were not committed. Below are their
-conclusions and the committed evidence that bears on each one.
+The original scratch diagnostics are in [`experiments/18_phase0/`](../../experiments/18_phase0/):
+- `diag.py` and its output `diag.csv`: every scored line, both systems' top 3 with both raters'
+  verdicts, and each item's rank in our runs;
+- `probe2.py`: a first probe of name-level fusion.
 
-1. **Skill groups.** The tool often returns ESCO skill groups and ISCED-F fields ("travel,
-   tourism and leisure", "programming", "languages") rather than skills. These are broader than
-   any single skill. So the primary metric **excludes skill groups**: the tool's top 3 is its
-   first 3 distinct non-group concepts from its top 5, and our variants run with the groups
-   flag off. Every result is also reported with groups. (The esco-course-agent audit,
-   `results/2026-11-26_comparison_audit.md` in that repository, counts 22 tool labels that
-   resolve to no English ESCO skill.)
-2. **The problem is ordering, not recall.** The linker's first stage already holds good
-   candidates. What it gets wrong is which of them come first. The pool bears this out.
-   Qwen3-Reranker-4B over a first stage's top 50 adds +0.230 to +0.252 lenient P@3 to that first
-   stage, whichever of the 10 BM25/cleaning first stages it is (Claude labels; +0.165 to +0.187
-   with Gemini's). The first-stage variants themselves span only 0.469 to 0.531 (0.420 to
-   0.488) (`results/course_lines_scores.csv`, `results/course_lines_scores_gemini-uniform.csv`).
-3. **Hidden labels don't matter.** Adding ESCO's hidden labels to the skill documents changes
-   nothing measurable. On the occupation test split, English hybrid nDCG@10 is 0.3794 with or
-   without them in BM25, and 0.3793 with them in both runs (`results/hidden_labels.md`,
-   experiment 17, not adopted). The course-line variants therefore leave the documents as they
-   are.
+They were copied unchanged and not rerun, most likely against 79c5583 (see that folder's
+README). Each finding below can be checked against `diag.csv` directly. The pool results that
+confirm it are listed with it.
+
+1. **Skill groups.** The tool often returns ESCO skill groups and fields ("travel, tourism and
+   leisure", "programming", "languages") rather than skills. In `diag.csv`, 22 of the tool's 359
+   top-3 items resolve to no English ESCO skill. The esco-course-agent audit counts the same 22
+   (`results/2026-11-26_comparison_audit.md` in that repository). So the primary metric
+   **excludes skill groups**: the tool's top 3 is its first 3 distinct non-group concepts from
+   its top 5, and our variants run with the groups flag off. Every result is also reported with
+   groups.
+2. **The problem is ordering, not recall.** Most of the tool's good items are already near the
+   top of our fused ranking, just not in its top 3. These are its items labelled right or
+   borderline that resolve to an ESCO skill (`diag.csv`):
+
+   | labels | such items | in our fused top 50 | in our top 10 | median rank |
+   |---|---:|---:|---:|---:|
+   | Gemini (original) | 167 | 158 | 116 | 4 |
+   | Claude (original) | 216 | 198 | 142 | 4 |
+
+   The pool confirms it. Qwen3-Reranker-4B over a first stage's top 50 adds +0.230 to +0.252
+   lenient P@3 to that first stage, whichever of the 10 BM25/cleaning first stages it is
+   (Claude labels; +0.165 to +0.187 with Gemini's). The first-stage variants themselves span
+   only 0.469 to 0.531 (0.420 to 0.488) (`results/course_lines_scores.csv`,
+   `results/course_lines_scores_gemini-uniform.csv`).
+3. **Hidden labels don't matter here.** Of the tool's labels, 251 matched an ESCO alternative
+   label and 85 a preferred label. Only 1 matched a hidden label, and both raters called it wrong
+   (`diag.csv`, column `match`). On occupations, adding hidden labels to the skill documents
+   changes nothing measurable: English hybrid nDCG@10 is 0.3794 with or without them in BM25,
+   and 0.3793 with them in both runs (`results/hidden_labels.md`, experiment 17, not adopted).
+   The course-line variants therefore leave the documents as they are.
+
+**What still can't be checked:** `probe2.py`'s printed scores were not saved. Rerunning it needs
+two scratch inputs that are not committed: a 312 MB label-embedding file and its label table.
+Its result was superseded by the name-level fusion family in the pool. Both diagnostics used
+the original mixed labels (`gemini-orig`, `claude-orig`), not the uniform relabel.
 
 ## Method: a fixed pool and a fixed selection rule
 
