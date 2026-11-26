@@ -1,0 +1,4 @@
+02:03:43  GPU: 0.00 GiB allocated by this process
+02:04:56  bench current: 84 ms per description
+variant split  queries  ndcg@10  precision@10  recall@10      mrr  ndcg@10 - current ndcg@10 - current ci  precision@10 - current precision@10 - current ci
+current  test      608 0.379395      0.291612   0.155352 0.696018                0.0           [0.0, 0.0]                     0.0                [0.0, 0.0]

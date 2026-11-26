@@ -1,0 +1,883 @@
+"""Course lines: the linker against the EC's ESCO Open Access Mapping tool.
+
+Development set: 6 course pages (data/courses/text), split into lines by the
+tool itself; its top 5 per line are in data/courses/esco-tool. The 123 lines
+the tool kept (not noise) are scored. Labels: two LLM raters (Gemini, Claude)
+for the 608 rows of the first comparison; rows any later variant adds are
+labelled by Gemini only.
+
+One fixed evaluation set. `pool` runs every variant this experiment compares
+on every line, keeps each one's top 3, and writes a blind sheet (shuffled
+within course, no source) of the (course, line, concept) rows that have no
+label yet. `merge` folds the filled sheet in, giving the labelled set and the
+key of which variant ranked what. `score` reports P@1 and P@3, strict and
+lenient, per rater, with and without ESCO skill groups, with 95% intervals from
+resampling the 6 courses, paired against the current linker and the tool.
+
+Skill groups are not skills. "Without groups": our variants run with the
+groups flag off; the tool's top 3 is its first 3 distinct concepts that are
+not groups, from its top 5. "With groups": groups flag on; the tool as shown.
+
+    python -m experiments.18_course_lines pool
+    python -m experiments.18_course_lines merge data/courses/labels/2026-11-26_course_lines_new.csv
+    python -m experiments.18_course_lines score
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import random
+import time
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from src.linker import REPO_ROOT, SkillLinker, clean, clean_line
+from src.retrieval.bm25 import build_documents
+from src.retrieval.dense import MODELS, DenseIndex
+from src.retrieval.rerank import rerank_at_depth
+
+D = REPO_ROOT / "data" / "courses"
+OLD_SHEETS = {"gemini": D / "labels" / "2026-11-26_tool_vs_linker.csv",
+              "claude": D / "labels" / "2026-11-26_tool_vs_linker_claude.csv"}
+OLD_KEY = D / "labels" / "2026-11-26_tool_vs_linker.top3.key.json"
+NEW_SHEET = D / "labels" / "2026-11-26_course_lines_new.csv"
+TOP3 = D / "eval" / "variants_top3.json"
+EVAL = D / "2026-11-26_course_lines_eval.csv"
+EVAL_KEY = D / "2026-11-26_course_lines_eval.key.json"
+FIELDS = ["course", "row", "skill", "esco_definition", "evidence", "verdict",
+          "note", "skill_id", "reuse_level"]
+BATCHES = D / "eval" / "claude_batches"
+GEMINI = D / "eval" / "gemini_web"
+TOP, DEPTH = 3, 50
+WEIGHTS = (0.0, 0.1, 0.2, 0.3, 0.4)
+NAME_WEIGHTS = (0.2, 0.4, 0.6, 0.8, 1.0)
+CROSS = ("qwen3-0.6b", "qwen3-4b")
+
+
+def tool_lines() -> list[dict]:
+    out = []
+    for p in sorted((D / "esco-tool").glob("*.json")):
+        c = json.loads(p.read_text(encoding="utf-8"))
+        for i, l in enumerate(x for x in c["lines"] if not x["noise"]):
+            out.append({"course": c["course"], "line": i, "text": l["line"],
+                        "cands": [x["label"] for x in l["candidates"]]})
+    return out
+
+
+class Resolver:
+    """A label the tool shows -> one concept: skills' preferred labels, then
+    their alternative and hidden ones, then the same for skill groups;
+    ambiguous -> the first URI in sorted order (esco-course-agent's
+    compare_tool rule, which knew skills only)."""
+
+    def __init__(self, lang: str = "en"):
+        lab = pd.read_parquet(REPO_ROOT / "data" / "processed" / "labels.parquet")
+        skills = set(pd.read_parquet(REPO_ROOT / "data" / "processed" / "skills.parquet")["conceptUri"])
+        lab = lab[(lab.language == lang) & lab.conceptUri.isin(skills)]
+        rows = list(zip(lab.conceptUri, lab.labelType, lab.label))
+        g = pd.read_csv(REPO_ROOT / "data" / "raw" / lang / f"skillGroups_{lang}.csv")
+        self.groups = set(g.conceptUri)
+        for u, p, a, h in zip(g.conceptUri, g.preferredLabel, g.altLabels, g.hiddenLabels):
+            rows.append((u, "group preferred", p))
+            for s in (a, h):
+                if isinstance(s, str):
+                    rows += [(u, "group other", x) for x in s.split("\n") if x.strip()]
+        self.by: dict[str, dict[str, set]] = {}
+        for u, kind, s in rows:
+            kind = kind if kind.startswith("group") else ("preferred" if kind == "preferred" else "other")
+            self.by.setdefault(s.strip().lower(), {}).setdefault(kind, set()).add(u)
+
+    def __call__(self, label: str) -> str:
+        """Skills first (preferred, then other labels), then skill groups: a
+        label such as "mathematics" names both a skill and an ISCED-F field."""
+        hit = self.by.get(label.strip().lower(), {})
+        for kind in ("preferred", "other", "group preferred", "group other"):
+            if hit.get(kind):
+                return sorted(hit[kind])[0]
+        return f"unknown:{label}"
+
+
+def tool_top(cands: list[str], res: Resolver, groups: bool) -> list[str]:
+    """With groups: the distinct concepts among the first 3 shown. Without:
+    the first 3 distinct concepts that are not groups, from the top 5."""
+    out = []
+    for lab in (cands[:TOP] if groups else cands):
+        u = res(lab)
+        if not groups and (u in res.groups or u.startswith("unknown:")):
+            continue
+        if u not in out:
+            out.append(u)
+    return out[:TOP]
+
+
+def prompt_index(L: SkillLinker, kind: str) -> tuple[DenseIndex, str]:
+    """EmbeddingGemma document index and query prompt under another prompt
+    format, for the prompt check. Cached like the deployed index."""
+    texts = pd.read_parquet(REPO_ROOT / "data" / "processed" / "texts.parquet")
+    labels = pd.read_parquet(REPO_ROOT / "data" / "processed" / "labels.parquet")
+    uris = [u for u in L.uris if not L.skill_type.get(u) == "skill group"]
+    t = texts[(texts.language == "en") & (texts.conceptKind == "skill")]
+    pref, desc = dict(zip(t.conceptUri, t.preferredLabel)), dict(zip(t.conceptUri, t.description))
+    a = labels[(labels.language == "en") & (labels.labelType == "alt")]
+    alt: dict[str, list[str]] = {}
+    for u, s in zip(a.conceptUri, a.label):
+        alt.setdefault(u, []).append(s)
+    docs = build_documents(uris, pref, alt, desc, "labels_desc")
+    spec = MODELS["embeddinggemma"]
+    if kind == "title":    # the model card's "title: {title} | text: {text}"
+        docs = [f"title: {pref[u]} | text: {d}" for u, d in zip(uris, docs)]
+        spec, q = replace(spec, doc_prefix=""), spec.query_prefix
+    else:                  # symmetric: sentence similarity on both sides
+        q = "task: sentence similarity | query: "
+        spec = replace(spec, doc_prefix=q)
+    idx = DenseIndex(spec, model=L.dense.model).build(uris, docs, "en", f"labels_desc_prompt_{kind}")
+    return idx, q
+
+
+PARTS = D / "eval" / "parts"
+LOG = D / "eval" / "pool.log"
+GPU_LIMIT_GB = 11.0
+
+
+def log(msg: str) -> None:
+    line = f"{time.strftime('%H:%M:%S')}  {msg}"
+    print(line, flush=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def free_gpu() -> None:
+    import gc
+
+    import torch
+    gc.collect()
+    torch.cuda.empty_cache()
+    log(f"GPU: {torch.cuda.memory_allocated() / 2**30:.2f} GiB allocated by this process")
+
+
+def rerank_input(v: str) -> bool:
+    """The first stages a reranker reorders: the BM25 weight sweep, without names."""
+    return "names" not in v and not v.startswith("prompt")
+
+
+def first_stages(groups: bool, lines: list[dict]) -> dict:
+    """Every first-stage variant of one pass (skill groups off or on): top 50
+    for the reranker inputs, top 3 for the rest. Runs in its own scope so every
+    model it loads is freed when it returns."""
+    g = ", groups" if groups else ""
+    L = SkillLinker("en", name_weight=0.2, skill_groups=groups)
+    grid = [(c, w, n) for c in (False, True) for w in WEIGHTS
+            for n in (0.0,) + NAME_WEIGHTS if w + n <= 1.0 + 1e-9]
+    out, timing, t_pass = {}, {}, time.perf_counter()
+    step = max(1, len(grid) // 10)
+    log(f"pass groups={groups}: {len(grid)} first-stage variants x {len(lines)} lines")
+    for j, (c, w, n) in enumerate(grid, 1):
+        L.lines, L.weight, L.name_weight = c, w, n
+        v = f"bm25 {w:.1f}" + (f", names {n:.1f}" if n else "") + (", clean" if c else "") + g
+        k = DEPTH if rerank_input(v) else TOP
+        t0 = time.perf_counter()
+        out[v] = {f"{ln['course']}|{ln['line']}": L.link(ln["text"], k=k)[0] for ln in lines}
+        timing[v] = (time.perf_counter() - t0) / len(lines)
+        if j % step == 0 or j == len(grid):
+            log(f"  {j}/{len(grid)} variants, {time.perf_counter() - t_pass:.0f} s")
+    if not groups:
+        L.name_weight, L.weight, L.lines = 0.0, 0.4, False
+        deployed = L.dense
+        for kind in ("title", "sts"):        # the prompt check, at the deployed setting
+            idx, q = prompt_index(L, kind)
+            idx.spec = replace(idx.spec, query_prefix=q)
+            L.dense = idx
+            out[f"prompt {kind}"] = {f"{ln['course']}|{ln['line']}": L.link(ln["text"], k=TOP)[0]
+                                     for ln in lines}
+            L.dense = deployed
+            del idx
+        log("  prompt check done")
+    return {"top": out, "first_stage_s_per_line": timing}
+
+
+def cross_scores(key: str, firsts: dict[str, dict], lines: list[dict], info: dict) -> dict:
+    """Reranker scores for every (line text, candidate) a reranker input ranks
+    in its top 50; the raw and the cleaned line are scored separately."""
+    import torch
+
+    from src.retrieval.rerank import RERANKERS, build_reranker
+    pairs: set[tuple[str, str]] = set()
+    for v, f in firsts.items():
+        for ln in lines:
+            text = clean(ln["text"])
+            q = clean_line(text) if ", clean" in v else text
+            pairs.update((q, u) for u in f[f"{ln['course']}|{ln['line']}"][:DEPTH])
+    pairs = sorted(pairs)
+    spec = RERANKERS[key]
+    snap = next((Path.home() / ".cache" / "huggingface" / "hub"
+                 / f"models--{spec.hf_name.replace('/', '--')}" / "snapshots").iterdir())
+    need = sum(p.stat().st_size for p in snap.glob("*.safetensors")) / 2**30  # bf16 = fp16 size
+    have = torch.cuda.memory_allocated() / 2**30
+    log(f"{key}: {len(pairs)} pairs; GPU {have:.2f} GiB allocated + weights {need:.2f} GiB")
+    if have + need > GPU_LIMIT_GB:
+        raise SystemExit(f"{key} would need {have + need:.1f} GiB, over {GPU_LIMIT_GB} GiB; not loading")
+    model = build_reranker(spec, device="cuda", progress=False)
+    model.sanity_check()
+    log(f"  loaded: {torch.cuda.memory_allocated() / 2**30:.2f} GiB allocated")
+    text = {u: info[u][0] + (f". {info[u][1]}" if info[u][1] else "") for _, u in pairs}
+    scores: dict[str, dict[str, float]] = {}
+    chunk, t0 = max(1, len(pairs) // 10), time.perf_counter()
+    for i in range(0, len(pairs), chunk):
+        part = pairs[i:i + chunk]
+        for (q, u), s in zip(part, model.score_pairs([(q, text[u]) for q, u in part])):
+            scores.setdefault(q, {})[u] = s
+        done = min(i + chunk, len(pairs))
+        log(f"  {done}/{len(pairs)} pairs ({100 * done / len(pairs):.0f}%), {time.perf_counter() - t0:.0f} s")
+    model.unload()
+    del model
+    return {"scores": scores, "pairs": len(pairs), "s_per_pair": (time.perf_counter() - t0) / len(pairs)}
+
+
+def cached(path: Path, make):
+    if path.exists():
+        log(f"skip {path.name}: exists")
+        return json.loads(path.read_text(encoding="utf-8"))
+    out = make()
+    path.write_text(json.dumps(out), encoding="utf-8")
+    log(f"saved {path.name}")
+    return out
+
+
+def pool(args) -> None:
+    PARTS.mkdir(parents=True, exist_ok=True)
+    log("pool start")
+    lines = tool_lines()
+    passes = {}
+    for groups in (False, True):
+        passes[groups] = cached(PARTS / f"first_groups{int(groups)}.json",
+                                lambda: first_stages(groups, lines))
+        free_gpu()
+    info = concept_info()
+    firsts = {v: f for p in passes.values() for v, f in p["top"].items() if rerank_input(v)}
+    cross = {key: cached(PARTS / f"cross_{key}.json", lambda: cross_scores(key, firsts, lines, info))
+             for key in CROSS}
+    free_gpu()
+
+    res = Resolver()
+    top: dict[str, dict[str, list[str]]] = {}
+    for ln in lines:
+        k = f"{ln['course']}|{ln['line']}"
+        top.setdefault("tool, groups", {})[k] = tool_top(ln["cands"], res, True)
+        top.setdefault("tool", {})[k] = tool_top(ln["cands"], res, False)
+    for p in passes.values():
+        for v, f in p["top"].items():
+            top[v] = {k: us[:TOP] for k, us in f.items()}
+    for key, c in cross.items():
+        for v, f in firsts.items():
+            top[f"{v}, {key}"] = {}
+            for ln in lines:
+                k = f"{ln['course']}|{ln['line']}"
+                text = clean(ln["text"])
+                q = clean_line(text) if ", clean" in v else text
+                top[f"{v}, {key}"][k] = rerank_at_depth(f[k], c["scores"][q], DEPTH)[:TOP]
+    timing = {v: t for p in passes.values() for v, t in p["first_stage_s_per_line"].items()}
+    TOP3.write_text(json.dumps({"variants": top, "first_stage_s_per_line": timing,
+                                "cross_s_per_pair": {k: c["s_per_pair"] for k, c in cross.items()}},
+                               indent=1), encoding="utf-8")
+
+    known = set(old_labels())
+    text = {f"{ln['course']}|{ln['line']}": ln["text"] for ln in lines}
+    pooled = {(k, u) for v in top.values() for k, us in v.items() for u in us}
+    new = sorted((k, u) for k, u in pooled
+                 if (k.split("|")[0], int(k.split("|")[1]), u) not in known)
+    rows, key = [], []
+    rng = random.Random(18)
+    by_course: dict[str, list] = {}
+    for k, u in new:
+        by_course.setdefault(k.split("|")[0], []).append((k, u))
+    for course, items in sorted(by_course.items()):
+        rng.shuffle(items)
+        for n, (k, u) in enumerate(items, 1):
+            name, desc, reuse = info.get(u, (u.removeprefix("unknown:"), "", ""))
+            rows.append({"course": course, "row": n, "skill": name, "esco_definition": desc,
+                         "evidence": text[k], "verdict": "", "note": "", "skill_id": u,
+                         "reuse_level": reuse})
+            key.append({"course": course, "row": n, "line": int(k.split("|")[1]), "skill_id": u})
+    with open(NEW_SHEET, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    NEW_SHEET.with_suffix(".key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
+    log(f"pool done: {len(top)} variants, {len(pooled)} (line, concept) rows, "
+        f"{len(pooled) - len(new)} already labelled, {len(rows)} new -> {NEW_SHEET}")
+
+
+def concept_info() -> dict[str, tuple[str, str, str]]:
+    """uri -> (English preferred label, description, reuse level), skills and groups."""
+    t = pd.read_parquet(REPO_ROOT / "data" / "processed" / "texts.parquet")
+    t = t[(t.language == "en") & (t.conceptKind == "skill")]
+    s = pd.read_parquet(REPO_ROOT / "data" / "processed" / "skills.parquet")
+    reuse = dict(zip(s.conceptUri, s.reuseLevel.fillna("")))
+    out = {u: (p, d or "", reuse.get(u, "")) for u, p, d in zip(t.conceptUri, t.preferredLabel, t.description)}
+    g = pd.read_csv(REPO_ROOT / "data" / "raw" / "en" / "skillGroups_en.csv")
+    out.update({u: (p, d if isinstance(d, str) else "", "skill group")
+                for u, p, d in zip(g.conceptUri, g.preferredLabel, g.description)})
+    return out
+
+
+def read_sheet(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def old_labels() -> dict[tuple, dict]:
+    """(course, line, concept) -> {"gemini": v, "claude": v} for the first sheet.
+    Its tool labels that resolved to no skill ("unknown:<label>") are mapped to
+    the skill group they name, so the groups variants reuse them."""
+    res = Resolver()
+    key = json.loads(OLD_KEY.read_text(encoding="utf-8"))
+    sheets = {r: {(x["course"], int(x["row"])): x["verdict"].strip().lower()
+                  for x in read_sheet(p)} for r, p in OLD_SHEETS.items()}
+    out = {}
+    for k in key:
+        u = k["skill_id"]
+        if u.startswith("unknown:"):
+            u = res(u.removeprefix("unknown:"))
+        out[(k["course"], k["line"], u)] = {r: s[(k["course"], k["row"])] for r, s in sheets.items()}
+    return out
+
+
+def original_hash() -> str:
+    """SHA-256 of the two original sheets' rows, as read: the 608 labels that
+    must never change."""
+    import hashlib
+    h = hashlib.sha256()
+    for r, p in sorted(OLD_SHEETS.items()):
+        for x in read_sheet(p):
+            h.update(json.dumps([r, x["course"], x["row"], x["skill_id"], x["verdict"]]).encode())
+    return h.hexdigest()
+
+
+def new_labels(rater: str) -> dict[tuple[str, int], str]:
+    """(course, row of NEW_SHEET) -> verdict, from the Claude batch label files
+    (claude_batches/batch_NN.labels.csv) or the pasted Gemini outputs
+    (gemini_web/out/chunk_NN.csv), whichever `rater` names."""
+    out = {}
+    files = (sorted(BATCHES.glob("batch_*.labels.csv")) if rater == "claude"
+             else sorted((GEMINI / "out").glob("chunk_*.csv")))
+    for f in files:
+        for r in read_sheet(f):
+            if r["id"].rsplit(":", 1)[1].startswith("d"):   # the drift check, not a new row
+                continue
+            v = r["verdict"].strip().lower()
+            if v not in ("right", "borderline", "wrong"):
+                raise ValueError(f"{f.name}: id {r['id']}: verdict '{r['verdict']}'")
+            c, n = r["id"].rsplit(":", 1)
+            out[(c, int(n))] = v
+    return out
+
+
+def merge(args) -> None:
+    before = original_hash()
+    lines = {(ln["course"], ln["line"]): ln["text"] for ln in tool_lines()}
+    info = concept_info()
+    rows = {k: dict(v, labelled_by="gemini+claude (2026-11-26 sheet)") for k, v in old_labels().items()}
+    key = {(k["course"], k["row"]): k for k in
+           json.loads(NEW_SHEET.with_suffix(".key.json").read_text(encoding="utf-8"))}
+    cl, gm = new_labels("claude"), new_labels("gemini")
+    for ck in sorted(set(cl) | set(gm)):
+        k = key[ck]
+        rows[(k["course"], k["line"], k["skill_id"])] = {
+            "gemini": gm.get(ck, ""), "claude": cl.get(ck, ""),
+            "labelled_by": "+".join(n for n, d in (("gemini-new", gm), ("claude-new", cl)) if ck in d)}
+    with open(EVAL, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["course", "line", "evidence", "skill", "skill_id", "esco_definition",
+                               "reuse_level", "gemini", "claude", "labelled_by"])
+        w.writeheader()
+        for (c, i, u), v in sorted(rows.items()):
+            name, desc, reuse = info.get(u, (u.removeprefix("unknown:"), "", ""))
+            w.writerow({"course": c, "line": i, "evidence": lines[(c, i)], "skill": name, "skill_id": u,
+                        "esco_definition": desc, "reuse_level": reuse, **v})
+    top = json.loads(TOP3.read_text(encoding="utf-8"))["variants"]
+    EVAL_KEY.write_text(json.dumps(top, indent=1), encoding="utf-8")
+    after = original_hash()
+    if after != before:
+        raise SystemExit("the original 608 labelled rows changed during merge")
+    log(f"merge: {EVAL.name}: {len(rows)} rows; new labels claude {len(cl)}, gemini {len(gm)}; "
+        f"original 608 rows unchanged (sha256 {after[:12]})")
+
+
+RULES = {"strict": {"right"}, "lenient": {"right", "borderline"}}
+PRIMARY = ("claude", "lenient", "P@3")
+SCORES = REPO_ROOT / "results" / "course_lines_scores.csv"
+SELECTION = REPO_ROOT / "results" / "course_lines_selection.json"
+
+
+def counts(top: dict, lab: dict, v: str, rater: str, rule: str) -> dict[str, np.ndarray] | None:
+    """course -> [hits@1, n@1, hits@3, n@3] for one variant; None when any of
+    its top-3 rows lacks a label from this rater."""
+    out: dict[str, np.ndarray] = {}
+    for k, us in top[v].items():
+        c, i = k.split("|")
+        acc = out.setdefault(c, np.zeros(4))
+        for r, u in enumerate(us, 1):
+            verdict = lab.get((c, int(i), u), {}).get(rater, "")
+            if verdict == "":
+                return None
+            hit = verdict in RULES[rule]
+            acc += [hit * (r == 1), r == 1, hit, 1]
+    return out
+
+
+def value(pc: dict, cs, metric: str) -> float:
+    s = sum(pc[c] for c in cs)
+    return s[0] / s[1] if metric == "P@1" else s[2] / s[3]
+
+
+def cost(v: str) -> tuple:
+    """Simpler or cheaper first: no reranker < qwen3-0.6b < qwen3-4b, then no
+    name index, then fewer options."""
+    return ("qwen3-4b" in v, "qwen3-0.6b" in v, "names" in v, v.count(","))
+
+
+def grid_point(v: str) -> tuple | None:
+    """(family, fixed settings, coordinates) for the neighbour rule; None for
+    variants without a grid (the prompt check, current, the tool)."""
+    if v.startswith(("prompt", "tool")):
+        return None
+    cfg = parse_variant(v)
+    fam = family(v)[1]
+    fixed = (fam, cfg["lines"], cfg["cross_rerank"], cfg["skill_groups"], bool(cfg["name_weight"]))
+    return fixed, (round(cfg["bm25_weight"] * 10), round(cfg["name_weight"] * 5))
+
+
+def neighbours(v: str, pool: list[str]) -> list[str]:
+    g = grid_point(v)
+    if g is None:
+        return []
+    out = []
+    for w in pool:
+        h = grid_point(w)
+        if h and h[0] == g[0] and sum(abs(x - y) for x, y in zip(h[1], g[1])) == 1:
+            out.append(w)
+    return out
+
+
+def select(pcs: dict[str, dict], courses: list[str], candidates: list[str]) -> str:
+    """The fixed selection rule (step D), on the given courses:
+    1. a variant must beat the current linker on the primary metric over these
+       courses, and so must at least one grid neighbour (variants with no grid,
+       the prompt check, are exempt);
+    2. it must beat the current linker on at least 2/3 of these courses
+       (4 of 6, 4 of 5);
+    3. the best primary score wins; among those within 0.01 of it, the
+       simplest or cheapest (`cost`). Nothing qualifies -> "bm25 0.4"."""
+    cur = pcs["bm25 0.4"]
+    base = value(cur, courses, "P@3")
+    beats = {v for v in candidates if value(pcs[v], courses, "P@3") > base + 1e-12}
+    need = -(-2 * len(courses) // 3)
+    ok = []
+    for v in beats:
+        nb = neighbours(v, candidates)
+        if grid_point(v) is not None and nb and not any(n in beats for n in nb):
+            continue
+        won = sum(value(pcs[v], [c], "P@3") > value(cur, [c], "P@3") + 1e-12 for c in courses)
+        if won >= need:
+            ok.append(v)
+    if not ok:
+        return "bm25 0.4"
+    best = max(value(pcs[v], courses, "P@3") for v in ok)
+    near = [v for v in ok if value(pcs[v], courses, "P@3") >= best - 0.01]
+    return min(near, key=lambda v: (cost(v), -value(pcs[v], courses, "P@3"), v))
+
+
+def score(args) -> None:
+    """Every fully labelled variant on the same 123 lines; intervals from
+    resampling the 6 courses (2,000 draws, seed 42), paired."""
+    rater_main = getattr(args, "rater", "claude")
+    lab = {(r["course"], int(r["line"]), r["skill_id"]): r for r in read_sheet(EVAL)}
+    top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
+    courses = sorted({k.split("|")[0] for k in top["tool"]})
+    rng = np.random.default_rng(42)
+    draws = [list(rng.choice(courses, len(courses))) for _ in range(2000)]
+    rows, unlabelled = [], []
+    for v in top:
+        for rater in ("claude", "gemini"):
+            for rule in RULES:
+                pc = counts(top, lab, v, rater, rule)
+                if pc is None:
+                    if rater == rater_main and rule == "lenient":
+                        unlabelled.append(v)
+                    continue
+                groups = "groups" in v
+                row = {"variant": v, "groups": groups, "family": family(v)[1], "rater": rater, "rule": rule}
+                for m in ("P@1", "P@3"):
+                    row[m] = value(pc, courses, m)
+                    row[f"{m} ci"] = np.percentile([value(pc, d, m) for d in draws], [2.5, 97.5]).round(3).tolist()
+                    for name, ref in (("current", "bm25 0.4"), ("tool", "tool, groups" if groups else "tool")):
+                        pr = counts(top, lab, ref, rater, rule)
+                        if pr is None or ref == v:
+                            continue
+                        row[f"{m} - {name}"] = value(pc, courses, m) - value(pr, courses, m)
+                        row[f"{m} - {name} ci"] = np.percentile(
+                            [value(pc, d, m) - value(pr, d, m) for d in draws], [2.5, 97.5]).round(3).tolist()
+                        row[f"{m} courses beating {name}"] = sum(
+                            value(pc, [c], m) > value(pr, [c], m) + 1e-12 for c in courses)
+                    row[f"{m} per course"] = {c: round(value(pc, [c], m), 3) for c in courses}
+                rows.append(row)
+    df = pd.DataFrame(rows)
+    out = SCORES if rater_main == "claude" else SCORES.with_name(f"course_lines_scores_{rater_main}.csv")
+    df.to_csv(out, index=False)
+
+    # Step D: the selection rule, on the primary metric.
+    rater, rule, _ = PRIMARY
+    rater = rater_main
+    pcs = {v: counts(top, lab, v, rater, rule) for v in top}
+    pcs = {v: pc for v, pc in pcs.items() if pc is not None}
+    ours = [v for v in pcs if not v.startswith("tool") and "groups" not in v]
+    cpu = [v for v in ours if not any(k in v for k in CROSS)]
+    sel = {"rater": rater, "unlabelled_variants": sorted(set(unlabelled)), "variants_scored": len(pcs)}
+    for name, cands in (("cpu", cpu), ("overall", ours)):
+        win = select(pcs, courses, cands)
+        loco = []
+        for c in courses:
+            rest = [x for x in courses if x != c]
+            pick = select(pcs, rest, cands)
+            loco.append({"held_out": c, "picked": pick,
+                         "gain_vs_current": value(pcs[pick], [c], "P@3") - value(pcs["bm25 0.4"], [c], "P@3"),
+                         "vs_tool": value(pcs[pick], [c], "P@3") - value(pcs["tool"], [c], "P@3")})
+        sel[name] = {"winner": win, "P@3": value(pcs[win], courses, "P@3"),
+                     "gain_vs_current": value(pcs[win], courses, "P@3") - value(pcs["bm25 0.4"], courses, "P@3"),
+                     "vs_tool": value(pcs[win], courses, "P@3") - value(pcs["tool"], courses, "P@3"),
+                     "courses_won": int(sum(value(pcs[win], [c], "P@3") > value(pcs["bm25 0.4"], [c], "P@3") + 1e-12
+                                        for c in courses)),
+                     "loco": loco,
+                     "loco_mean_gain_vs_current": float(np.mean([x["gain_vs_current"] for x in loco])),
+                     "loco_mean_vs_tool": float(np.mean([x["vs_tool"] for x in loco]))}
+    # Best single change per family (for the regression check).
+    best = {}
+    for v in ours:
+        f = family(v)[1]
+        if v != "bm25 0.4" and (f not in best or value(pcs[v], courses, "P@3") > value(pcs[best[f]], courses, "P@3")):
+            best[f] = v
+    sel["best_per_family"] = best
+    out = SELECTION if rater_main == "claude" else SELECTION.with_name(f"course_lines_selection_{rater_main}.json")
+    out.write_text(json.dumps(sel, indent=1), encoding="utf-8")
+    log(f"score ({rater}): {len(pcs)} variants fully labelled, {len(set(unlabelled))} not; "
+        f"cpu winner {sel['cpu']['winner']}, overall {sel['overall']['winner']}")
+
+
+def parse_variant(v: str) -> dict:
+    """A variant name -> SkillLinker settings. "bm25 0.2, names 0.4, clean,
+    groups, qwen3-0.6b"; "current" is the deployed configuration."""
+    out = {"bm25_weight": 0.4, "name_weight": 0.0, "lines": False,
+           "skill_groups": False, "cross_rerank": None}
+    if v == "current":
+        return out
+    for part in (p.strip() for p in v.split(",")):
+        if part.startswith("bm25 "):
+            out["bm25_weight"] = float(part.split()[1])
+        elif part.startswith("names "):
+            out["name_weight"] = float(part.split()[1])
+        elif part == "clean":
+            out["lines"] = True
+        elif part == "groups":
+            out["skill_groups"] = True
+        elif part in CROSS:
+            out["cross_rerank"] = part
+        else:
+            raise ValueError(f"unknown variant part '{part}' in '{v}'")
+    return out
+
+
+def bench(args) -> None:
+    """Occupation-description benchmark (the repo's main benchmark): each
+    variant ranks the skills for every description of a split; nDCG@10 etc.
+    against essential and optional gold, and the paired difference from the
+    deployed configuration (2,000 resamples over occupations, seed 42)."""
+    import importlib
+
+    from src.eval.metrics import aggregate, evaluate_query
+    exp13 = importlib.import_module("experiments.13_fusion")
+    splits, texts, labels, skills, gold = exp13.load()
+    occ = texts[(texts.language == "en") & (texts.conceptKind == "occupation")]
+    desc = dict(zip(occ.conceptUri, occ.description))
+    queries = splits.loc[splits.split == args.split, "conceptUri"].tolist()
+    if args.limit:
+        queries = queries[:args.limit]
+    out_dir = REPO_ROOT / "results" / "course_lines_bench"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    variants = ["current"] + [v for v in args.variant if v != "current"]
+    per: dict[str, dict] = {}
+    L, built = None, None
+    for v in variants:
+        cfg = parse_variant(v)
+        path = out_dir / f"{args.split}_{'_'.join(v.replace(',', '').split())}.csv"
+        if path.exists() and not args.limit:
+            per[v] = pd.read_csv(path).set_index("query").to_dict("index")
+            log(f"bench {v}: cached")
+            continue
+        need = (cfg["skill_groups"], cfg["cross_rerank"], bool(cfg["name_weight"]))
+        if built != need:
+            L = None
+            free_gpu()
+            L = SkillLinker("en", skill_groups=cfg["skill_groups"],
+                            cross_rerank=cfg["cross_rerank"],
+                            name_weight=0.2 if cfg["name_weight"] else 0.0)
+            built = need
+        L.weight, L.name_weight, L.lines = cfg["bm25_weight"], cfg["name_weight"], cfg["lines"]
+        t0 = time.perf_counter()
+        per[v] = {q: evaluate_query(L.link(desc[q], k=10)[0], gold[q]) for q in queries}
+        secs = (time.perf_counter() - t0) / len(queries)
+        if not args.limit:
+            pd.DataFrame.from_dict(per[v], orient="index").rename_axis("query").to_csv(path)
+        log(f"bench {v}: {secs * 1000:.0f} ms per description")
+    rows = []
+    rng = np.random.default_rng(42)
+    idx = rng.integers(0, len(queries), size=(2000, len(queries)))
+    for v in variants:
+        agg = aggregate(list(per[v].values()))
+        row = {"variant": v, "split": args.split, "queries": len(queries),
+               **{m: agg[m] for m in ("ndcg@10", "precision@10", "recall@10", "mrr")}}
+        for m in ("ndcg@10", "precision@10"):
+            d = np.array([per[v][q][m] - per["current"][q][m] for q in queries])
+            row[f"{m} - current"] = d.mean()
+            row[f"{m} - current ci"] = np.percentile(d[idx].mean(axis=1), [2.5, 97.5]).round(4).tolist()
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    if not args.limit:
+        df.to_csv(REPO_ROOT / "results" / f"course_lines_bench_{args.split}.csv", index=False)
+    print(df.to_string(index=False))
+
+
+CAP, BATCH = 2500, 100
+
+
+def family(v: str) -> tuple[int, str]:
+    """Labelling priority of a variant (lower first) and its family."""
+    if v.startswith("tool") and "groups" not in v:
+        return 0, "a: current and tool"
+    if "groups" in v:
+        return 6, "g: skill groups on"
+    if v.startswith("prompt"):
+        return 3, "d: query prompt"
+    if any(k in v for k in CROSS):
+        return 5, "f: reranker"
+    if "names" in v:
+        return 4, "e: name-level fusion"
+    if v == "bm25 0.4":
+        return 0, "a: current and tool"
+    if "clean" in v:
+        return 2, "c: line cleaning"
+    return 1, "b: BM25 weight"
+
+
+def label_prep(args) -> None:
+    """Blind batches for the labelling subagents: id, line, skill, definition.
+    batch_00 is the drift check (50 random rows of the original Claude sheet,
+    answers kept in claude_batches_answers/); then the new rows in the
+    priority order of `family`, at most CAP. The key stays out of the batch
+    folder; the subagents read only that folder."""
+    top = json.loads(TOP3.read_text(encoding="utf-8"))["variants"]
+    new = read_sheet(NEW_SHEET)
+    key = {(k["course"], k["line"], k["skill_id"]): k for k in
+           json.loads(NEW_SHEET.with_suffix(".key.json").read_text(encoding="utf-8"))}
+    sheet = {(r["course"], int(r["row"])): r for r in new}
+    order: list = []
+    seen: set = set()
+    for v in sorted(top, key=lambda v: (family(v)[0], v)):
+        for k, us in top[v].items():
+            c, i = k.split("|")
+            for u in us:
+                kk = key.get((c, int(i), u))
+                if kk and (c, kk["row"]) not in seen:
+                    seen.add((c, kk["row"]))
+                    order.append((c, kk["row"]))
+    take = order[:CAP]
+    BATCHES.mkdir(parents=True, exist_ok=True)
+    ans = D / "eval" / "claude_batches_answers"
+    ans.mkdir(parents=True, exist_ok=True)
+    old = read_sheet(OLD_SHEETS["claude"])
+    drift = random.Random(50).sample(old, 50)
+    rows = [{"id": f"{r['course']}:d{n:02d}", "line": r["evidence"], "skill": r["skill"],
+             "definition": r["esco_definition"]} for n, r in enumerate(drift)]
+    pd.DataFrame(rows).to_csv(BATCHES / "batch_00.csv", index=False)
+    pd.DataFrame([{"id": f"{r['course']}:d{n:02d}", "course": r["course"], "row": r["row"], "verdict": r["verdict"]}
+                  for n, r in enumerate(drift)]).to_csv(ans / "drift_answers.csv", index=False)
+    for b in range(0, len(take), BATCH):
+        part = take[b:b + BATCH]
+        pd.DataFrame([{"id": f"{c}:{n}", "line": sheet[(c, n)]["evidence"], "skill": sheet[(c, n)]["skill"],
+                       "definition": sheet[(c, n)]["esco_definition"]} for c, n in part]
+                     ).to_csv(BATCHES / f"batch_{b // BATCH + 1:02d}.csv", index=False)
+    covered = {}
+    took = set(take)
+    for v in top:
+        need = {(c, key[(c, int(i), u)]["row"]) for k, us in top[v].items()
+                for c, i in [k.split("|")] for u in us if (c, int(i), u) in key}
+        covered[v] = not (need - took)
+    (D / "eval" / "label_coverage.json").write_text(json.dumps(covered, indent=1), encoding="utf-8")
+    log(f"label-prep: {len(order)} new rows needed, {len(take)} in {-(-len(take) // BATCH)} batches; "
+        f"{sum(covered.values())}/{len(covered)} variants fully covered")
+
+
+CHUNK = 200
+GEMINI_PROMPT = """# Labelling instructions for Gemini (paste with each chunk)
+
+Paste everything between the two lines below, then the whole contents of one
+chunk file (`chunk_NN.csv`) underneath it. Save Gemini's answer as
+`out/chunk_NN.csv` (same number) in this folder.
+
+---
+You are labelling candidate ESCO skills for single lines of university course
+pages. Each CSV row has an `id`, a `line` from a course page, a candidate ESCO
+`skill` and its ESCO `definition`. Judge each row on its own, using only the
+line shown (not the rest of the course, not other rows).
+
+Verdicts:
+- right: the line names or covers the topic (for knowledge items; a line that
+  only names the topic counts), or shows students doing the activity (for
+  skills and competences).
+- borderline: the topic is named but the activity is not shown, or it is only
+  partly covered, or the skill is too generic to be sure.
+- wrong: the words match in another sense (e.g. "Ohm's Law" -> canon law), or
+  the line does not support the skill. Skills of the form "teach X",
+  "educate on X" or "provide training in X" are wrong unless the course trains
+  teachers.
+
+Answer with CSV only, no commentary, no code fences, exactly one line per input
+row, in the input order, with this header:
+
+id,verdict
+
+where id is copied exactly and verdict is one of right, borderline, wrong.
+---
+"""
+
+
+def gemini_prep(args) -> None:
+    """ALL new rows (no cap), blind, in chunks of CHUNK for the Gemini web app."""
+    new = read_sheet(NEW_SHEET)
+    GEMINI.mkdir(parents=True, exist_ok=True)
+    (GEMINI / "out").mkdir(exist_ok=True)
+    rows = [{"id": f"{r['course']}:{r['row']}", "line": r["evidence"], "skill": r["skill"],
+             "definition": r["esco_definition"]} for r in new]
+    for b in range(0, len(rows), CHUNK):
+        pd.DataFrame(rows[b:b + CHUNK]).to_csv(GEMINI / f"chunk_{b // CHUNK + 1:02d}.csv", index=False)
+    (GEMINI / "GEMINI_PROMPT.md").write_text(GEMINI_PROMPT, encoding="utf-8")
+    log(f"gemini-prep: {len(rows)} rows in {-(-len(rows) // CHUNK)} chunks -> {GEMINI}")
+
+
+def merge_gemini(args) -> None:
+    """Validate each pasted Gemini output against its chunk (same ids, in any
+    order, each once; verdicts right/borderline/wrong), then merge."""
+    errors = []
+    for f in sorted(GEMINI.glob("chunk_*.csv")):
+        out = GEMINI / "out" / f.name
+        if not out.exists():
+            errors.append(f"{f.name}: no output saved as out/{f.name}")
+            continue
+        want = [r["id"] for r in read_sheet(f)]
+        text = out.read_text(encoding="utf-8-sig").strip().strip("`").removeprefix("csv").strip()
+        out.write_text(text + "\n", encoding="utf-8")
+        got = read_sheet(out)
+        ids = [r.get("id", "") for r in got]
+        if sorted(ids) != sorted(want):
+            errors.append(f"{f.name}: ids differ (missing {len(set(want) - set(ids))}, "
+                          f"unexpected {len(set(ids) - set(want))}, duplicated {len(ids) - len(set(ids))})")
+        bad = [r["id"] for r in got if r.get("verdict", "").strip().lower() not in RULES["lenient"] | {"wrong"}]
+        if bad:
+            errors.append(f"{f.name}: {len(bad)} rows with an invalid verdict, e.g. {bad[:3]}")
+    if errors:
+        raise SystemExit("merge-gemini refused:\n  " + "\n  ".join(errors))
+    merge(args)
+
+
+def rescore(args) -> None:
+    """Steps C to E again with Gemini's labels, beside Claude's."""
+    for rater in ("claude", "gemini"):
+        args.rater = rater
+        score(args)
+    sel = {r: json.loads((SELECTION if r == "claude" else
+                          SELECTION.with_name("course_lines_selection_gemini.json")).read_text())
+           for r in ("claude", "gemini")}
+    for name in ("cpu", "overall"):
+        print(f"{name:8} claude: {sel['claude'][name]['winner']:40} gemini: {sel['gemini'][name]['winner']}")
+        print(f"{'':8} LOCO gain vs current: claude {sel['claude'][name]['loco_mean_gain_vs_current']:+.3f}"
+              f"  gemini {sel['gemini'][name]['loco_mean_gain_vs_current']:+.3f}")
+        print(f"{'':8} LOCO vs tool:         claude {sel['claude'][name]['loco_mean_vs_tool']:+.3f}"
+              f"  gemini {sel['gemini'][name]['loco_mean_vs_tool']:+.3f}")
+    args.variant = sorted({sel[r][n]["winner"] for r in sel for n in ("cpu", "overall")}
+                          | set(sel["gemini"]["best_per_family"].values()))
+    args.split, args.limit = "test", 0
+    bench(args)
+
+
+HUMAN = D / "eval" / "human_check.csv"
+HUMAN_KEY = D / "eval" / "human_check.answers.json"
+
+
+def human_check(args) -> None:
+    """40 random new rows with a Claude label, blind (line, skill, definition;
+    empty verdict), for the author; the answers go to a separate file."""
+    cl = new_labels("claude")
+    new = {(r["course"], int(r["row"])): r for r in read_sheet(NEW_SHEET)}
+    pick = random.Random(40).sample(sorted(cl), 40)
+    pd.DataFrame([{"id": f"h{n:02d}", "course": k[0], "line": new[k]["evidence"], "skill": new[k]["skill"],
+                   "definition": new[k]["esco_definition"], "verdict": ""} for n, k in enumerate(pick)]
+                 ).to_csv(HUMAN, index=False)
+    HUMAN_KEY.write_text(json.dumps({f"h{n:02d}": {"course": k[0], "row": k[1], "claude": cl[k]}
+                                     for n, k in enumerate(pick)}, indent=1), encoding="utf-8")
+    log(f"human-check: 40 rows -> {HUMAN} (answers in {HUMAN_KEY.name}; don't open before labelling)")
+
+
+def kappa(a: list[str], b: list[str]) -> float:
+    cats = sorted(set(a) | set(b))
+    po = np.mean([x == y for x, y in zip(a, b)])
+    pe = sum((a.count(c) / len(a)) * (b.count(c) / len(b)) for c in cats)
+    return float((po - pe) / (1 - pe)) if pe < 1 else float("nan")
+
+
+def human_agree(args) -> None:
+    """The author's verdicts in human_check.csv against Claude's and, once
+    merged, Gemini's: agreement and Cohen's kappa, three verdicts and lenient."""
+    key = json.loads(HUMAN_KEY.read_text(encoding="utf-8"))
+    gm = new_labels("gemini")
+    mine = {r["id"]: r["verdict"].strip().lower() for r in read_sheet(HUMAN)}
+    for rater in ("claude", "gemini"):
+        pairs = [(mine[i], k["claude"] if rater == "claude" else gm.get((k["course"], k["row"]), ""))
+                 for i, k in key.items() if mine.get(i) in RULES["lenient"] | {"wrong"}]
+        pairs = [(a, b) for a, b in pairs if b]
+        if not pairs:
+            print(f"{rater}: no labelled pairs")
+            continue
+        a, b = map(list, zip(*pairs))
+        len_ = lambda xs: ["ok" if x != "wrong" else "wrong" for x in xs]
+        print(f"you vs {rater} ({len(pairs)} rows): agreement {np.mean([x == y for x, y in pairs]):.2f}, "
+              f"kappa {kappa(a, b):.2f}; lenient agreement {np.mean([x == y for x, y in zip(len_(a), len_(b))]):.2f}, "
+              f"kappa {kappa(len_(a), len_(b)):.2f}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("pool")
+    sub.add_parser("merge")
+    sub.add_parser("score")
+    sub.add_parser("label-prep")
+    sub.add_parser("gemini-prep")
+    sub.add_parser("merge-gemini")
+    sub.add_parser("rescore")
+    sub.add_parser("human-check")
+    sub.add_parser("human-agree")
+    b = sub.add_parser("bench")
+    b.add_argument("variant", nargs="*", default=[])
+    b.add_argument("--split", default="test", choices=["dev", "test"])
+    b.add_argument("--limit", type=int, default=0, help="first N queries only, not saved")
+    a = ap.parse_args()
+    {"pool": pool, "merge": merge, "score": score, "bench": bench,
+     "label-prep": label_prep, "gemini-prep": gemini_prep, "merge-gemini": merge_gemini,
+     "rescore": rescore, "human-check": human_check, "human-agree": human_agree}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

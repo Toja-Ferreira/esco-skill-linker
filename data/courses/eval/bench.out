@@ -1,0 +1,5 @@
+02:06:39  bench current: cached
+02:06:40  GPU: 0.00 GiB allocated by this process
+02:08:00  bench bm25 0.2: 97 ms per description
+02:08:59  bench bm25 0.2, clean: 93 ms per description
+02:08:59  GPU: 0.03 GiB allocated by this process

@@ -1,0 +1,22 @@
+# Night log, 2026-11-26 (branch course-lines)
+
+- 01:36 pool restarted with the GPU-memory fix, resumable parts and pool.log.
+- 01:43 pass 1 (skill groups off) saved; GPU back to 0.03 GiB after it.
+- 01:44 pass 2 (skill groups on) running.
+- 01:46 overnight task received; working while the pool finishes: benchmark harness (step E), Gemini handoff format (B6).
+- 01:47 parity fixture: commit 3645d54f's linker (git archive into a temp dir, run in a subprocess) on the 123 dev lines + first 50 test occupation descriptions -> tests/fixtures/parity_3645d54f.json.
+- 01:48 tests/test_linker.py (unittest; pytest is not installed and installs are not allowed). Line-cleaning tests pass.
+- 01:50 added subcommands: bench (occupation benchmark per variant), label-prep, merge (claude-new + hash check of the 608 rows), score (step C + fixed rule of step D, LOCO), gemini-prep, merge-gemini, rescore. Selection rule written before any new label exists.
+- 01:50 sha256 of the original sheets saved to original_sheets.sha256.
+- Gemini handoff: no saved Gemini prompt exists in esco-course-agent or here (searched README, docs/findings.md, results/); the original sheet was the blind labelsheet CSV (course,row,skill,esco_definition,evidence,verdict,note,skill_id,reuse_level) labelled in the Gemini web app. GEMINI_PROMPT.md reconstructs the rule from the handoff.
+- 01:51 pass 2 saved. 01:53 Qwen3-Reranker-0.6B: 14,518 pairs in 76 s (5.2 ms/pair); 02:02 Qwen3-Reranker-4B: 14,518 pairs in 495 s (34 ms/pair), 7.58 GiB allocated, no spill.
+- 02:02 pool done, first assembly: 1,116 new rows. Check against the original sheet: the current linker's top 3 reproduces the 3645d54f sheet on all 123 lines; the tool's did not on 10 lines. Cause: my label resolver let skill-group labels compete with skill labels ("mathematics" is both a skill and ISCED-F 0541; "working in teams" is a skill alt label and a group's preferred label). Fixed: skills first, groups only as fallback (the original rule knew only skills). Re-assembled from the saved parts: tool top 3 now identical to the sheet on all 123 lines.
+- 02:03 POOL SUMMARY: 140 variants; 1,713 (line, concept) rows; 608 already labelled (all of the original sheet); 1,105 new rows to label. Under the 2,500 cap: every variant can be fully labelled.
+- 02:03 label-prep: all 1,105 new rows in 12 batches of 100 (+ batch_00: drift check, 50 random original Claude rows); 140/140 variants fully covered (cap not reached). Gemini chunks written (6 x <=200 rows).
+- 02:03-02:05 four fresh labelling subagents (blind batches only, rule only). Each wrote batch_NN.labels.csv after every batch. Two reported fixing a misaligned verdict list before saving (row-count check). All 13 label files validated: ids identical to the input, in order; verdicts valid.
+- 02:05 DRIFT CHECK (50 original Claude rows, re-labelled blind): agreement 0.92 three verdicts, 0.94 lenient, 0.98 strict. Above 0.8.
+- 02:05 extra check (not asked): a fifth fresh subagent re-labelled 60 random new rows (20 per agent of batches 04-12, which worked fastest): agreement 0.90 three-way, 0.93 lenient; by agent 0.85 / 0.90 / 0.95. No sign of misaligned rows. Raters split on "teach linguistics" in plurilingual-intercultural-education (does that course train teachers?).
+- 02:05 merge: 1,713 rows (608 original + 1,105 claude-new). sha256 of the original sheets checked before and after: unchanged.
+- 02:04 bench, current default, test split: nDCG@10 0.379395, P@10 0.291612, R@10 0.155352 = results/fusion_test.csv (hybrid en wsf 0.4) to 6 decimals. MRR 0.6960 vs 0.6998: bench keeps the top 10 only, so first essential hits below 10 count 0 (MRR not used for decisions).
+- 02:06 score: 140 variants fully labelled. CPU winner "bm25 0.1, names 0.4"; overall "bm25 0.1, qwen3-4b".
+- 02:07 bench (step E) started: current, bm25 0.2, bm25 0.2 clean, bm25 0.1 names 0.4, bm25 0.0 qwen3-0.6b, bm25 0.1 qwen3-4b. The prompt family has no bench run: both prompt variants lose on dev and are not candidates.

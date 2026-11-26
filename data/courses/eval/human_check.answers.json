@@ -1,0 +1,202 @@
+{
+ "h00": {
+  "course": "programming-fundamentals",
+  "row": 215,
+  "claude": "wrong"
+ },
+ "h01": {
+  "course": "tourism-economics",
+  "row": 110,
+  "claude": "wrong"
+ },
+ "h02": {
+  "course": "industrial-electronics",
+  "row": 66,
+  "claude": "borderline"
+ },
+ "h03": {
+  "course": "molecular-cell-biology-labs",
+  "row": 71,
+  "claude": "wrong"
+ },
+ "h04": {
+  "course": "molecular-cell-biology-labs",
+  "row": 147,
+  "claude": "wrong"
+ },
+ "h05": {
+  "course": "maths-and-statistics",
+  "row": 254,
+  "claude": "wrong"
+ },
+ "h06": {
+  "course": "maths-and-statistics",
+  "row": 94,
+  "claude": "right"
+ },
+ "h07": {
+  "course": "plurilingual-intercultural-education",
+  "row": 111,
+  "claude": "right"
+ },
+ "h08": {
+  "course": "molecular-cell-biology-labs",
+  "row": 136,
+  "claude": "wrong"
+ },
+ "h09": {
+  "course": "programming-fundamentals",
+  "row": 178,
+  "claude": "wrong"
+ },
+ "h10": {
+  "course": "industrial-electronics",
+  "row": 59,
+  "claude": "wrong"
+ },
+ "h11": {
+  "course": "tourism-economics",
+  "row": 117,
+  "claude": "wrong"
+ },
+ "h12": {
+  "course": "maths-and-statistics",
+  "row": 97,
+  "claude": "wrong"
+ },
+ "h13": {
+  "course": "industrial-electronics",
+  "row": 122,
+  "claude": "wrong"
+ },
+ "h14": {
+  "course": "maths-and-statistics",
+  "row": 245,
+  "claude": "wrong"
+ },
+ "h15": {
+  "course": "programming-fundamentals",
+  "row": 219,
+  "claude": "wrong"
+ },
+ "h16": {
+  "course": "industrial-electronics",
+  "row": 109,
+  "claude": "right"
+ },
+ "h17": {
+  "course": "maths-and-statistics",
+  "row": 193,
+  "claude": "wrong"
+ },
+ "h18": {
+  "course": "plurilingual-intercultural-education",
+  "row": 39,
+  "claude": "borderline"
+ },
+ "h19": {
+  "course": "maths-and-statistics",
+  "row": 64,
+  "claude": "right"
+ },
+ "h20": {
+  "course": "molecular-cell-biology-labs",
+  "row": 81,
+  "claude": "borderline"
+ },
+ "h21": {
+  "course": "plurilingual-intercultural-education",
+  "row": 63,
+  "claude": "borderline"
+ },
+ "h22": {
+  "course": "maths-and-statistics",
+  "row": 128,
+  "claude": "wrong"
+ },
+ "h23": {
+  "course": "tourism-economics",
+  "row": 87,
+  "claude": "wrong"
+ },
+ "h24": {
+  "course": "tourism-economics",
+  "row": 108,
+  "claude": "borderline"
+ },
+ "h25": {
+  "course": "maths-and-statistics",
+  "row": 31,
+  "claude": "wrong"
+ },
+ "h26": {
+  "course": "programming-fundamentals",
+  "row": 110,
+  "claude": "wrong"
+ },
+ "h27": {
+  "course": "industrial-electronics",
+  "row": 101,
+  "claude": "wrong"
+ },
+ "h28": {
+  "course": "plurilingual-intercultural-education",
+  "row": 44,
+  "claude": "right"
+ },
+ "h29": {
+  "course": "plurilingual-intercultural-education",
+  "row": 85,
+  "claude": "wrong"
+ },
+ "h30": {
+  "course": "molecular-cell-biology-labs",
+  "row": 34,
+  "claude": "right"
+ },
+ "h31": {
+  "course": "maths-and-statistics",
+  "row": 147,
+  "claude": "right"
+ },
+ "h32": {
+  "course": "plurilingual-intercultural-education",
+  "row": 33,
+  "claude": "wrong"
+ },
+ "h33": {
+  "course": "maths-and-statistics",
+  "row": 165,
+  "claude": "borderline"
+ },
+ "h34": {
+  "course": "tourism-economics",
+  "row": 102,
+  "claude": "wrong"
+ },
+ "h35": {
+  "course": "plurilingual-intercultural-education",
+  "row": 30,
+  "claude": "right"
+ },
+ "h36": {
+  "course": "molecular-cell-biology-labs",
+  "row": 165,
+  "claude": "wrong"
+ },
+ "h37": {
+  "course": "programming-fundamentals",
+  "row": 221,
+  "claude": "wrong"
+ },
+ "h38": {
+  "course": "maths-and-statistics",
+  "row": 155,
+  "claude": "borderline"
+ },
+ "h39": {
+  "course": "maths-and-statistics",
+  "row": 263,
+  "claude": "wrong"
+ }
+}
