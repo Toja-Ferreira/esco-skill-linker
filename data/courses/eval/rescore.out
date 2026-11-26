@@ -4,46 +4,30 @@ Gemini drift check (608 original rows, relabelled with GEMINI_PROMPT.md):
   strict          agreement 0.85  kappa 0.53
   lenient share: original 0.42, now 0.48
   ! below 0.8: this run does not reproduce the original Gemini labelling well
-17:02:42  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
-17:03:03  score (gemini-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.2, qwen3-4b
+17:53:11  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
+17:53:30  score (gemini-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.2, qwen3-4b
 cpu      claude-uniform: bm25 0.2, names 0.4               gemini-uniform: bm25 0.2, names 0.4             
          LOCO gain vs current: claude-uniform +0.039  gemini-uniform +0.013
          LOCO vs tool:         claude-uniform -0.078  gemini-uniform -0.085
 overall  claude-uniform: bm25 0.1, qwen3-4b                gemini-uniform: bm25 0.2, qwen3-4b              
          LOCO gain vs current: claude-uniform +0.240  gemini-uniform +0.161
          LOCO vs tool:         claude-uniform +0.123  gemini-uniform +0.064
-17:03:04  bench current: cached
-17:03:04  bench bm25 0.1, qwen3-4b: cached
-17:03:04  bench bm25 0.2: cached
-17:03:04  bench bm25 0.2, names 0.4: cached
-17:03:05  GPU: 0.00 GiB allocated by this process
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-17:29:39  bench bm25 0.2, qwen3-4b: 2486 ms per description
-17:29:40  GPU: 0.03 GiB allocated by this process
-17:30:52  bench bm25 0.3, clean: 94 ms per description
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/toja/esco-skill-linker/experiments/18_course_lines.py", line 1379, in <module>
-    main()
-  File "/home/toja/esco-skill-linker/experiments/18_course_lines.py", line 1372, in main
-    {"pool": pool, "merge": merge, "score": score, "bench": bench,
-  File "/home/toja/esco-skill-linker/experiments/18_course_lines.py", line 996, in rescore
-    bench(args)
-  File "/home/toja/esco-skill-linker/experiments/18_course_lines.py", line 666, in bench
-    cfg = parse_variant(v)
-          ^^^^^^^^^^^^^^^^
-  File "/home/toja/esco-skill-linker/experiments/18_course_lines.py", line 641, in parse_variant
-    raise ValueError(f"unknown variant part '{part}' in '{v}'")
-ValueError: unknown variant part 'prompt title' in 'prompt title'
 
-=== bench rerun by hand after the crash above (all cached; 'prompt title' left out: parse_variant has no such part) ===
-17:31:30  bench current: cached
-17:31:30  bench bm25 0.1, qwen3-4b: cached
-17:31:30  bench bm25 0.2: cached
-17:31:30  bench bm25 0.2, names 0.4: cached
-17:31:30  bench bm25 0.2, qwen3-4b: cached
-17:31:30  bench bm25 0.3, clean: cached
+| | P@3, claude | P@3, gemini | − current [95% CI], claude | − current [95% CI], gemini | courses won (of 6), claude | courses won (of 6), gemini | − tool [95% CI], claude | − tool [95% CI], gemini | LOCO − current / − tool, claude | LOCO − current / − tool, gemini |
+|---|---|---|---|---|---|---|---|---|---|---|
+| current (BM25 0.4) | 0.472 | 0.444 |  |  |  |  | -0.114 [-0.174, -0.053] | -0.100 [-0.124, -0.075] |  |  |
+| tool | 0.585 | 0.545 | +0.114 [+0.053, +0.174] | +0.100 [+0.075, +0.124] | 5 | 6 |  |  |  |  |
+| `course_lines` (bm25 0.2, names 0.4) | 0.531 | 0.488 | +0.060 [+0.017, +0.098] | +0.043 [+0.012, +0.071] | 5 | 4 | -0.054 [-0.141, +0.015] | -0.057 [-0.111, -0.011] | +0.039 / -0.078 | +0.013 / -0.085 |
+| previous `course_lines` (bm25 0.2, names 0.2) | 0.515 | 0.472 | +0.043 [+0.010, +0.073] | +0.027 [+0.000, +0.056] | 4 | 4 | -0.070 [-0.146, -0.003] | -0.073 [-0.115, -0.026] | not picked (bm25 0.2, names 0.4) | not picked (bm25 0.2, names 0.4) |
+| `course_lines_rerank` (bm25 0.1, qwen3-4b) | 0.726 | 0.626 | +0.255 [+0.167, +0.347] | +0.182 [+0.127, +0.224] | 6 | 6 | +0.141 [+0.040, +0.232] | +0.081 [+0.027, +0.120] | +0.240 / +0.123 | not picked (bm25 0.2, qwen3-4b) |
+17:53:31  bench current: cached
+17:53:31  bench bm25 0.1, qwen3-4b: cached
+17:53:31  bench bm25 0.2: cached
+17:53:31  bench bm25 0.2, names 0.4: cached
+17:53:31  bench bm25 0.2, qwen3-4b: cached
+17:53:31  bench bm25 0.3, clean: cached
+17:53:32  GPU: 0.00 GiB allocated by this process
+17:54:48  bench prompt title: 91 ms per description
             variant split  queries  ndcg@10  precision@10  recall@10      mrr  ndcg@10 - current ndcg@10 - current ci  precision@10 - current precision@10 - current ci
             current  test      608 0.379395      0.291612   0.155352 0.696018           0.000000           [0.0, 0.0]                0.000000                [0.0, 0.0]
  bm25 0.1, qwen3-4b  test      608 0.408314      0.324671   0.172990 0.716602           0.028919     [0.0182, 0.0401]                0.033059          [0.0232, 0.0429]
@@ -51,3 +35,4 @@ ValueError: unknown variant part 'prompt title' in 'prompt title'
 bm25 0.2, names 0.4  test      608 0.375507      0.288158   0.154148 0.694524          -0.003888    [-0.0098, 0.0019]               -0.003454         [-0.0094, 0.0028]
  bm25 0.2, qwen3-4b  test      608 0.409816      0.326316   0.173650 0.716596           0.030421     [0.0197, 0.0417]                0.034704          [0.0247, 0.0444]
     bm25 0.3, clean  test      608 0.377727      0.290296   0.154643 0.693342          -0.001668    [-0.0044, 0.0011]               -0.001316         [-0.0046, 0.0018]
+       prompt title  test      608 0.375108      0.289474   0.154220 0.687137          -0.004287   [-0.0069, -0.0015]               -0.002138         [-0.0053, 0.0012]

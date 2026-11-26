@@ -150,3 +150,13 @@
 17:31:30  bench bm25 0.2, names 0.4: cached
 17:31:30  bench bm25 0.2, qwen3-4b: cached
 17:31:30  bench bm25 0.3, clean: cached
+17:53:11  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
+17:53:30  score (gemini-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.2, qwen3-4b
+17:53:31  bench current: cached
+17:53:31  bench bm25 0.1, qwen3-4b: cached
+17:53:31  bench bm25 0.2: cached
+17:53:31  bench bm25 0.2, names 0.4: cached
+17:53:31  bench bm25 0.2, qwen3-4b: cached
+17:53:31  bench bm25 0.3, clean: cached
+17:53:32  GPU: 0.00 GiB allocated by this process
+17:54:48  bench prompt title: 91 ms per description

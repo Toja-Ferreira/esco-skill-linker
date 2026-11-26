@@ -1,8 +1,9 @@
 # Experiment 18: course lines, linker vs the EC's ESCO Open Access Mapping tool
 
-Branch `course-lines` (local commits only, nothing pushed). **Still provisional:** every
-number here rests on LLM labels from Claude, the same model family that wrote this code. The
-Gemini relabelling and your 60-row human check are still to come.
+Branch `course-lines` (local commits only, nothing pushed). The primary numbers rest on LLM
+labels from Claude, the same model family that wrote this code. The Gemini relabelling and your
+60-row human check are now in (see "Rater conditions" and the side-by-side headline). The final
+test on new course pages is still to come.
 
 ## Update 26 Nov: one labelling condition for every row
 
@@ -29,8 +30,8 @@ The old labels are kept as `claude-orig` and `claude-new-overnight`.
 |---|---:|---:|---:|---|---:|---|---|---:|---:|
 | current (BM25 0.4) | 0.472 | 0.577 | 0.222 | | | −0.114 [−0.174, −0.053] | | 0.496 | 0.469 |
 | tool | 0.585 | 0.707 | 0.301 | +0.114 [+0.053, +0.174] | 5 | | | 0.612 | 0.572 |
-| CPU profile `course_lines` (BM25 0.2, names 0.2) | 0.515 | 0.577 | 0.241 | +0.043 [+0.010, +0.073] | 4 | −0.070 [−0.146, −0.003] | not picked (below) | 0.553 | 0.512 |
-| CPU rule's pick now: BM25 0.2, names 0.4 (not a profile) | 0.531 | 0.593 | 0.249 | +0.060 [+0.017, +0.098] | 5 | −0.054 [−0.141, +0.015] | +0.057 / −0.059 | 0.550 | |
+| previous CPU profile (BM25 0.2, names 0.2) | 0.515 | 0.577 | 0.241 | +0.043 [+0.010, +0.073] | 4 | −0.070 [−0.146, −0.003] | not picked (below) | 0.553 | 0.512 |
+| **CPU profile `course_lines` now: BM25 0.2, names 0.4** | 0.531 | 0.593 | 0.249 | +0.060 [+0.017, +0.098] | 5 | −0.054 [−0.141, +0.015] | +0.039 / −0.078 | 0.550 | |
 | **4B profile `course_lines_rerank` (BM25 0.1, Qwen3-4B)** | **0.726** | **0.805** | **0.382** | **+0.255 [+0.167, +0.347]** | **6** | **+0.141 [+0.040, +0.232]** | **+0.240 / +0.123** | 0.726 | 0.724 |
 
 With skill groups on, lenient P@3 is:
@@ -39,17 +40,43 @@ With skill groups on, lenient P@3 is:
 |---|---:|
 | current | 0.504 |
 | tool as shown | 0.627 |
-| CPU profile | 0.526 |
-| BM25 0.2, names 0.4 | 0.534 |
+| previous CPU profile (names 0.2) | 0.526 |
+| CPU profile now (names 0.4) | 0.534 |
 | 4B profile | 0.775 (+0.148 [+0.004, +0.276] over the tool) |
 
 Occupation benchmark (nDCG@10 − current; it doesn't depend on these labels):
 
 | | nDCG@10 − current [95% CI] |
 |---|---|
-| CPU profile | −0.002 |
-| BM25 0.2, names 0.4 | −0.004 [−0.010, +0.002] (within noise; newly benchmarked) |
-| 4B profile | +0.029 |
+| previous CPU profile (names 0.2) | −0.002 |
+| CPU profile now (names 0.4) | −0.004 [−0.010, +0.002] (within noise) |
+| 4B profile | +0.029 [+0.018, +0.040] |
+
+### Headline side by side: Claude and Gemini labels
+
+Lenient P@3, skill groups excluded, teacher decision applied to both. `rescore` prints this
+table. Leave one course out (LOCO) is the selection rule's pick on each fold, so it is
+given only where the rule picks that profile on the full set; where it picks another variant,
+the cell names it.
+
+| | P@3, claude | P@3, gemini | − current [95% CI], claude | − current [95% CI], gemini | courses won (of 6), claude | courses won (of 6), gemini | − tool [95% CI], claude | − tool [95% CI], gemini | LOCO − current / − tool, claude | LOCO − current / − tool, gemini |
+|---|---|---|---|---|---|---|---|---|---|---|
+| current (BM25 0.4) | 0.472 | 0.444 |  |  |  |  | −0.114 [−0.174, −0.053] | −0.100 [−0.124, −0.075] |  |  |
+| tool | 0.585 | 0.545 | +0.114 [+0.053, +0.174] | +0.100 [+0.075, +0.124] | 5 | 6 |  |  |  |  |
+| `course_lines` (BM25 0.2, names 0.4) | 0.531 | 0.488 | +0.060 [+0.017, +0.098] | +0.043 [+0.012, +0.071] | 5 | 4 | −0.054 [−0.141, +0.015] | −0.057 [−0.111, −0.011] | +0.039 / −0.078 | +0.013 / −0.085 |
+| previous `course_lines` (BM25 0.2, names 0.2) | 0.515 | 0.472 | +0.043 [+0.010, +0.073] | +0.027 [+0.000, +0.056] | 4 | 4 | −0.070 [−0.146, −0.003] | −0.073 [−0.115, −0.026] | not picked (BM25 0.2, names 0.4) | not picked (BM25 0.2, names 0.4) |
+| `course_lines_rerank` (BM25 0.1, Qwen3-4B) | 0.726 | 0.626 | +0.255 [+0.167, +0.347] | +0.182 [+0.127, +0.224] | 6 | 6 | +0.141 [+0.040, +0.232] | +0.081 [+0.027, +0.120] | +0.240 / +0.123 | not picked (BM25 0.2, Qwen3-4B) |
+
+- **Both raters rank the systems the same way:** current < previous CPU profile < CPU profile
+  < tool < 4B profile. Gemini's numbers are lower across the board, but the gaps point the same
+  way.
+- **CPU profile:** the rule picks BM25 0.2, names 0.4 on the full set under both raters. On
+  leave-one-course-out folds it picks it 5 of 6 times under Claude, but only 2 of 6 under
+  Gemini; the other Gemini folds pick names 0.4–0.6 neighbours. Under Gemini it stays
+  significantly behind the tool: −0.057 [−0.111, −0.011].
+- **4B profile:** it beats the tool under both raters. With Gemini labels the gap is
+  +0.081 [+0.027, +0.120], against +0.141 under Claude. Gemini's rule prefers BM25 0.2 with the
+  same reranker: +0.030 nDCG@10 on occupations, level with BM25 0.1 (+0.029).
 
 ### The teacher-training decision
 
@@ -103,11 +130,14 @@ The tool gains most: its plurilingual top 3 holds more "teach languages"-type it
 - **`course_lines` (BM25 0.2, names 0.2) is no longer the CPU winner.**
   - The rule's dev-only pick is now "BM25 0.2, names 0.4": 0.531, 5 of 6 courses. I benchmarked
     it on occupations: −0.004 [−0.010, +0.002], within noise. So, unlike the earlier pick, it
-    passes, and the rule picks it on the full set and on all 6 leave-one-course-out folds
-    (+0.057 over the current linker, −0.059 against the tool).
+    passes. The rule picks it on the full set and on 5 of 6 leave-one-course-out folds (the
+    molecular biology fold picks BM25 0.1, names 0.2): +0.039 over the current linker, −0.078
+    against the tool. (An earlier version of this report said "all 6 folds, +0.057 / −0.059";
+    the selection file never said that.)
   - `course_lines` scores 0.515 and wins 4 of 6 courses.
-  - **Not switched; see the decision rule below.** That changes `PROFILES` in `src/linker.py`, the test
-    fixture and the tests. Both CPU candidates stay well behind the tool either way. The
+  - **Switched under the decision rule below** (26 Nov): `PROFILES` in `src/linker.py`, the
+    `course_lines` top 3 in `tests/fixtures/course_lines_top3.json` (75 of 123 lines change),
+    and the tests. The full suite passes, including parity of the default with 3645d54f. Both CPU candidates stay well behind the tool either way. The
     difference between them (0.016) is small against the intervals, and it is sensitive to
     labelling details: the teacher decision alone moved the pick.
 - The 0.6B reranker is about level with the tool and still loses on occupations.
@@ -128,6 +158,33 @@ for names 0.2 against 0.4. So the check can only contradict the switch indirectl
 be low agreement with both raters, or a systematic disagreement on the rows involved. It can't
 confirm a 0.016 difference.
 
+**Outcome (26 Nov): switched.**
+1. Occupation benchmark: −0.004 [−0.010, +0.002], within noise. It passes.
+2. The rule's CPU pick is BM25 0.2, names 0.4 under `claude-uniform` and under
+   `gemini-uniform`.
+3. The human check doesn't contradict it. Your agreement is 0.77 (kappa 0.65) with
+   `claude-uniform` and 0.62 (kappa 0.43) with `gemini-uniform`: not low with both.
+
+### Rater conditions
+
+- **Claude labels are primary**, decided before the Gemini labels and the human check.
+  `gemini-uniform` is a secondary rater.
+- **Gemini web, model "Auto".** The fixed models (Everyday help / Deeper analysis / Code &
+  complex work) were locked on the account, so the model behind each chat is unknown and may
+  differ between the 9 chunks. Each chunk was a fresh chat with the prompt pasted as text and the
+  chunk attached as a file. Pasting the whole chunk didn't work: the input box cuts text at about
+  32,000 characters. In every chat Gemini read the file with its code tool before answering.
+  All 9 answers passed `check-gemini` first time. The log is
+  `gemini_web/out/LOG.md`.
+- **Drift against the original Gemini labels** (608 rows): agreement 0.71, kappa 0.51 on three
+  verdicts, below the 0.8 bar. This run is more lenient: right/borderline share 0.42 → 0.48.
+  Model, prompt and fields all changed, so this is drift of the conditions, not of a model.
+- **Human agreement** (60 rows): 0.77 (kappa 0.65) with `claude-uniform`, 0.62 (kappa 0.43)
+  with `gemini-uniform`. On the 30 disagreement rows it is 0.83 against 0.53.
+- **Don't compare the new Gemini labels with the agent repo's original Gemini numbers.** They come
+  from another model setting, prompt, field set and row set. Only `gemini-orig` here is from that
+  run, and it drifts as above.
+
 ### Labelling conditions
 
 | rater × rows | course | line | skill | ESCO definition | rule | other fields shown |
@@ -136,7 +193,7 @@ confirm a 0.016 difference.
 | Claude, original 608 (`claude-orig`) | column | **cut to 220–240 characters** | yes | **cut to 90–110 characters**; placeholder on 22 | older short rule | row number, skill URI, reuse level |
 | Claude subagents, 1,105 new (`claude-new-overnight`) | in the id (`course:row`) | full | yes | full; blank on 97 (ESCO has none) | clarified rule | row number in the id |
 | **Claude subagents, all 1,713 (`claude-uniform`, primary)** | column | full | yes | full; "(no ESCO description)" on 100 | clarified rule + the definition sentence | opaque id only |
-| Gemini web, all 1,713 (`gemini-uniform`, to come) | column | full | yes | full; "(no ESCO description)" on 100 | word for word the same as `claude-uniform`, + the teacher decision | opaque id only |
+| Gemini web "Auto", all 1,713 (`gemini-uniform`, secondary) | column | full | yes | full; "(no ESCO description)" on 100 | word for word the same as `claude-uniform`, + the teacher decision | opaque id only |
 | Claude subagent, 25 teach rows of plurilingual education (overrides `claude-uniform`) | column | full | yes | full | as `claude-uniform` + "This course trains teachers." | opaque id only |
 | You, 60 human-check rows | column | full | yes | full, wrapped; "(no ESCO description)" on 3 | short form of the same rule | opaque id only |
 

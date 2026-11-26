@@ -79,5 +79,19 @@ class GeminiCheck(unittest.TestCase):
                 self.assertIn(want, errs)
 
 
+class Variants(unittest.TestCase):
+    def test_every_scored_variant_parses(self):
+        """rescore benchmarks winners and best-per-family picks, which can be
+        any variant of ours (not the tool): all must parse."""
+        import json
+        names = list(json.loads(exp.EVAL_KEY.read_text(encoding="utf-8")))
+        ours = [v for v in names if not v.startswith("tool")]
+        self.assertIn("prompt title", ours)
+        for v in ours:
+            exp.parse_variant(v)
+        self.assertEqual(exp.parse_variant("prompt sts")["prompt"], "sts")
+        self.assertEqual(exp.parse_variant("bm25 0.2, names 0.4, clean")["name_weight"], 0.4)
+
+
 if __name__ == "__main__":
     unittest.main()

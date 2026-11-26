@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.linker import REPO_ROOT, SkillLinker, clean, clean_line
+from src.linker import PROFILES, REPO_ROOT, SkillLinker, clean, clean_line
 from src.retrieval.bm25 import build_documents
 from src.retrieval.dense import MODELS, DenseIndex
 from src.retrieval.rerank import rerank_at_depth
@@ -122,9 +122,9 @@ def tool_top(cands: list[str], res: Resolver, groups: bool) -> list[str]:
     return out[:TOP]
 
 
-def prompt_index(L: SkillLinker, kind: str) -> tuple[DenseIndex, str]:
-    """EmbeddingGemma document index and query prompt under another prompt
-    format, for the prompt check. Cached like the deployed index."""
+def prompt_index(L: SkillLinker, kind: str) -> DenseIndex:
+    """EmbeddingGemma document index, with its query prompt, under another
+    prompt format, for the prompt check. Cached like the deployed index."""
     texts = pd.read_parquet(REPO_ROOT / "data" / "processed" / "texts.parquet")
     labels = pd.read_parquet(REPO_ROOT / "data" / "processed" / "labels.parquet")
     uris = [u for u in L.uris if not L.skill_type.get(u) == "skill group"]
@@ -143,7 +143,8 @@ def prompt_index(L: SkillLinker, kind: str) -> tuple[DenseIndex, str]:
         q = "task: sentence similarity | query: "
         spec = replace(spec, doc_prefix=q)
     idx = DenseIndex(spec, model=L.dense.model).build(uris, docs, "en", f"labels_desc_prompt_{kind}")
-    return idx, q
+    idx.spec = replace(idx.spec, query_prefix=q)
+    return idx
 
 
 PARTS = D / "eval" / "parts"
@@ -196,8 +197,7 @@ def first_stages(groups: bool, lines: list[dict]) -> dict:
         L.name_weight, L.weight, L.lines = 0.0, 0.4, False
         deployed = L.dense
         for kind in ("title", "sts"):        # the prompt check, at the deployed setting
-            idx, q = prompt_index(L, kind)
-            idx.spec = replace(idx.spec, query_prefix=q)
+            idx = prompt_index(L, kind)
             L.dense = idx
             out[f"prompt {kind}"] = {f"{ln['course']}|{ln['line']}": L.link(ln["text"], k=TOP)[0]
                                      for ln in lines}
@@ -621,11 +621,15 @@ def score(args) -> None:
 
 def parse_variant(v: str) -> dict:
     """A variant name -> SkillLinker settings. "bm25 0.2, names 0.4, clean,
-    groups, qwen3-0.6b"; "current" is the deployed configuration."""
+    groups, qwen3-0.6b"; "current" is the deployed configuration; "prompt
+    title" and "prompt sts" are the deployed configuration with another
+    EmbeddingGemma prompt format (the prompt check)."""
     out = {"bm25_weight": 0.4, "name_weight": 0.0, "lines": False,
-           "skill_groups": False, "cross_rerank": None}
+           "skill_groups": False, "cross_rerank": None, "prompt": None}
     if v == "current":
         return out
+    if v in ("prompt title", "prompt sts"):
+        return {**out, "prompt": v.split()[1]}
     for part in (p.strip() for p in v.split(",")):
         if part.startswith("bm25 "):
             out["bm25_weight"] = float(part.split()[1])
@@ -669,13 +673,15 @@ def bench(args) -> None:
             per[v] = pd.read_csv(path).set_index("query").to_dict("index")
             log(f"bench {v}: cached")
             continue
-        need = (cfg["skill_groups"], cfg["cross_rerank"], bool(cfg["name_weight"]))
+        need = (cfg["skill_groups"], cfg["cross_rerank"], bool(cfg["name_weight"]), cfg["prompt"])
         if built != need:
             L = None
             free_gpu()
             L = SkillLinker("en", skill_groups=cfg["skill_groups"],
                             cross_rerank=cfg["cross_rerank"],
                             name_weight=0.2 if cfg["name_weight"] else 0.0)
+            if cfg["prompt"]:
+                L.dense = prompt_index(L, cfg["prompt"])
             built = need
         L.weight, L.name_weight, L.lines = cfg["bm25_weight"], cfg["name_weight"], cfg["lines"]
         t0 = time.perf_counter()
@@ -990,10 +996,61 @@ def rescore(args) -> None:
             f"{r} {sel[r][name]['loco_mean_gain_vs_current']:+.3f}" for r in raters))
         print(f"{'':8} LOCO vs tool:         " + "  ".join(
             f"{r} {sel[r][name]['loco_mean_vs_tool']:+.3f}" for r in raters))
+    print()
+    print(headline(raters))
     args.variant = sorted({sel[r][n]["winner"] for r in sel for n in ("cpu", "overall")}
                           | set(sel["gemini-uniform"]["best_per_family"].values()))
     args.split, args.limit = "test", 0
     bench(args)
+
+
+def profile_variant(name: str) -> str:
+    """The experiment-18 variant a PROFILES entry is."""
+    p = PROFILES[name]
+    return (f"bm25 {p['bm25_weight']:.1f}" + (f", names {p['name_weight']:.1f}" if p.get("name_weight") else "")
+            + (f", {p['cross_rerank']}" if p.get("cross_rerank") else ""))
+
+
+def headline(raters: tuple[str, ...]) -> str:
+    """The report's headline table (lenient P@3, groups excluded), one column
+    per rater for each figure, as markdown."""
+    rows = [("current (BM25 0.4)", "bm25 0.4", None), ("tool", "tool", None)]
+    for name, sel_key in (("course_lines", "cpu"), ("course_lines_rerank", "overall")):
+        v = profile_variant(name)
+        rows.append((f"`{name}` ({v})", v, sel_key))
+    if "bm25 0.2, names 0.2" not in [r[1] for r in rows]:
+        rows.insert(3, ("previous `course_lines` (bm25 0.2, names 0.2)", "bm25 0.2, names 0.2", "cpu"))
+    sc = {}
+    for r in raters:
+        df = pd.read_csv(SCORES if r == RATER else SCORES.with_name(f"course_lines_scores_{r}.csv"))
+        sc[r] = df[(df.rater == r) & (df.rule == "lenient")].set_index("variant")
+    sel = {r: json.loads(selection_path(r).read_text()) for r in raters}
+
+    def diff(x, ci):
+        if pd.isna(x):
+            return ""
+        lo, hi = json.loads(ci)
+        return f"{x:+.3f} [{lo:+.3f}, {hi:+.3f}]"
+
+    def loco(r, v, key):
+        if key is None:
+            return ""
+        s = sel[r][key]
+        if s["winner"] != v:
+            return f"not picked ({s['winner']})"
+        return f"{s['loco_mean_gain_vs_current']:+.3f} / {s['loco_mean_vs_tool']:+.3f}"
+
+    cols = [("P@3", lambda r, v, k: f"{sc[r].at[v, 'P@3']:.3f}"),
+            ("− current [95% CI]", lambda r, v, k: diff(sc[r].at[v, "P@3 - current"], sc[r].at[v, "P@3 - current ci"])),
+            ("courses won (of 6)", lambda r, v, k: "" if pd.isna(sc[r].at[v, "P@3 courses beating current"])
+             else f"{int(sc[r].at[v, 'P@3 courses beating current'])}"),
+            ("− tool [95% CI]", lambda r, v, k: diff(sc[r].at[v, "P@3 - tool"], sc[r].at[v, "P@3 - tool ci"])),
+            ("LOCO − current / − tool", loco)]
+    out = ["| |" + "".join(f" {c}, {r.split('-')[0]} |" for c, _ in cols for r in raters),
+           "|---|" + "---|" * (len(cols) * len(raters))]
+    for label, v, key in rows:
+        out.append(f"| {label} | " + " | ".join(f(r, v, key) for _, f in cols for r in raters) + " |")
+    return "\n".join(out)
 
 
 HUMAN = D / "eval" / "human_check.csv"
