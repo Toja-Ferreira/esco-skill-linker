@@ -1,202 +1,422 @@
 {
  "h00": {
-  "course": "programming-fundamentals",
-  "row": 215,
-  "claude": "wrong"
+  "course": "plurilingual-intercultural-education",
+  "line": 14,
+  "skill_id": "http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h01": {
-  "course": "tourism-economics",
-  "row": 110,
-  "claude": "wrong"
+  "course": "industrial-electronics",
+  "line": 6,
+  "skill_id": "http://data.europa.eu/esco/skill/9ba355be-f119-42b6-a7d6-52f6ce2e4a3f",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h02": {
-  "course": "industrial-electronics",
-  "row": 66,
-  "claude": "borderline"
+  "course": "tourism-economics",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h03": {
-  "course": "molecular-cell-biology-labs",
-  "row": 71,
-  "claude": "wrong"
+  "course": "maths-and-statistics",
+  "line": 13,
+  "skill_id": "http://data.europa.eu/esco/skill/c9f4efcd-e16a-4515-a0cb-60c6c479853d",
+  "category": "claude-wrong",
+  "side": "4B"
  },
  "h04": {
-  "course": "molecular-cell-biology-labs",
-  "row": 147,
-  "claude": "wrong"
+  "course": "maths-and-statistics",
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+  "category": "random",
+  "side": ""
  },
  "h05": {
-  "course": "maths-and-statistics",
-  "row": 254,
-  "claude": "wrong"
+  "course": "molecular-cell-biology-labs",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h06": {
-  "course": "maths-and-statistics",
-  "row": 94,
-  "claude": "right"
+  "course": "industrial-electronics",
+  "line": 15,
+  "skill_id": "http://data.europa.eu/esco/skill/b8e703c0-6953-4f07-879a-5bea28c006c6",
+  "category": "random",
+  "side": ""
  },
  "h07": {
-  "course": "plurilingual-intercultural-education",
-  "row": 111,
-  "claude": "right"
+  "course": "industrial-electronics",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/0e9e3a56-3b26-4fa5-91df-6d9bfbea4259",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h08": {
   "course": "molecular-cell-biology-labs",
-  "row": 136,
-  "claude": "wrong"
+  "line": 3,
+  "skill_id": "http://data.europa.eu/esco/skill/2b1e2927-3542-48da-9063-02925e7562c1",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h09": {
   "course": "programming-fundamentals",
-  "row": 178,
-  "claude": "wrong"
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/5b26f08b-88bc-45f0-b901-530d7786466b",
+  "category": "claude-wrong",
+  "side": "tool"
  },
  "h10": {
-  "course": "industrial-electronics",
-  "row": 59,
-  "claude": "wrong"
+  "course": "maths-and-statistics",
+  "line": 20,
+  "skill_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+  "category": "4B rank 1",
+  "side": "4B"
  },
  "h11": {
-  "course": "tourism-economics",
-  "row": 117,
-  "claude": "wrong"
+  "course": "industrial-electronics",
+  "line": 13,
+  "skill_id": "http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h12": {
   "course": "maths-and-statistics",
-  "row": 97,
-  "claude": "wrong"
+  "line": 17,
+  "skill_id": "http://data.europa.eu/esco/isced-f/0599",
+  "category": "random",
+  "side": ""
  },
  "h13": {
-  "course": "industrial-electronics",
-  "row": 122,
-  "claude": "wrong"
+  "course": "tourism-economics",
+  "line": 0,
+  "skill_id": "http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h14": {
-  "course": "maths-and-statistics",
-  "row": 245,
-  "claude": "wrong"
+  "course": "plurilingual-intercultural-education",
+  "line": 5,
+  "skill_id": "http://data.europa.eu/esco/skill/e35a5936-091d-4e87-bafe-f264e55bd656",
+  "category": "random",
+  "side": ""
  },
  "h15": {
   "course": "programming-fundamentals",
-  "row": 219,
-  "claude": "wrong"
+  "line": 20,
+  "skill_id": "http://data.europa.eu/esco/skill/24c200e5-be20-4370-a137-ab53797f3a17",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h16": {
-  "course": "industrial-electronics",
-  "row": 109,
-  "claude": "right"
+  "course": "programming-fundamentals",
+  "line": 13,
+  "skill_id": "http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h17": {
-  "course": "maths-and-statistics",
-  "row": 193,
-  "claude": "wrong"
+  "course": "molecular-cell-biology-labs",
+  "line": 16,
+  "skill_id": "http://data.europa.eu/esco/skill/841ec8d9-ff33-4e76-af59-27ace79c2932",
+  "category": "4B rank 1",
+  "side": "4B"
  },
  "h18": {
-  "course": "plurilingual-intercultural-education",
-  "row": 39,
-  "claude": "borderline"
+  "course": "tourism-economics",
+  "line": 16,
+  "skill_id": "http://data.europa.eu/esco/skill/387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+  "category": "4B rank 1",
+  "side": "4B"
  },
  "h19": {
-  "course": "maths-and-statistics",
-  "row": 64,
-  "claude": "right"
+  "course": "plurilingual-intercultural-education",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h20": {
-  "course": "molecular-cell-biology-labs",
-  "row": 81,
-  "claude": "borderline"
+  "course": "industrial-electronics",
+  "line": 23,
+  "skill_id": "http://data.europa.eu/esco/skill/cbeb1221-10ed-4676-a2a1-576718977001",
+  "category": "claude-wrong",
+  "side": "4B"
  },
  "h21": {
-  "course": "plurilingual-intercultural-education",
-  "row": 63,
-  "claude": "borderline"
+  "course": "tourism-economics",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/d41262ae-eca1-4ede-89a8-46d2d99a7a31",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h22": {
-  "course": "maths-and-statistics",
-  "row": 128,
-  "claude": "wrong"
+  "course": "molecular-cell-biology-labs",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/6b29b77f-7265-4dae-8309-78077f99ab60",
+  "category": "4B rank 1",
+  "side": "4B"
  },
  "h23": {
-  "course": "tourism-economics",
-  "row": 87,
-  "claude": "wrong"
+  "course": "industrial-electronics",
+  "line": 16,
+  "skill_id": "http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h24": {
-  "course": "tourism-economics",
-  "row": 108,
-  "claude": "borderline"
+  "course": "plurilingual-intercultural-education",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/b2a9587a-49a4-4384-b134-0d394be806e3",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h25": {
-  "course": "maths-and-statistics",
-  "row": 31,
-  "claude": "wrong"
+  "course": "programming-fundamentals",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/56a7f561-1d55-43c9-9cd7-36a0a9bc6c50",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h26": {
-  "course": "programming-fundamentals",
-  "row": 110,
-  "claude": "wrong"
+  "course": "molecular-cell-biology-labs",
+  "line": 5,
+  "skill_id": "http://data.europa.eu/esco/skill/3aeab77e-daa2-4851-95fc-d236c3b5718e",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h27": {
-  "course": "industrial-electronics",
-  "row": 101,
-  "claude": "wrong"
+  "course": "tourism-economics",
+  "line": 14,
+  "skill_id": "http://data.europa.eu/esco/skill/183134a2-3f8e-4a38-9e81-35c2bec0272b",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h28": {
-  "course": "plurilingual-intercultural-education",
-  "row": 44,
-  "claude": "right"
+  "course": "tourism-economics",
+  "line": 6,
+  "skill_id": "http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+  "category": "4B rank 1",
+  "side": "4B"
  },
  "h29": {
   "course": "plurilingual-intercultural-education",
-  "row": 85,
-  "claude": "wrong"
+  "line": 2,
+  "skill_id": "http://data.europa.eu/esco/skill/b8df1689-6763-437d-bfca-fe03d43f36c3",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h30": {
-  "course": "molecular-cell-biology-labs",
-  "row": 34,
-  "claude": "right"
+  "course": "maths-and-statistics",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/77e7cb08-2c6f-42ab-881b-b34b2318acbe",
+  "category": "random",
+  "side": ""
  },
  "h31": {
   "course": "maths-and-statistics",
-  "row": 147,
-  "claude": "right"
+  "line": 5,
+  "skill_id": "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h32": {
-  "course": "plurilingual-intercultural-education",
-  "row": 33,
-  "claude": "wrong"
+  "course": "maths-and-statistics",
+  "line": 16,
+  "skill_id": "http://data.europa.eu/esco/isced-f/059",
+  "category": "random",
+  "side": ""
  },
  "h33": {
-  "course": "maths-and-statistics",
-  "row": 165,
-  "claude": "borderline"
+  "course": "plurilingual-intercultural-education",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+  "category": "disagreement",
+  "side": "4B"
  },
  "h34": {
-  "course": "tourism-economics",
-  "row": 102,
-  "claude": "wrong"
+  "course": "programming-fundamentals",
+  "line": 18,
+  "skill_id": "http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5",
+  "category": "disagreement",
+  "side": "tool"
  },
  "h35": {
-  "course": "plurilingual-intercultural-education",
-  "row": 30,
-  "claude": "right"
+  "course": "molecular-cell-biology-labs",
+  "line": 13,
+  "skill_id": "http://data.europa.eu/esco/skill/56d88178-99d4-400d-9415-d700ce6a29f3",
+  "category": "claude-wrong",
+  "side": "tool"
  },
  "h36": {
-  "course": "molecular-cell-biology-labs",
-  "row": 165,
-  "claude": "wrong"
+  "course": "plurilingual-intercultural-education",
+  "line": 0,
+  "skill_id": "http://data.europa.eu/esco/skill/4b5d4fe3-4280-47c0-b1d2-ab08ace85557",
+  "category": "claude-wrong",
+  "side": "4B"
  },
  "h37": {
-  "course": "programming-fundamentals",
-  "row": 221,
-  "claude": "wrong"
+  "course": "tourism-economics",
+  "line": 9,
+  "skill_id": "http://data.europa.eu/esco/skill/ad89f303-4ba6-4868-b0ca-b2ad341240ab",
+  "category": "claude-wrong",
+  "side": "tool"
  },
  "h38": {
-  "course": "maths-and-statistics",
-  "row": 155,
-  "claude": "borderline"
+  "course": "tourism-economics",
+  "line": 3,
+  "skill_id": "http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+  "category": "claude-wrong",
+  "side": "4B"
  },
  "h39": {
+  "course": "industrial-electronics",
+  "line": 22,
+  "skill_id": "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h40": {
+  "course": "molecular-cell-biology-labs",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/1d4b74b0-1a48-48ec-a3cd-26cca0c212a3",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h41": {
   "course": "maths-and-statistics",
-  "row": 263,
-  "claude": "wrong"
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/1b7c716e-af95-4cda-a42f-6479c8b139f5",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h42": {
+  "course": "maths-and-statistics",
+  "line": 18,
+  "skill_id": "http://data.europa.eu/esco/skill/4d3f3068-9b6a-4f33-bfa5-a7b298bfd303",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h43": {
+  "course": "plurilingual-intercultural-education",
+  "line": 9,
+  "skill_id": "http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h44": {
+  "course": "maths-and-statistics",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/4339176e-3acd-4f7f-a5d9-445bee3d23f2",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h45": {
+  "course": "maths-and-statistics",
+  "line": 5,
+  "skill_id": "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h46": {
+  "course": "tourism-economics",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/ceb175c2-fcf3-400e-833a-0a7b25131be7",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h47": {
+  "course": "programming-fundamentals",
+  "line": 9,
+  "skill_id": "http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h48": {
+  "course": "molecular-cell-biology-labs",
+  "line": 0,
+  "skill_id": "http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h49": {
+  "course": "industrial-electronics",
+  "line": 11,
+  "skill_id": "http://data.europa.eu/esco/skill/ea271a04-ce7f-492f-bf2f-b6984a9a1910",
+  "category": "random",
+  "side": ""
+ },
+ "h50": {
+  "course": "maths-and-statistics",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h51": {
+  "course": "programming-fundamentals",
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h52": {
+  "course": "industrial-electronics",
+  "line": 11,
+  "skill_id": "http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+  "category": "random",
+  "side": ""
+ },
+ "h53": {
+  "course": "plurilingual-intercultural-education",
+  "line": 14,
+  "skill_id": "http://data.europa.eu/esco/skill/59eb177a-2f30-4943-8b30-5f87dd51a80d",
+  "category": "random",
+  "side": ""
+ },
+ "h54": {
+  "course": "molecular-cell-biology-labs",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h55": {
+  "course": "tourism-economics",
+  "line": 19,
+  "skill_id": "http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+  "category": "random",
+  "side": ""
+ },
+ "h56": {
+  "course": "molecular-cell-biology-labs",
+  "line": 17,
+  "skill_id": "http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h57": {
+  "course": "maths-and-statistics",
+  "line": 14,
+  "skill_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h58": {
+  "course": "programming-fundamentals",
+  "line": 23,
+  "skill_id": "http://data.europa.eu/esco/skill/83b33952-3872-46ec-9a2e-b28f91303a7e",
+  "category": "claude-wrong",
+  "side": "4B"
+ },
+ "h59": {
+  "course": "maths-and-statistics",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8",
+  "category": "disagreement",
+  "side": "4B"
  }
 }

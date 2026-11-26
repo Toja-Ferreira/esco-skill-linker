@@ -110,3 +110,6 @@
 02:45:07  bench bm25 0.2, names 0.2: cached
 02:45:08  GPU: 0.00 GiB allocated by this process
 02:46:24  bench bm25 0.1, names 0.2: 89 ms per description
+10:22:49  gemini-prep: 1165 rows (1105 new + 60 drift-check rows from the original Gemini sheet, shuffled) in 6 chunks -> /home/toja/esco-skill-linker/data/courses/eval/gemini_web
+10:23:35  human-check: 50 rows -> /home/toja/esco-skill-linker/data/courses/eval/human_check.csv ({'disagreement': 30, 'random': 10, '4B rank 1': 10}; answers in human_check.answers.json: don't open before labelling)
+10:25:02  human-check: 60 rows -> /home/toja/esco-skill-linker/data/courses/eval/human_check.csv ({'disagreement': 30, 'claude-wrong': 10, 'random': 10, '4B rank 1': 10}; answers in human_check.answers.json: don't open before labelling)

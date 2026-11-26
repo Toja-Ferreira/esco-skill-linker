@@ -256,19 +256,37 @@ python -m src.linker --lang en --profile course_lines "Learn the fundamental con
 ## Morning checklist
 
 1. **Gemini labels.** Open `data/courses/eval/gemini_web/GEMINI_PROMPT.md`. For each
-   `chunk_01.csv` … `chunk_06.csv`: paste the prompt, then the chunk, into the Gemini web app,
-   and save the answer as `data/courses/eval/gemini_web/out/chunk_NN.csv`. Then:
+   `chunk_01.csv` … `chunk_06.csv` (1,165 rows: the 1,105 new rows plus 60 rows from the
+   original Gemini sheet, shuffled together under opaque ids): paste the prompt, then the chunk,
+   into the Gemini web app, and save the answer as `data/courses/eval/gemini_web/out/chunk_NN.csv`.
+   Then:
    ```
    python -m experiments.18_course_lines merge-gemini   # validates ids and verdicts, then merges
-   python -m experiments.18_course_lines rescore        # steps C–E with Gemini beside Claude
+   python -m experiments.18_course_lines rescore        # Gemini drift check first, then steps C–E with Gemini beside Claude
    ```
-   Nothing was found of the prompt used for the original Gemini sheet; GEMINI_PROMPT.md
-   reconstructs it from the handoff's rule.
-2. **Human check.** Fill the `verdict` column of `data/courses/eval/human_check.csv` (40 rows;
-   don't open `human_check.answers.json` first), then run:
+   Nothing was found of the prompt used for the original Gemini sheet, so GEMINI_PROMPT.md
+   reconstructs it. `rescore` first reports agreement and kappa between the new and the original
+   Gemini labels on the 60 hidden rows (results/course_lines_gemini_drift.json). The 608 rows keep
+   their original Gemini labels.
+2. **Human check.** Fill the `verdict` column of `data/courses/eval/human_check.csv` (60 rows:
+   course, line and label only; don't open `human_check.answers.json` first), then run:
    ```
    python -m experiments.18_course_lines human-agree
    ```
+   The 60 rows are:
+   - 30 where the 4B profile and the tool disagree: 5 per course, 3 from the 4B side and 2 from
+     the tool side, each an item Claude called right or borderline that the other system lacks;
+   - 10 "claude-wrong" one-sided items Claude labelled wrong, 5 from each system's top 3, spread
+     across the courses;
+   - 10 of the 4B profile's rank-1 items that the current linker lacks;
+   - 10 random rows.
+
+   The script reports your agreement with Claude, and with Gemini after the rescore, for each
+   category. It then gives the 4B-vs-tool gap three ways:
+   - with Claude's labels;
+   - with Claude's right/borderline one-sided items scaled by the share you confirm on each side;
+   - the same, plus Claude's wrong one-sided items scaled by the share you would call
+     right/borderline.
 3. **Final test.** Run new public course pages through the EC tool (needs your Chrome), save them
    in the `data/courses/esco-tool` format, and score the two profiles once. No tuning on them.
 4. **Nothing goes into esco-course-agent before its teacher study.**

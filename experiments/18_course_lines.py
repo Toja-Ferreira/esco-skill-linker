@@ -361,11 +361,17 @@ def original_hash() -> str:
 def new_labels(rater: str) -> dict[tuple[str, int], str]:
     """(course, row of NEW_SHEET) -> verdict, from the Claude batch label files
     (claude_batches/batch_NN.labels.csv) or the pasted Gemini outputs
-    (gemini_web/out/chunk_NN.csv), whichever `rater` names."""
+    (gemini_web/out/chunk_NN.csv, through gemini_web.key.json; drift-check
+    rows are left out), whichever `rater` names."""
     out = {}
-    files = (sorted(BATCHES.glob("batch_*.labels.csv")) if rater == "claude"
-             else sorted((GEMINI / "out").glob("chunk_*.csv")))
-    for f in files:
+    if rater == "gemini":
+        key = json.loads(GEMINI_KEY.read_text(encoding="utf-8")) if GEMINI_KEY.exists() else {}
+        for i, v in gemini_outputs().items():
+            k = key[i]
+            if k["kind"] == "new":      # drift rows keep their original label in the 608
+                out[(k["course"], k["row"])] = v
+        return out
+    for f in sorted(BATCHES.glob("batch_*.labels.csv")):
         for r in read_sheet(f):
             if r["id"].rsplit(":", 1)[1].startswith("d"):   # the drift check, not a new row
                 continue
@@ -729,8 +735,8 @@ chunk file (`chunk_NN.csv`) underneath it. Save Gemini's answer as
 
 ---
 You are labelling candidate ESCO skills for single lines of university course
-pages. Each CSV row has an `id`, a `line` from a course page, a candidate ESCO
-`skill` and its ESCO `definition`. Judge each row on its own, using only the
+pages. Each CSV row has an `id`, the `course` the line comes from, a `line`
+from that course page, a candidate ESCO `skill` and its ESCO `definition`. Judge each row on its own, using only the
 line shown (not the rest of the course, not other rows).
 
 Verdicts:
@@ -754,17 +760,72 @@ where id is copied exactly and verdict is one of right, borderline, wrong.
 """
 
 
+GEMINI_KEY = D / "eval" / "gemini_web.key.json"
+GEMINI_DRIFT = 60
+
+
 def gemini_prep(args) -> None:
-    """ALL new rows (no cap), blind, in chunks of CHUNK for the Gemini web app."""
+    """ALL new rows (no cap) plus GEMINI_DRIFT random rows of the original
+    Gemini sheet, shuffled together, under opaque ids (g0001...), in chunks of
+    CHUNK for the Gemini web app. The key (id -> new row, or original row and
+    its original Gemini verdict) stays outside gemini_web/."""
     new = read_sheet(NEW_SHEET)
+    old = read_sheet(OLD_SHEETS["gemini"])
+    rows = [({"course": r["course"], "line": r["evidence"], "skill": r["skill"],
+              "definition": r["esco_definition"]}, {"kind": "new", "course": r["course"], "row": int(r["row"])})
+            for r in new]
+    rows += [({"course": r["course"], "line": r["evidence"], "skill": r["skill"],
+               "definition": r["esco_definition"]},
+              {"kind": "drift", "course": r["course"], "row": int(r["row"]), "original": r["verdict"]})
+             for r in random.Random(60).sample(old, GEMINI_DRIFT)]
+    random.Random(1165).shuffle(rows)
     GEMINI.mkdir(parents=True, exist_ok=True)
     (GEMINI / "out").mkdir(exist_ok=True)
-    rows = [{"id": f"{r['course']}:{r['row']}", "line": r["evidence"], "skill": r["skill"],
-             "definition": r["esco_definition"]} for r in new]
-    for b in range(0, len(rows), CHUNK):
-        pd.DataFrame(rows[b:b + CHUNK]).to_csv(GEMINI / f"chunk_{b // CHUNK + 1:02d}.csv", index=False)
+    for f in GEMINI.glob("chunk_*.csv"):
+        f.unlink()
+    key, out = {}, []
+    for n, (row, k) in enumerate(rows, 1):
+        key[f"g{n:04d}"] = k
+        out.append({"id": f"g{n:04d}", **row})
+    for b in range(0, len(out), CHUNK):
+        pd.DataFrame(out[b:b + CHUNK]).to_csv(GEMINI / f"chunk_{b // CHUNK + 1:02d}.csv", index=False)
+    GEMINI_KEY.write_text(json.dumps(key, indent=1), encoding="utf-8")
     (GEMINI / "GEMINI_PROMPT.md").write_text(GEMINI_PROMPT, encoding="utf-8")
-    log(f"gemini-prep: {len(rows)} rows in {-(-len(rows) // CHUNK)} chunks -> {GEMINI}")
+    log(f"gemini-prep: {len(out)} rows ({len(new)} new + {GEMINI_DRIFT} drift-check rows from the "
+        f"original Gemini sheet, shuffled) in {-(-len(out) // CHUNK)} chunks -> {GEMINI}")
+
+
+def gemini_outputs() -> dict[str, str]:
+    """id -> verdict from the pasted Gemini outputs (gemini_web/out/chunk_NN.csv)."""
+    out = {}
+    for f in sorted((GEMINI / "out").glob("chunk_*.csv")):
+        for r in read_sheet(f):
+            v = r["verdict"].strip().lower()
+            if v not in ("right", "borderline", "wrong"):
+                raise ValueError(f"{f.name}: id {r['id']}: verdict '{r['verdict']}'")
+            out[r["id"]] = v
+    return out
+
+
+def gemini_drift() -> dict:
+    """The reconstructed prompt against the original Gemini labels, on the
+    drift-check rows: agreement and Cohen's kappa, three verdicts, lenient
+    (wrong vs not) and strict (right vs not)."""
+    key = json.loads(GEMINI_KEY.read_text(encoding="utf-8"))
+    got = gemini_outputs()
+    pairs = [(k["original"].strip().lower(), got[i]) for i, k in key.items()
+             if k["kind"] == "drift" and i in got]
+    if not pairs:
+        return {"rows": 0}
+    a, b = map(list, zip(*pairs))
+    out = {"rows": len(pairs)}
+    for name, f in (("three verdicts", lambda x: x), ("lenient", lambda x: x != "wrong"),
+                    ("strict", lambda x: x == "right")):
+        fa, fb = [f(x) for x in a], [f(x) for x in b]
+        out[name] = {"agreement": float(np.mean([x == y for x, y in zip(fa, fb)])), "kappa": kappa(fa, fb)}
+    out["confusion (rows original, columns new)"] = pd.crosstab(pd.Series(a, name="original"),
+                                                                 pd.Series(b, name="new")).to_dict()
+    return out
 
 
 def merge_gemini(args) -> None:
@@ -793,7 +854,17 @@ def merge_gemini(args) -> None:
 
 
 def rescore(args) -> None:
-    """Steps C to E again with Gemini's labels, beside Claude's."""
+    """Steps C to E again with Gemini's labels, beside Claude's; first, how
+    well the reconstructed prompt reproduces the original Gemini labels."""
+    drift = gemini_drift()
+    (REPO_ROOT / "results" / "course_lines_gemini_drift.json").write_text(json.dumps(drift, indent=1),
+                                                                         encoding="utf-8")
+    print(f"Gemini drift check ({drift['rows']} original rows, relabelled with GEMINI_PROMPT.md):")
+    for name in ("three verdicts", "lenient", "strict"):
+        if name in drift:
+            print(f"  {name:15} agreement {drift[name]['agreement']:.2f}  kappa {drift[name]['kappa']:.2f}")
+    if drift["rows"] and drift["three verdicts"]["agreement"] < 0.8:
+        print("  ! below 0.8: the reconstructed prompt does not reproduce the original labelling well")
     for rater in ("claude", "gemini"):
         args.rater = rater
         score(args)
@@ -814,47 +885,165 @@ def rescore(args) -> None:
 
 HUMAN = D / "eval" / "human_check.csv"
 HUMAN_KEY = D / "eval" / "human_check.answers.json"
+HEADLINE, TOOL, CURRENT = "bm25 0.1, qwen3-4b", "tool", "bm25 0.4"
+
+
+def eval_labels() -> dict[tuple, dict]:
+    return {(r["course"], int(r["line"]), r["skill_id"]): r for r in read_sheet(EVAL)}
 
 
 def human_check(args) -> None:
-    """40 random new rows with a Claude label, blind (line, skill, definition;
-    empty verdict), for the author; the answers go to a separate file."""
-    cl = new_labels("claude")
-    new = {(r["course"], int(r["row"])): r for r in read_sheet(NEW_SHEET)}
-    pick = random.Random(40).sample(sorted(cl), 40)
-    pd.DataFrame([{"id": f"h{n:02d}", "course": k[0], "line": new[k]["evidence"], "skill": new[k]["skill"],
-                   "definition": new[k]["esco_definition"], "verdict": ""} for n, k in enumerate(pick)]
-                 ).to_csv(HUMAN, index=False)
-    HUMAN_KEY.write_text(json.dumps({f"h{n:02d}": {"course": k[0], "row": k[1], "claude": cl[k]}
-                                     for n, k in enumerate(pick)}, indent=1), encoding="utf-8")
-    log(f"human-check: 40 rows -> {HUMAN} (answers in {HUMAN_KEY.name}; don't open before labelling)")
+    """60 rows that test the headline, blind (course, line, skill; shuffled):
+    - 30 "disagreement" rows, 5 per course: an item one of the 4B profile and
+      the tool (groups excluded) has in its top 3 with a right/borderline
+      Claude label, the other system lacks on that line; balanced between the
+      two sides where a course allows;
+    - 10 "4B rank 1" rows: the 4B profile's rank 1 where the current linker's
+      top 3 doesn't have it;
+    - 10 "claude-wrong" rows: one-sided items Claude labelled wrong, 5 from
+      each system's top 3, round-robin over the courses;
+    - 10 "random" rows from the whole labelled set.
+    The key (category, side, concept; no verdicts) goes to a separate file."""
+    lab = eval_labels()
+    top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
+    text = {(ln["course"], ln["line"]): ln["text"] for ln in tool_lines()}
+    good = lambda c, i, u: lab[(c, i, u)]["claude"] in ("right", "borderline")
+    rng = random.Random(50)
+    side: dict[str, dict[str, list]] = {}
+    for k in top[HEADLINE]:
+        c, i = k.split("|")[0], int(k.split("|")[1])
+        r, t = top[HEADLINE][k], top[TOOL][k]
+        for name, mine, other in (("4B", r, t), ("tool", t, r)):
+            side.setdefault(c, {"4B": [], "tool": []})[name] += [(c, i, u) for u in mine
+                                                                  if u not in other and good(c, i, u)]
+    chosen: dict[tuple, dict] = {}
+    for c in sorted(side):
+        pools = {n: rng.sample(v, len(v)) for n, v in side[c].items()}
+        picked = []
+        while len(picked) < 5 and any(pools.values()):
+            for n in ("4B", "tool"):
+                if pools[n] and len(picked) < 5:
+                    picked.append((n, pools[n].pop()))
+        for n, x in picked:
+            chosen[x] = {"category": "disagreement", "side": n}
+    short = 30 - len(chosen)
+    if short:          # a course with fewer than 5: fill from the other courses
+        rest = [(n, x) for c in side for n in ("4B", "tool") for x in side[c][n] if x not in chosen]
+        for n, x in rng.sample(rest, short):
+            chosen[x] = {"category": "disagreement", "side": n}
+    rank1 = [(k.split("|")[0], int(k.split("|")[1]), top[HEADLINE][k][0]) for k in top[HEADLINE]
+             if top[HEADLINE][k][0] not in top[CURRENT][k]]
+    for x in rng.sample([x for x in rank1 if x not in chosen], 10):
+        chosen[x] = {"category": "4B rank 1", "side": "4B"}
+    wrong: dict[str, dict[str, list]] = {}
+    for k in top[HEADLINE]:
+        c, i = k.split("|")[0], int(k.split("|")[1])
+        r, t = top[HEADLINE][k], top[TOOL][k]
+        for name, mine, other in (("4B", r, t), ("tool", t, r)):
+            wrong.setdefault(name, {}).setdefault(c, []).extend(
+                (c, i, u) for u in mine if u not in other and lab[(c, i, u)]["claude"] == "wrong")
+    for name in ("4B", "tool"):          # 5 per side, round-robin over the courses
+        pools = {c: rng.sample(v, len(v)) for c, v in sorted(wrong[name].items())}
+        order = rng.sample(sorted(pools), len(pools))
+        n = 0
+        while n < 5 and any(pools.values()):
+            for c in order:
+                if pools[c] and n < 5:
+                    x = pools[c].pop()
+                    if x not in chosen:
+                        chosen[x] = {"category": "claude-wrong", "side": name}
+                        n += 1
+    for x in rng.sample(sorted(x for x in lab if x not in chosen), 10):
+        chosen[x] = {"category": "random", "side": ""}
+    items = list(chosen.items())
+    rng.shuffle(items)
+    rows, key = [], {}
+    for n, ((c, i, u), meta) in enumerate(items):
+        rows.append({"id": f"h{n:02d}", "course": c, "line": text[(c, i)], "skill": lab[(c, i, u)]["skill"],
+                     "verdict": ""})
+        key[f"h{n:02d}"] = {"course": c, "line": i, "skill_id": u, **meta}
+    pd.DataFrame(rows).to_csv(HUMAN, index=False)
+    HUMAN_KEY.write_text(json.dumps(key, indent=1), encoding="utf-8")
+    log(f"human-check: {len(rows)} rows -> {HUMAN} "
+        f"({pd.Series([k['category'] for k in key.values()]).value_counts().to_dict()}; "
+        f"answers in {HUMAN_KEY.name}: don't open before labelling)")
 
 
-def kappa(a: list[str], b: list[str]) -> float:
-    cats = sorted(set(a) | set(b))
+def kappa(a: list, b: list) -> float:
+    cats = sorted(set(a) | set(b), key=str)
     po = np.mean([x == y for x, y in zip(a, b)])
     pe = sum((a.count(c) / len(a)) * (b.count(c) / len(b)) for c in cats)
     return float((po - pe) / (1 - pe)) if pe < 1 else float("nan")
 
 
 def human_agree(args) -> None:
-    """The author's verdicts in human_check.csv against Claude's and, once
-    merged, Gemini's: agreement and Cohen's kappa, three verdicts and lenient."""
+    """Your verdicts in human_check.csv against Claude's and Gemini's, per
+    category; then the 4B-vs-tool lenient P@3 gap recomputed on the
+    disagreement rows with your labels."""
     key = json.loads(HUMAN_KEY.read_text(encoding="utf-8"))
-    gm = new_labels("gemini")
+    lab = eval_labels()
     mine = {r["id"]: r["verdict"].strip().lower() for r in read_sheet(HUMAN)}
+    done = {i for i, v in mine.items() if v in ("right", "borderline", "wrong")}
+    print(f"{len(done)} of {len(key)} rows labelled")
+    ok = lambda v: v in ("right", "borderline")
     for rater in ("claude", "gemini"):
-        pairs = [(mine[i], k["claude"] if rater == "claude" else gm.get((k["course"], k["row"]), ""))
-                 for i, k in key.items() if mine.get(i) in RULES["lenient"] | {"wrong"}]
-        pairs = [(a, b) for a, b in pairs if b]
-        if not pairs:
-            print(f"{rater}: no labelled pairs")
-            continue
-        a, b = map(list, zip(*pairs))
-        len_ = lambda xs: ["ok" if x != "wrong" else "wrong" for x in xs]
-        print(f"you vs {rater} ({len(pairs)} rows): agreement {np.mean([x == y for x, y in pairs]):.2f}, "
-              f"kappa {kappa(a, b):.2f}; lenient agreement {np.mean([x == y for x, y in zip(len_(a), len_(b))]):.2f}, "
-              f"kappa {kappa(len_(a), len_(b)):.2f}")
+        print(f"\nyou vs {rater}")
+        for cat in ("disagreement", "4B rank 1", "claude-wrong", "random", "all"):
+            pairs = [(mine[i], lab[(k["course"], k["line"], k["skill_id"])][rater]) for i, k in key.items()
+                     if i in done and (cat == "all" or k["category"] == cat)]
+            pairs = [(a, b) for a, b in pairs if b]
+            if not pairs:
+                print(f"  {cat:13} no rows with both labels")
+                continue
+            a, b = map(list, zip(*pairs))
+            la, lb = [ok(x) for x in a], [ok(x) for x in b]
+            print(f"  {cat:13} n={len(pairs):2}  three verdicts: agreement {np.mean([x == y for x, y in pairs]):.2f}, "
+                  f"kappa {kappa(a, b):.2f}  |  lenient: agreement {np.mean([x == y for x, y in zip(la, lb)]):.2f}, "
+                  f"kappa {kappa(la, lb):.2f}")
+
+    # The gap: lenient P@3 differs only through items one system has and the
+    # other lacks. Claude's count of good one-sided items, scaled by the share
+    # you confirm on each side.
+    top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
+    slots = {s: sum(len(v) for v in top[s].values()) for s in (HEADLINE, TOOL)}
+    one_sided = {"4B": 0, "tool": 0}
+    for k in top[HEADLINE]:
+        c, i = k.split("|")[0], int(k.split("|")[1])
+        r, t = top[HEADLINE][k], top[TOOL][k]
+        one_sided["4B"] += sum(ok(lab[(c, i, u)]["claude"]) for u in r if u not in t)
+        one_sided["tool"] += sum(ok(lab[(c, i, u)]["claude"]) for u in t if u not in r)
+    shared = lambda s: sum(ok(lab[(k.split("|")[0], int(k.split("|")[1]), u)]["claude"])
+                           for k in top[s] for u in top[s][k]) - one_sided["4B" if s == HEADLINE else "tool"]
+    one_wrong = {"4B": 0, "tool": 0}
+    for k in top[HEADLINE]:
+        c, i = k.split("|")[0], int(k.split("|")[1])
+        r, t = top[HEADLINE][k], top[TOOL][k]
+        one_wrong["4B"] += sum(lab[(c, i, u)]["claude"] == "wrong" for u in r if u not in t)
+        one_wrong["tool"] += sum(lab[(c, i, u)]["claude"] == "wrong" for u in t if u not in r)
+
+    def rate(cat: str, n: str) -> tuple[float, int]:
+        xs = [ok(mine[i]) for i, k in key.items() if i in done and k["category"] == cat and k["side"] == n]
+        return (float(np.mean(xs)) if xs else float("nan"), len(xs))
+    conf = {n: rate("disagreement", n) for n in ("4B", "tool")}    # Claude good, you agree
+    rescue = {n: rate("claude-wrong", n) for n in ("4B", "tool")}  # Claude wrong, you say good
+
+    def gap(good_share: dict, wrong_share: dict) -> float:
+        p = {n: (shared(s) + one_sided[n] * good_share[n] + one_wrong[n] * wrong_share[n]) / slots[s]
+             for n, s in (("4B", HEADLINE), ("tool", TOOL))}
+        return p["4B"] - p["tool"]
+    print(f"\n4B profile vs tool, lenient P@3 (groups excluded):")
+    print(f"  one-sided items Claude calls right/borderline: 4B {one_sided['4B']}, tool {one_sided['tool']}; "
+          f"wrong: 4B {one_wrong['4B']}, tool {one_wrong['tool']}")
+    print(f"  Claude right/borderline, you confirm: 4B {conf['4B'][0]:.2f} (n={conf['4B'][1]}), "
+          f"tool {conf['tool'][0]:.2f} (n={conf['tool'][1]})")
+    print(f"  Claude wrong, you call right/borderline: 4B {rescue['4B'][0]:.2f} (n={rescue['4B'][1]}), "
+          f"tool {rescue['tool'][0]:.2f} (n={rescue['tool'][1]})")
+    one, zero = {"4B": 1.0, "tool": 1.0}, {"4B": 0.0, "tool": 0.0}
+    print(f"  gap with Claude's labels                              {gap(one, zero):+.3f}")
+    print(f"  Claude's good one-sided items scaled by your rates    {gap({n: conf[n][0] for n in conf}, zero):+.3f}")
+    print(f"  ... plus Claude's wrong ones you would call good      "
+          f"{gap({n: conf[n][0] for n in conf}, {n: rescue[n][0] for n in rescue}):+.3f}")
+    print("  (items shared by both systems cancel out of the gap)")
 
 
 def main() -> None:

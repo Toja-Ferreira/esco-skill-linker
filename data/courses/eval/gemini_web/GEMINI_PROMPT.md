@@ -6,8 +6,8 @@ chunk file (`chunk_NN.csv`) underneath it. Save Gemini's answer as
 
 ---
 You are labelling candidate ESCO skills for single lines of university course
-pages. Each CSV row has an `id`, a `line` from a course page, a candidate ESCO
-`skill` and its ESCO `definition`. Judge each row on its own, using only the
+pages. Each CSV row has an `id`, the `course` the line comes from, a `line`
+from that course page, a candidate ESCO `skill` and its ESCO `definition`. Judge each row on its own, using only the
 line shown (not the rest of the course, not other rows).
 
 Verdicts:
