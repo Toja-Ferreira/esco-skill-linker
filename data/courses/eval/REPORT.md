@@ -106,11 +106,27 @@ The tool gains most: its plurilingual top 3 holds more "teach languages"-type it
     passes, and the rule picks it on the full set and on all 6 leave-one-course-out folds
     (+0.057 over the current linker, −0.059 against the tool).
   - `course_lines` scores 0.515 and wins 4 of 6 courses.
-  - **I haven't switched the profile.** That changes `PROFILES` in `src/linker.py`, the test
+  - **Not switched; see the decision rule below.** That changes `PROFILES` in `src/linker.py`, the test
     fixture and the tests. Both CPU candidates stay well behind the tool either way. The
     difference between them (0.016) is small against the intervals, and it is sensitive to
     labelling details: the teacher decision alone moved the pick.
 - The 0.6B reranker is about level with the tool and still loses on occupations.
+
+### Decision rule for the CPU profile (fixed 26 Nov, before the Gemini labels and the human check)
+
+1. After the Gemini rescore, rerun the fixed CPU selection rule **separately** with
+   `claude-uniform` and with `gemini-uniform`. The rule is `select` in
+   `experiments/18_course_lines.py`, applied to the configurations that pass the occupation
+   benchmark (nDCG@10 within noise of the current linker).
+2. **Switch `course_lines` to BM25 0.2, names 0.4 only if** it is the rule's pick under **both**
+   raters **and** your human check doesn't contradict it.
+3. **Otherwise keep the current profile** (BM25 0.2, names 0.2). The final test on new course
+   pages decides.
+
+A limit of step 2: the 60 human-check rows were sampled for the 4B-vs-tool comparison, not
+for names 0.2 against 0.4. So the check can only contradict the switch indirectly. That would
+be low agreement with both raters, or a systematic disagreement on the rows involved. It can't
+confirm a 0.016 difference.
 
 ### Labelling conditions
 
