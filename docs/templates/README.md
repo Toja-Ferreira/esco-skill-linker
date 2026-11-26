@@ -575,6 +575,39 @@ both languages, since an ESCO concept keeps one URI across all of them. The firs
 language embeds all {{data.skills:,.0f}} skills, which takes a minute or two on a GPU; later runs read the
 cached embeddings.
 
+## Profiles
+
+`SkillLinker` takes an optional `profile` (the CLI: `--profile`) that sets several options at
+once. The two profiles were selected for single lines of English course pages, such as learning
+outcomes and contents lists, not for occupation descriptions. **The default is unchanged:**
+without a profile the linker is the system benchmarked above, and a test checks that it still
+returns exactly what commit `3645d54f` returned.
+
+| profile | use it for | what it does | time per line, GPU / CPU | memory | GPU |
+|---|---|---|---|---|---|
+| none (default) | anything, Portuguese or English | BM25 and EmbeddingGemma, fused with the dev-tuned weight | {{lines.ms.gpu.default:.0f}} ms / {{lines.ms.cpu.default:.0f}} ms | as above | optional |
+| `course_lines` | English course lines, without a GPU | `bm25_weight=0.2, name_weight=0.4`: less BM25, plus a run that scores each skill by its best-matching single label | {{lines.ms.gpu.cpu_profile:.0f}} ms / {{lines.ms.cpu.cpu_profile:.0f}} ms | + {{lines.mb.names:.0f}} MB for the label index | optional |
+| `course_lines_rerank` | English course lines, best results | `bm25_weight=0.1`, then Qwen3-Reranker-4B over the fused top 50 | {{lines.s.gpu.rerank:.2f}} s / not measured | {{lines.gib.rerank:.2f}} GiB of GPU memory | needed in practice: the reranker uses the CPU only when asked, and is very slow there |
+
+The times are from one run on all 123 development lines. The `course_lines` time was measured
+with `name_weight=0.2`, which uses the same label index and does the same work.
+
+```bash
+python -m src.linker --lang en --profile course_lines "Learn the fundamental concepts of electronics."
+python -m src.linker --lang en --profile course_lines_rerank
+```
+
+In Python: `SkillLinker("en", profile="course_lines")`. The profiles are English only.
+
+On 123 lines from 6 University of Aveiro courses (lenient P@3, Claude labels), the 4B profile
+scores {{lines.claude.rerank.p3:.3f}} against {{lines.claude.tool.p3:.3f}} for the European
+Commission's ESCO mapping tool ({{lines.claude.rerank_tool:+.3f}}, 95% CI {{lines.claude.rerank_tool.lo:+.3f}} to {{lines.claude.rerank_tool.hi:+.3f}}; {{lines.gemini.rerank_tool:+.3f}} with Gemini labels).
+The CPU profile scores {{lines.claude.cpu.p3:.3f}}: above the current linker
+({{lines.claude.current.p3:.3f}}), below the tool. **These are development results only:** the
+same lines were used to choose the profiles, and the final test on new course pages is
+[pre-registered](docs/experiments/18_final_test_plan.md) and still to come. Details are in
+[experiment 18](docs/experiments/18_course_lines.md).
+
 ## Design notes
 
 - **Eval infrastructure comes before pipeline code.** Building the pipeline first invites weeks

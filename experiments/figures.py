@@ -135,6 +135,7 @@ REPORTS = {
     "fusion_rrf_tuned": "fusion_rrf_tuned.md", "fusion": "fusion.md",
     "gold_size_slice": "gold_size_slice.md",
     "hidden_labels": "hidden_labels.md",
+    "course_lines": "../docs/experiments/18_course_lines.md",
     "idf_band_overlap": "idf_band_overlap.md", "lexical_overlap": "lexical_overlap.md",
     "llm_compare": "llm_compare.md", "residual_gap": "residual_gap.md",
     "score_distribution": "score_distribution.md", "weighted_overlap": "weighted_overlap.md",
@@ -844,6 +845,73 @@ computed("hidden.probe.uri_overlap", f"{PROBE_SRC}: (sentence, URI) pairs in bot
          lambda: _probe_agreement()[2], ())
 constant("hidden.harm_floor", -0.005, "`HARM_FLOOR` in `experiments/17_hidden_labels.py`, rule 1")
 constant("hidden.probe_margin", 3, "`PROBE_MARGIN` in `experiments/17_hidden_labels.py`, rule 2")
+
+# ------------------------------------------------------- 18: course lines
+
+# Lenient P@3 on the 123 dev course lines, skill groups excluded; the CPU and
+# 4B variants are the `course_lines` and `course_lines_rerank` profiles.
+CL_VARIANTS = {"current": "bm25 0.4", "tool": "tool", "cpu": "bm25 0.2, names 0.4",
+               "rerank": "bm25 0.1, qwen3-4b"}
+CL_SCORES = {"claude": ("course_lines_scores.csv", "claude-uniform"),
+             "gemini": ("course_lines_scores_gemini-uniform.csv", "gemini-uniform")}
+
+
+def _ci(file: str, column: str, side: int, **where) -> float:
+    """One end of an interval stored as "[lo, hi]" in a CSV cell."""
+    d = read_csv(file)
+    for k, v in where.items():
+        d = d[d[k] == v]
+    if len(d) != 1:
+        raise LookupError(f"{file} {where} {column}: {len(d)} rows match")
+    return float(re.findall(r"-?\d+(?:\.\d+)?", d[column].iloc[0])[side])
+
+
+for rkey, (f, rater) in CL_SCORES.items():
+    for vkey, v in CL_VARIANTS.items():
+        lookup(f"lines.{rkey}.{vkey}.p3", f, "P@3", variant=v, rater=rater, rule="lenient")
+    for vkey, ref in (("cpu", "current"), ("cpu", "tool"), ("rerank", "current"), ("rerank", "tool")):
+        col = f"P@3 - {ref}"
+        where = dict(variant=CL_VARIANTS[vkey], rater=rater, rule="lenient")
+        lookup(f"lines.{rkey}.{vkey}_{ref}", f, col, **where)
+        for side, end in ((0, "lo"), (1, "hi")):
+            computed(f"lines.{rkey}.{vkey}_{ref}.{end}",
+                     f"`{f}` [variant={CL_VARIANTS[vkey]}, rater={rater}, rule=lenient] `{col} ci`, {end}",
+                     lambda f=f, col=col, side=side, where=where: _ci(f, f"{col} ci", side, **where))
+for vkey in ("cpu", "rerank"):
+    v = CL_VARIANTS[vkey]
+    lookup(f"lines.bench.{vkey}.ndcg10", "course_lines_bench_test.csv", "ndcg@10 - current", variant=v)
+    for side, end in ((0, "lo"), (1, "hi")):
+        computed(f"lines.bench.{vkey}.ndcg10.{end}",
+                 f"`course_lines_bench_test.csv` [variant={v}] `ndcg@10 - current ci`, {end}",
+                 lambda v=v, side=side: _ci("course_lines_bench_test.csv", "ndcg@10 - current ci", side, variant=v))
+
+# Costs were measured once and are recorded in the experiment's log and report,
+# not in results/.
+CL_LOG = REPO_ROOT / "data" / "courses" / "eval" / "NIGHT_LOG.md"
+CL_REPORT = REPO_ROOT / "data" / "courses" / "eval" / "REPORT.md"
+
+
+def _grep(path: Path, pattern: str) -> float:
+    m = re.search(pattern, path.read_text(encoding="utf-8"))
+    if not m:
+        raise LookupError(f"{path.name}: no match for {pattern!r}")
+    return float(m.group(1).replace(",", ""))
+
+
+TIMING = r"GPU current (\d+) ms, course_lines (\d+) ms, course_lines_rerank ([\d.]+) s; CPU current (\d+) ms, course_lines (\d+) ms"
+for i, (name, what) in enumerate((("lines.ms.gpu.default", "GPU, default, ms per line"),
+                                  ("lines.ms.gpu.cpu_profile", "GPU, course_lines, ms per line"),
+                                  ("lines.s.gpu.rerank", "GPU, course_lines_rerank, s per line"),
+                                  ("lines.ms.cpu.default", "CPU, default, ms per line"),
+                                  ("lines.ms.cpu.cpu_profile", "CPU, course_lines, ms per line")), 1):
+    computed(name, f"`data/courses/eval/NIGHT_LOG.md`, 10:05 timing on all 123 lines: {what} "
+             "(measured with names 0.2; not reproducible from results/)",
+             lambda i=i: float(re.search(TIMING, CL_LOG.read_text(encoding="utf-8")).group(i)), ())
+computed("lines.gib.rerank", "`data/courses/eval/NIGHT_LOG.md`, 02:02: GiB allocated with Qwen3-Reranker-4B "
+         "(not reproducible from results/)", lambda: _grep(CL_LOG, r"([\d.]+) GiB allocated, no spill"), ())
+computed("lines.mb.names", "`data/courses/eval/REPORT.md`, Costs: RAM for the name-level index "
+         "(not reproducible from results/)", lambda: _grep(CL_REPORT, r"\+ (\d+) MB in RAM"), ())
+
 
 # ------------------------------------------------- external and setup facts
 

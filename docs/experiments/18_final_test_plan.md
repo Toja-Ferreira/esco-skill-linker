@@ -1,0 +1,157 @@
+# Experiment 18: final test plan (pre-registered)
+
+Written on 26 Nov 2026, **before any test page was chosen** and before any system has seen a
+test page. It fixes the pages' selection criteria, the systems, the labelling, the metric and the
+success criteria. The development results it tests are in
+[18_course_lines.md](18_course_lines.md). Any change to this plan after test pages are chosen is
+made in a separate, dated commit that says why, and the results report both the original and the
+changed analysis.
+
+## 1. Pages
+
+**Criteria**, fixed now:
+1. **At least 6** public University of Aveiro course-unit pages, read in English on the
+   university's own site.
+2. **None from the dev courses' degrees**, and none of the 6 dev course units themselves. The dev
+   courses' degrees are not recorded in this repository. Before choosing any test page, look up
+   each of the 6 dev units on the UA site and record its degree(s) in §6.
+3. **At least 4 departments** (or schools) among the test pages.
+4. **A mix of page types:** at least 2 outcome-heavy pages (most lines are learning outcomes) and
+   at least 2 contents-heavy pages (most lines are topic lists). The page type is judged from the
+   page text alone.
+5. **Enough text:** the page has an English "Learning outcomes" and "Contents" section with at
+   least 5 lines between them. The final count of scored lines is whatever the tool keeps.
+6. **Chosen from the page text only.** Pages are picked and recorded before any system is run on
+   them: the tool, the linker or an LLM. A page is not replaced after any output exists for it.
+   If a page turns out to be unusable (for example, the tool keeps no line), that is recorded,
+   and the next page in the pre-recorded reserve list replaces it.
+
+**Process.** Record 6 or more pages plus at least 2 reserves in §6, each with its URL, department,
+degree, page type and a one-line reason for picking it. Commit that list before running anything.
+The page text goes in `data/courses/test/text/`, in the same format as
+`data/courses/text/`.
+
+## 2. The EC tool
+
+Run exactly as on dev (`data/courses/esco-tool/*.json`):
+- ESCO Open Access Mapping linking tool, through your Chrome;
+- language English, **Top K 15**;
+- the tool's own line split and noise marking;
+- **top 5 per line stored**, with the tool's version and the run date, in
+  `data/courses/test/esco-tool/`.
+
+The dev run used version 1.3.0. If the version differs, record that, and run anyway.
+
+## 3. Systems, frozen
+
+Four systems, at the commit that adds this file. Record that commit's hash in the results.
+**Nothing is tuned on the test pages.**
+
+| system | configuration |
+|---|---|
+| tool | as in §2; without groups, its first 3 distinct non-group concepts from its top 5 (as on dev) |
+| current default | `SkillLinker("en")`, no profile |
+| `course_lines` | `SkillLinker("en", profile="course_lines")`: BM25 0.2, names 0.4 |
+| `course_lines_rerank` | `SkillLinker("en", profile="course_lines_rerank")`: BM25 0.1, Qwen3-Reranker-4B over the top 50 |
+
+Any commit that changes these systems' output (`src/`, the indexes, the model versions) before
+the test is complete invalidates it. The test suite's parity and profile tests must pass at the
+frozen commit.
+
+Scored lines are the lines the tool keeps (not noise). Each system's top 3 per line, skill
+groups excluded, is the primary set. The with-groups runs are made and reported as on dev.
+
+## 4. Labelling
+
+**Rows.** The union of the 4 systems' top 3s, with and without groups, as (line, concept) rows.
+
+**Teacher-training decisions first.** Before any row is labelled, you decide for each test course,
+from its page alone, whether it trains teachers. The decisions are recorded in §6 and go into
+both raters' prompts the way the dev decision did ("Course decision: …").
+
+**Claude (primary).** Fresh blind Claude subagents with `data/courses/eval/PROMPT_claude.md`
+unchanged except for the course decision. Same sheet format as the dev uniform relabel:
+- opaque ids;
+- course, line, skill, full ESCO definition, "(no ESCO description)" where there is none;
+- shuffled, with no system, rank or score shown.
+
+**Gemini (secondary).** Gemini web with `data/courses/eval/gemini_web/GEMINI_PROMPT.md` unchanged
+except for the course decision. Same chunks, the same `check-gemini`, and a fresh chat per
+chunk. Record the model on offer. If the choice is again only "Auto", record that.
+
+**Human check (40 rows).** Sampled the same way as dev, after the Claude labels exist and before
+you see any label, score or Gemini answer:
+
+| category | rows | how |
+|---|---:|---|
+| disagreement | 20 | rows in exactly one of the 4B profile's and the tool's top 3; round-robin over the courses; 3 from the 4B side for every 2 from the tool side, as on dev |
+| 4B rank 1 | 6 | the 4B profile's rank-1 items that the current linker's top 3 lacks |
+| Claude-wrong | 6 | one-sided items Claude labelled wrong: 3 from the tool's top 3, 3 from the 4B profile's; round-robin over the courses |
+| random | 8 | uniform over all rows |
+
+Shown to you as on dev: course, line, skill and definition only, shuffled. You label with
+`python -m experiments.18_course_lines label`. Categories and sources stay in a separate answers
+file until you have finished.
+
+## 5. Metrics and success criteria
+
+Fixed now. **Primary:** lenient P@3 (right or borderline counts), skill groups excluded, Claude
+labels, over all scored test lines.
+
+**Intervals:** 95% percentile bootstrap over courses (resample the test courses with replacement,
+2,000 draws, seed 42), paired, exactly as `score` does on dev.
+
+| claim | holds if |
+|---|---|
+| **the 4B profile beats the tool** | its P@3 − tool's P@3 is positive with a 95% CI that excludes zero under Claude labels, **and** is positive (point estimate) under Gemini labels |
+| **the CPU profile beats the current linker** | the same test: `course_lines` − current |
+| **the CPU profile beats the tool** | the same test: `course_lines` − tool |
+
+A claim that fails any part is reported as not supported. "Loses to" is claimed only by the
+mirror test: negative with a CI that excludes zero under Claude, and negative under Gemini.
+
+**Reported alongside, without deciding anything:**
+- P@1, strict P@3, and all of the above with skill groups;
+- 4B profile − current;
+- per-course P@3;
+- courses won;
+- Gemini figures with their own intervals;
+- your agreement and kappa with each rater per category;
+- the human-corrected gaps, as on dev.
+
+**All results are reported, whatever they show.** That includes the case where a profile does
+worse than on dev, or the tool wins.
+
+## 6. Records (filled in before any system runs)
+
+Dev courses' degrees (looked up on the UA site):
+
+| dev course | degree(s) |
+|---|---|
+| industrial electronics | |
+| maths and statistics | |
+| molecular and cell biology labs | |
+| plurilingual and intercultural education | |
+| programming fundamentals | |
+| tourism economics | |
+
+Test pages:
+
+| # | URL | department | degree | page type | why picked |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
+| reserve 1 | | | | | |
+| reserve 2 | | | | | |
+
+Teacher-training decisions (from each page, before labelling):
+
+| course | trains teachers? | reason |
+|---|---|---|
+| | | |
+
+Frozen commit: ________

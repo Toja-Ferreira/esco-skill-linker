@@ -1,0 +1,288 @@
+# Experiment 18: course lines, the linker against the EC's ESCO Open Access Mapping tool
+
+Branch `course-lines`. Code: `experiments/18_course_lines.py`. Working report, with every
+intermediate step: `data/courses/eval/REPORT.md`. **These are development results only.** The
+same lines were used to diagnose problems, choose the configurations and score them. The final
+test on new pages is pre-registered in [18_final_test_plan.md](18_final_test_plan.md) and has not
+been run.
+
+## Question
+
+Course pages describe what students learn one line at a time: learning outcomes, contents
+lists, assessment notes. The European Commission's ESCO Open Access Mapping tool links such
+lines to ESCO concepts. The question: **can the linker, which was built and tuned on occupation
+descriptions, match or beat the tool on single course lines, and with which configuration?** A
+second condition: whatever is chosen must not lose on the repository's occupation benchmark.
+
+## Development set
+
+- **6 public University of Aveiro course pages in English:** industrial electronics, maths and
+  statistics, molecular and cell biology labs, plurilingual and intercultural education,
+  programming fundamentals, tourism economics. The texts are in `data/courses/text/`.
+- **123 lines.** The tool splits each page into lines itself and marks some lines as noise. The
+  123 lines it keeps are the units scored. Its top 5 per line are stored in
+  `data/courses/esco-tool/`, run in English with Top K 15.
+- **The same 123 lines were also used for diagnosis** (Phase 0) before the configurations were
+  chosen. Nothing here is held out.
+- Each system's top 3 per line is labelled right / borderline / wrong for that line. All
+  labelled rows are in `data/courses/2026-11-26_course_lines_eval.csv`: 1,713 distinct
+  (line, concept) rows.
+
+## Phase 0: what the diagnosis found
+
+The diagnostic runs were interactive and their outputs were not committed. Below are their
+conclusions and the committed evidence that bears on each one.
+
+1. **Skill groups.** The tool often returns ESCO skill groups and ISCED-F fields ("travel,
+   tourism and leisure", "programming", "languages") rather than skills. These are broader than
+   any single skill. So the primary metric **excludes skill groups**: the tool's top 3 is its
+   first 3 distinct non-group concepts from its top 5, and our variants run with the groups
+   flag off. Every result is also reported with groups. (The esco-course-agent audit,
+   `results/2026-11-26_comparison_audit.md` in that repository, counts 22 tool labels that
+   resolve to no English ESCO skill.)
+2. **The problem is ordering, not recall.** The linker's first stage already holds good
+   candidates. What it gets wrong is which of them come first. The pool bears this out.
+   Qwen3-Reranker-4B over a first stage's top 50 adds +0.230 to +0.252 lenient P@3 to that first
+   stage, whichever of the 10 BM25/cleaning first stages it is (Claude labels; +0.165 to +0.187
+   with Gemini's). The first-stage variants themselves span only 0.469 to 0.531 (0.420 to
+   0.488) (`results/course_lines_scores.csv`, `results/course_lines_scores_gemini-uniform.csv`).
+3. **Hidden labels don't matter.** Adding ESCO's hidden labels to the skill documents changes
+   nothing measurable. On the occupation test split, English hybrid nDCG@10 is 0.3794 with or
+   without them in BM25, and 0.3793 with them in both runs (`results/hidden_labels.md`,
+   experiment 17, not adopted). The course-line variants therefore leave the documents as they
+   are.
+
+## Method: a fixed pool and a fixed selection rule
+
+**Pool.** One fixed set of 140 variants, each run on all 123 lines, keeping each variant's top
+3 (`data/courses/eval/variants_top3.json`):
+- BM25 weight 0.0–0.4 in the hybrid;
+- line cleaning (numbering, bullets and cross-references stripped) on and off;
+- two other EmbeddingGemma prompt formats;
+- name-level fusion: a third run scoring each skill by its best-matching single label, over a
+  grid of BM25 weight × name weight;
+- Qwen3-Reranker-0.6B and Qwen3-Reranker-4B over the top 50 of each BM25/cleaning first stage;
+- all of the above again with skill groups on;
+- the tool, with and without groups.
+
+The union of all top 3s is the 1,713 rows. 608 come from the earlier tool-vs-linker comparison
+and 1,105 are new. Every variant is fully labelled.
+
+**Metric.** P@1 and P@3, strict (right only) and lenient (right or borderline), over the 123
+lines. Intervals are 95% percentile bootstrap over the 6 courses (2,000 draws, seed 42),
+paired. "Courses won" counts the courses on which a variant's P@3 is higher than the current
+linker's. **Primary: lenient P@3, skill groups excluded, Claude labels.**
+
+**Selection rule** (`select` in `experiments/18_course_lines.py`, written before any new label
+existed):
+1. A variant must beat the current linker on the primary metric, and so must at least one of
+   its grid neighbours.
+2. It must beat the current linker on at least 2/3 of the courses.
+3. The best score wins. Among variants within 0.01 of it, the simplest or cheapest wins.
+
+The rule is applied twice: to CPU variants (no reranker) and to all variants. Leave one course
+out (LOCO) applies the rule on 5 courses and scores its pick on the sixth.
+
+**Regression check.** Every candidate also runs on the occupation benchmark: test split, 608
+English descriptions, nDCG@10 against the current linker with a paired 95% interval over
+occupations. A candidate passes if that interval includes zero or is above it.
+
+## Labelling history
+
+The labels changed four times. Each change is kept as its own column of the evaluation set.
+
+| step | rows | who | what they saw | column |
+|---|---:|---|---|---|
+| 1. original comparison | 608 | Gemini web; Claude | line cut to 220–240 characters and definition cut to 90–110 for Claude; full text for Gemini | `gemini-orig`, `claude-orig` |
+| 2. overnight, new rows | 1,105 | 4 fresh Claude subagents, blind batches | full line and definition, clarified rule | `claude-new-overnight` |
+| 3. uniform relabel | 1,713 | 6 fresh blind Claude subagents | opaque ids, course, line, skill, full definition, one prompt (`data/courses/eval/PROMPT_claude.md`) | `claude-uniform` (primary) |
+| 4. Gemini web | 1,713 | Gemini web, model "Auto" | the same fields and rule (`data/courses/eval/gemini_web/GEMINI_PROMPT.md`) | `gemini-uniform` (secondary) |
+
+Source: the "Labelling conditions" table in `data/courses/eval/REPORT.md`.
+
+- **Mixed halves (steps 1 and 2) were a problem.** Systems map to the two halves very unevenly.
+  The current linker's top 3 is entirely in the original 608 rows; the 4B profile has 205 of its
+  369 items in the new rows. So the condition difference between halves fed straight into the
+  comparison (`data/courses/eval/conditions_uniform.out`). That is why every row was relabelled
+  under one condition.
+- **How the uniform labels compare** with the earlier ones, before the teacher decision
+  (`data/courses/eval/conditions_uniform.out`):
+
+  | comparison | rows | agreement | kappa | right/borderline share |
+  |---|---:|---:|---:|---|
+  | `claude-orig` vs `claude-uniform` | 608 | 0.83 | 0.73 | 0.535 → 0.503 |
+  | `claude-new-overnight` vs `claude-uniform` | 1,105 | 0.88 | 0.78 | 0.417 → 0.446 |
+
+- **The teacher-training decision.** The rule calls "teach X" skills wrong unless the course
+  trains teachers. You decided that plurilingual and intercultural education trains teachers
+  and no other course does. Its 25 teach rows were relabelled by one more blind subagent told
+  "This course trains teachers", and 12 changed. Gemini got the same decision in its prompt.
+  (`data/courses/eval/claude_uniform/teach_01.labels.csv`; REPORT.md, "The teacher-training
+  decision".)
+- **Gemini web, model "Auto".** The fixed models were locked on the account, so the model
+  behind each of the 9 chats is unknown and may differ between chats. The prompt was pasted as
+  text and each chunk attached as a file, because the input box cuts pasted text at about
+  32,000 characters. All 9 answers passed the format check on the first try
+  (`data/courses/eval/gemini_web/out/LOG.md`, `MODEL.txt`).
+- **Gemini drift** against its own original labels on the 608 rows
+  (`results/course_lines_gemini_drift.json`): agreement 0.71 (kappa 0.51) on three verdicts,
+  0.82 (kappa 0.65) lenient. This run is more lenient: the right/borderline share went from
+  0.42 to 0.48. Model, prompt and fields all changed, so this measures drift of the conditions,
+  not of one model. **Don't compare the new Gemini labels with the esco-course-agent
+  repository's original Gemini numbers.**
+
+## Results (dev)
+
+**Headline, both raters side by side.** Lenient P@3, skill groups excluded, teacher decision
+applied. Sources: `results/course_lines_scores.csv`,
+`results/course_lines_scores_gemini-uniform.csv`, `results/course_lines_selection.json`,
+`results/course_lines_selection_gemini-uniform.json`. `rescore` prints the table
+(`data/courses/eval/rescore.out`).
+
+| | P@3 Claude | P@3 Gemini | − current, Claude | − current, Gemini | courses won, Claude / Gemini | − tool, Claude | − tool, Gemini |
+|---|---:|---:|---|---|---|---|---|
+| current (default) | 0.472 | 0.444 | | | | −0.114 [−0.174, −0.053] | −0.100 [−0.124, −0.075] |
+| tool | 0.585 | 0.545 | +0.114 [+0.053, +0.174] | +0.100 [+0.075, +0.124] | 5 / 6 | | |
+| `course_lines` (BM25 0.2, names 0.4) | 0.531 | 0.488 | +0.060 [+0.017, +0.098] | +0.043 [+0.012, +0.071] | 5 / 4 | −0.054 [−0.141, +0.015] | −0.057 [−0.111, −0.011] |
+| previous `course_lines` (BM25 0.2, names 0.2) | 0.515 | 0.472 | +0.043 [+0.010, +0.073] | +0.027 [+0.000, +0.056] | 4 / 4 | −0.070 [−0.146, −0.003] | −0.073 [−0.115, −0.026] |
+| `course_lines_rerank` (BM25 0.1, Qwen3-4B) | 0.726 | 0.626 | +0.255 [+0.167, +0.347] | +0.182 [+0.127, +0.224] | 6 / 6 | +0.141 [+0.040, +0.232] | +0.081 [+0.027, +0.120] |
+
+Leave one course out, the rule's pick per fold, − current / − tool:
+
+| | Claude | Gemini |
+|---|---|---|
+| CPU rule | +0.039 / −0.078 (picks names 0.4 on 5 of 6 folds) | +0.013 / −0.085 (picks names 0.4 on 2 of 6 folds) |
+| overall rule | +0.240 / +0.123 (picks BM25 0.1 or 0.0, cleaned, with Qwen3-4B) | +0.161 / +0.064 (picks Qwen3-4B over BM25 0.0–0.4) |
+
+- **Both raters rank the systems the same way:** current < previous CPU profile < CPU profile <
+  tool < 4B profile. Gemini's numbers are lower across the board.
+- **Strict P@3 of the 4B profile:** 0.382 with Claude labels, 0.306 with Gemini labels.
+- **With skill groups on** (each variant's own groups run; the tool as shown): the tool scores
+  0.627 (Claude) / 0.577 (Gemini) and the 4B profile 0.775 / 0.694. That is +0.148
+  [+0.004, +0.276] / +0.117 [+0.026, +0.199] over the tool. The CPU profile scores 0.534 / 0.485.
+- **Overall pick under Gemini** is BM25 0.2 with Qwen3-4B rather than 0.1. It is level on
+  occupations (below). The profile stays at 0.1, Claude's pick.
+
+**By course** (lenient P@3, Claude / Gemini; `P@3 per course` in the same two score files):
+
+| | industrial electronics | maths and statistics | molecular and cell biology | plurilingual education | programming | tourism economics |
+|---|---|---|---|---|---|---|
+| current | 0.56 / 0.44 | 0.32 / 0.35 | 0.56 / 0.46 | 0.73 / 0.62 | 0.47 / 0.51 | 0.27 / 0.32 |
+| tool | 0.56 / 0.54 | 0.49 / 0.49 | 0.59 / 0.54 | 0.89 / 0.67 | 0.60 / 0.60 | 0.47 / 0.45 |
+| `course_lines` | 0.63 / 0.53 | 0.30 / 0.35 | 0.57 / 0.48 | 0.82 / 0.69 | 0.60 / 0.59 | 0.32 / 0.32 |
+| `course_lines_rerank` | 0.74 / 0.68 | 0.75 / 0.59 | 0.87 / 0.67 | 0.82 / 0.69 | 0.79 / 0.71 | 0.42 / 0.42 |
+
+The 4B profile beats the tool on 4 of 6 courses under Claude's labels and 5 of 6 under Gemini's.
+Tourism economics goes to the tool under both: 0.42 against 0.47 (Claude) and 0.45 (Gemini).
+Plurilingual education goes to the tool under Claude's labels (0.82 against 0.89), where the
+teacher decision makes the tool's "teach languages"-type items count.
+
+**The CPU profile switch.** The rule for it was fixed before the Gemini labels and the human
+check (REPORT.md, "Decision rule for the CPU profile"): switch to BM25 0.2, names 0.4 only if
+it is the rule's pick under both raters, it passes the occupation benchmark, and the human check
+doesn't contradict it. All three held, so `PROFILES["course_lines"]` in `src/linker.py` changed
+from names 0.2 to names 0.4.
+
+## Human check
+
+60 rows labelled by you, blind (`data/courses/eval/human_check.csv`). Categories and sources
+are in `data/courses/eval/human_check.answers.json`; results are in
+`data/courses/eval/human_agree.out`. The rows were sampled with the earlier mixed labels:
+- 30 rows where the 4B profile and the tool disagree, 5 per course;
+- 10 of the 4B profile's rank-1 items that the current linker lacks;
+- 10 one-sided items Claude labelled wrong, 5 from each side;
+- 10 random rows.
+
+| you against | all 60: agreement / kappa | lenient: agreement / kappa | 30 disagreement rows: agreement |
+|---|---|---|---|
+| `claude-uniform` (primary) | 0.77 / 0.65 | 0.85 / 0.64 | 0.83 |
+| `gemini-uniform` | 0.62 / 0.43 | 0.77 / 0.50 | 0.53 |
+| `claude-mixed` | 0.77 / 0.65 | 0.83 / 0.59 | 0.83 |
+
+**Corrected 4B-vs-tool gap** (lenient P@3, from `human_agree.out`). The gap counts only items
+one system has and the other doesn't. Your verdicts on the sampled one-sided rows rescale
+Claude's:
+
+| | gap |
+|---|---:|
+| with `claude-uniform` labels | +0.141 |
+| Claude's right/borderline one-sided items, scaled by how often you confirm them | +0.170 |
+| ... plus Claude's wrong one-sided items you would call right/borderline | +0.209 |
+
+You confirmed Claude's right/borderline items at 1.00 for the 4B profile (n=16) and 0.91 for
+the tool (n=11). You called Claude's "wrong" items right or borderline at 0.43 (n=7) and 0.17
+(n=6). **These corrections are coarse:** each rate rests on 6 to 16 rows, one changed verdict
+moves a rate by 0.06 to 0.17, and the corrected gaps carry no interval. They say the human check
+doesn't shrink the gap. They don't measure it.
+
+## Occupation benchmark (regression check)
+
+Test split, 608 English descriptions. The current linker reproduces `results/fusion_test.csv`
+to 6 decimals. Source: `results/course_lines_bench_test.csv` and the per-variant files in
+`results/course_lines_bench/`. The rows marked † are computed from those per-variant files
+with the same bootstrap as `bench` (seed 42, 2,000 draws); they are not in the summary file.
+
+| variant | nDCG@10 | − current [95% CI] | verdict |
+|---|---:|---|---|
+| current | 0.3794 | | |
+| `course_lines` (BM25 0.2, names 0.4) | 0.3755 | −0.004 [−0.010, +0.002] | passes |
+| previous `course_lines` (BM25 0.2, names 0.2) † | | −0.002 [−0.007, +0.002] | passes |
+| BM25 0.1, names 0.4 (the CPU rule's dev-only pick before the uniform labels) † | | −0.011 [−0.018, −0.004] | fails |
+| BM25 0.2 | 0.3725 | −0.007 [−0.011, −0.003] | fails |
+| BM25 0.3, cleaned | 0.3777 | −0.002 [−0.004, +0.001] | passes |
+| prompt title | 0.3751 | −0.004 [−0.007, −0.002] | fails |
+| BM25 0.0, Qwen3-0.6B † | | −0.030 [−0.041, −0.018] | fails |
+| `course_lines_rerank` (BM25 0.1, Qwen3-4B) | 0.4083 | +0.029 [+0.018, +0.040] | passes, improves |
+| BM25 0.2, Qwen3-4B (Gemini's overall pick) | 0.4098 | +0.030 [+0.020, +0.042] | passes, improves |
+
+## Costs
+
+From one timing run on all 123 lines (`data/courses/eval/NIGHT_LOG.md`, 10:05) and the pool's
+reranker runs (same file, 02:02). None of this is in `results/`.
+
+| | GPU, per line | CPU, per line | memory |
+|---|---:|---:|---|
+| default | 59 ms | 153 ms | as before |
+| `course_lines` | 75 ms | 156 ms | + 312 MB for the name-level label index (101,488 vectors × 768, float32) |
+| `course_lines_rerank` | 1.50 s | not measured | 7.58 GiB GPU for Qwen3-Reranker-4B |
+
+The `course_lines` timing was measured with names 0.2. Names 0.4 uses the same index and does
+the same work. The 4B reranker runs on a CPU only when asked explicitly
+(`src/retrieval/rerank.py`, `resolve_device`), at roughly 3 pairs per second. REPORT.md's
+estimate is about 15–20 s per line, not measured.
+
+## Not adopted, and why
+
+| variant | dev result (lenient P@3, Claude / Gemini) | why not |
+|---|---|---|
+| line cleaning | BM25 0.2 cleaned 0.491 / 0.455 against 0.485 / 0.463 uncleaned | no consistent gain |
+| other EmbeddingGemma prompts | title 0.455 / 0.428, sts 0.436 / 0.407, against the current 0.472 / 0.444 | worse; sts significantly (−0.035 [−0.055, −0.011] under Claude) |
+| lower BM25 weight alone | BM25 0.2: 0.485 / 0.463 | small gain, interval includes zero, and it fails the occupation benchmark (−0.007) |
+| BM25 0.1, names 0.4 | 0.528 / 0.480 | fails the occupation benchmark (−0.011) |
+| Qwen3-Reranker-0.6B | BM25 0.0: 0.577 / 0.515, level with the tool | far below the 4B model; fails the occupation benchmark (−0.030) |
+| skill groups on | 4B with groups 0.775 / 0.694 | groups are not skills; the profiles leave them off, and the metric excludes them |
+
+All dev numbers are from `results/course_lines_scores.csv` and
+`results/course_lines_scores_gemini-uniform.csv`; occupation numbers are from the previous
+table. **Not tested:** name-level fusion combined with a reranker, and bge-reranker-v2-m3.
+
+## Limitations
+
+- **Development results only.** The 123 lines were used for diagnosis, for selection and for
+  scoring. The final test on new pages decides.
+- **6 courses, one university, English only.** The intervals resample 6 courses, so they are
+  rough. The profiles refuse other languages.
+- **LLM labels.** The primary rater, Claude, is the same model family that wrote this code.
+  An LLM reranker may also favour what LLM raters like. Gemini and the human check speak against
+  a large effect of this, but they don't rule it out.
+- **The Gemini run is not one known model.** "Auto" may have routed chats differently. It
+  drifts from the original Gemini labels (0.71), and it agrees less with you than Claude does
+  (0.62 against 0.77).
+- **The human check is small and was not sampled for every question.** It can't confirm the
+  CPU profile's 0.016 gain over names 0.2.
+- **The tool's top 3 without groups is a choice:** its first 3 distinct non-group concepts from
+  its top 5. The earlier audit counted the tool's groups as wrong instead.
+- **The 4B profile is not bit-exact against the experiment.** Its fp16 scores depend on
+  batching, which swaps near-ties on 6 of 123 lines (`tests/test_linker.py`).
+- **The CPU decision hinges on a small difference.** The rule picks names 0.4 on only 2 of 6
+  Gemini LOCO folds.
