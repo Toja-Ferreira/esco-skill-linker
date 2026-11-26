@@ -114,7 +114,7 @@ The labels changed four times. Each change is kept as its own column of the eval
 
 | step | rows | who | what they saw | column |
 |---|---:|---|---|---|
-| 1. original comparison | 608 | Gemini web; Claude | line cut to 220–240 characters and definition cut to 90–110 for Claude; full text for Gemini | `gemini-orig`, `claude-orig` |
+| 1. original comparison | 608 | Gemini web ("Auto"; prompt in `data/courses/labels/GEMINI_PROMPT_original.md`); Claude | line cut to 220–240 characters and definition cut to 90–110 for Claude; full text for Gemini | `gemini-orig`, `claude-orig` |
 | 2. overnight, new rows | 1,105 | 4 fresh Claude subagents, blind batches | full line and definition, clarified rule | `claude-new-overnight` |
 | 3. uniform relabel | 1,713 | 6 fresh blind Claude subagents | opaque ids, course, line, skill, full definition, one prompt (`data/courses/eval/PROMPT_claude.md`) | `claude-uniform` (primary) |
 | 4. Gemini web | 1,713 | Gemini web, model "Auto" | the same fields and rule (`data/courses/eval/gemini_web/GEMINI_PROMPT.md`) | `gemini-uniform` (secondary) |
@@ -151,6 +151,25 @@ Source: the "Labelling conditions" table in `data/courses/eval/REPORT.md`.
   0.42 to 0.48. Model, prompt and fields all changed, so this measures drift of the conditions,
   not of one model. **Don't compare the new Gemini labels with the esco-course-agent
   repository's original Gemini numbers.**
+
+**Original Gemini prompt against `GEMINI_PROMPT.md`.** The prompt used for the original 608
+Gemini labels (26 Nov, Gemini web, "Auto") is saved verbatim in
+`data/courses/labels/GEMINI_PROMPT_original.md`. Both runs were Gemini web on "Auto", so the
+model setting was the same, but Auto may have routed to different models. What differs, as
+possible explanations of the 0.71 drift:
+
+| | original (`gemini-orig`) | uniform (`gemini-uniform`, `GEMINI_PROMPT.md`) | likely effect |
+|---|---|---|---|
+| right | "the line covers it (for activities: students are shown doing it)" | the same, plus "for knowledge items; a line that only names the topic counts" | more right on topic-name lines; fits the higher lenient share (0.42 → 0.48) |
+| borderline | "the topic is named or only partly covered" | adds "the topic is named but the activity is not shown" and "the skill is too generic to be sure" | generic skills move from wrong (or right) to borderline |
+| wrong | "another sense ("Ohm's Law" → canon law), or not supported" | the same, plus "teach X / educate on X / provide training in X" wrong unless the course trains teachers, with the course decision (plurilingual education trains teachers) | teach rows change in both directions |
+| how to judge | the question only: "does the line shown support this skill?" | "Use the definition to understand what the skill means; then judge only whether the line supports it", and "Judge each row on its own, using only the line shown" | the definition is used for meaning, not as evidence |
+| fields shown | the original blind sheet: course, row number, skill, ESCO definition (placeholder "(not an English ESCO skill label)" on 22 rows), skill URI, reuse level | opaque id, course, line, skill, full definition ("(no ESCO description)" on 100 rows); no row number, URI or reuse level | the URI and reuse level are extra cues; reuse level may have signalled how generic a skill is |
+| batch | the 608-row blind sheet, shuffled, labelled in about 15 minutes; the number of chats isn't recorded | 1,713 shuffled rows in 9 chats (prompt pasted, chunk attached) | different rows around each row |
+
+Only the rule wording and the fields are documented. The model routing behind "Auto" is unknown
+for both runs, so the drift can't be split between these causes.
+
 
 ## Results (dev)
 

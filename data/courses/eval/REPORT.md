@@ -189,13 +189,31 @@ confirm a 0.016 difference.
 
 | rater × rows | course | line | skill | ESCO definition | rule | other fields shown |
 |---|---|---|---|---|---|---|
-| Gemini, original 608 (`gemini-orig`) | column | full | yes | full; placeholder "(not an English ESCO skill label)" on 22 | not saved | row number, skill URI, reuse level |
+| Gemini, original 608 (`gemini-orig`) | column | full | yes | full; placeholder "(not an English ESCO skill label)" on 22 | short rule, `data/courses/labels/GEMINI_PROMPT_original.md` | row number, skill URI, reuse level |
 | Claude, original 608 (`claude-orig`) | column | **cut to 220–240 characters** | yes | **cut to 90–110 characters**; placeholder on 22 | older short rule | row number, skill URI, reuse level |
 | Claude subagents, 1,105 new (`claude-new-overnight`) | in the id (`course:row`) | full | yes | full; blank on 97 (ESCO has none) | clarified rule | row number in the id |
 | **Claude subagents, all 1,713 (`claude-uniform`, primary)** | column | full | yes | full; "(no ESCO description)" on 100 | clarified rule + the definition sentence | opaque id only |
 | Gemini web "Auto", all 1,713 (`gemini-uniform`, secondary) | column | full | yes | full; "(no ESCO description)" on 100 | word for word the same as `claude-uniform`, + the teacher decision | opaque id only |
 | Claude subagent, 25 teach rows of plurilingual education (overrides `claude-uniform`) | column | full | yes | full | as `claude-uniform` + "This course trains teachers." | opaque id only |
 | You, 60 human-check rows | column | full | yes | full, wrapped; "(no ESCO description)" on 3 | short form of the same rule | opaque id only |
+
+**Original Gemini prompt against `GEMINI_PROMPT.md`.** The prompt used for the original 608
+Gemini labels (26 Nov, Gemini web, "Auto") is saved verbatim in
+`data/courses/labels/GEMINI_PROMPT_original.md`. Both runs were Gemini web on "Auto", so the
+model setting was the same, but Auto may have routed to different models. What differs, as
+possible explanations of the 0.71 drift:
+
+| | original (`gemini-orig`) | uniform (`gemini-uniform`, `GEMINI_PROMPT.md`) | likely effect |
+|---|---|---|---|
+| right | "the line covers it (for activities: students are shown doing it)" | the same, plus "for knowledge items; a line that only names the topic counts" | more right on topic-name lines; fits the higher lenient share (0.42 → 0.48) |
+| borderline | "the topic is named or only partly covered" | adds "the topic is named but the activity is not shown" and "the skill is too generic to be sure" | generic skills move from wrong (or right) to borderline |
+| wrong | "another sense ("Ohm's Law" → canon law), or not supported" | the same, plus "teach X / educate on X / provide training in X" wrong unless the course trains teachers, with the course decision (plurilingual education trains teachers) | teach rows change in both directions |
+| how to judge | the question only: "does the line shown support this skill?" | "Use the definition to understand what the skill means; then judge only whether the line supports it", and "Judge each row on its own, using only the line shown" | the definition is used for meaning, not as evidence |
+| fields shown | the original blind sheet: course, row number, skill, ESCO definition (placeholder "(not an English ESCO skill label)" on 22 rows), skill URI, reuse level | opaque id, course, line, skill, full definition ("(no ESCO description)" on 100 rows); no row number, URI or reuse level | the URI and reuse level are extra cues; reuse level may have signalled how generic a skill is |
+| batch | the 608-row blind sheet, shuffled, labelled in about 15 minutes; the number of chats isn't recorded | 1,713 shuffled rows in 9 chats (prompt pasted, chunk attached) | different rows around each row |
+
+Only the rule wording and the fields are documented. The model routing behind "Auto" is unknown
+for both runs, so the drift can't be split between these causes.
 
 How the earlier labels compare with `claude-uniform`:
 
