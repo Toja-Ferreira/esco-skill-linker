@@ -20,9 +20,19 @@ _linkers: dict = {}
 
 
 def linker(**kw):
+    """One linker at a time: each holds its own EmbeddingGemma, and keeping
+    several (plus the 4B reranker) overflows a 12 GB GPU into shared memory,
+    which made one run of this suite take seven hours."""
     from src.linker import SkillLinker
     key = tuple(sorted(kw.items()))
     if key not in _linkers:
+        _linkers.clear()
+        import gc
+
+        import torch
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         _linkers[key] = SkillLinker("en", **kw)
     return _linkers[key]
 
@@ -99,20 +109,36 @@ class Profiles(unittest.TestCase):
     """Each course-line profile reproduces experiment 18's top 3 on the 123
     dev lines."""
 
-    def check(self, profile: str):
-        fx = json.loads(PROFILE_TOP3.read_text(encoding="utf-8"))
-        L = linker(profile=profile)
-        diff = [k for k, text in fx["lines"].items() if L.link(text, k=3)[0] != fx[profile][k]]
-        self.assertEqual(diff, [], f"{profile}: {len(diff)} lines differ")
-
     def test_course_lines(self):
-        self.check("course_lines")
+        fx = json.loads(PROFILE_TOP3.read_text(encoding="utf-8"))
+        L = linker(profile="course_lines")
+        diff = [k for k, text in fx["lines"].items() if L.link(text, k=3)[0] != fx["course_lines"][k]]
+        self.assertEqual(diff, [], f"{len(diff)} lines differ")
 
     def test_course_lines_rerank(self):
+        """Exact, except swaps between candidates whose reranker scores are
+        within TIE of each other at the same rank. The fp16 scores depend on
+        which pairs share a batch (padding): the experiment scored pairs in
+        other batches than the linker does, and scores moved by up to about
+        0.008, which swapped near-ties on 6 of 123 lines."""
         import torch
         if not torch.cuda.is_available():
             self.skipTest("Qwen3-Reranker-4B needs a GPU")
-        self.check("course_lines_rerank")
+        TIE = 0.01
+        fx = json.loads(PROFILE_TOP3.read_text(encoding="utf-8"))
+        L = linker(profile="course_lines_rerank")
+        from src.linker import clean
+        exact = 0
+        for k, text in fx["lines"].items():
+            got, want = L.link(text, k=3)[0], fx["course_lines_rerank"][k]
+            if got == want:
+                exact += 1
+                continue
+            q = clean(text)
+            score = dict(zip(got + want, L.cross.score_pairs([(q, L.cross_text[u]) for u in got + want])))
+            for r, (a, b) in enumerate(zip(got, want), 1):
+                self.assertLess(abs(score[a] - score[b]), TIE, f"{k} rank {r}: {a} vs {b}")
+        self.assertGreaterEqual(exact, 0.9 * len(fx["lines"]))
 
     def test_profile_is_off_by_default(self):
         from src.linker import SkillLinker

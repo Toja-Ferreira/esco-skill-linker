@@ -54,9 +54,11 @@ CANDIDATE_WORDS = 40
 # dev lines of 6 courses with LLM labels: provisional, and English only.
 # Off unless asked for; each is a set of SkillLinker keyword options.
 PROFILES = {
-    # Best without a reranker (runs on a CPU): less BM25, plus a run scoring
-    # each skill by its best-matching single label.
-    "course_lines": {"bm25_weight": 0.1, "name_weight": 0.4},
+    # Best without a reranker (runs on a CPU) that does not lose on the
+    # occupation benchmark: less BM25, plus a run scoring each skill by its
+    # best-matching single label. (0.1/0.4 scored higher on dev but lost
+    # 0.011 nDCG@10 on occupations.)
+    "course_lines": {"bm25_weight": 0.2, "name_weight": 0.2},
     # Best overall: Qwen3-Reranker-4B over the fused top 50 (GPU).
     "course_lines_rerank": {"bm25_weight": 0.1, "cross_rerank": "qwen3-4b",
                             "cross_depth": 50},
