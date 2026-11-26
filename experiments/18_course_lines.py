@@ -21,6 +21,7 @@ not groups, from its top 5. "With groups": groups flag on; the tool as shown.
     python -m experiments.18_course_lines pool
     python -m experiments.18_course_lines merge data/courses/labels/2026-11-26_course_lines_new.csv
     python -m experiments.18_course_lines score
+    python -m experiments.18_course_lines label     # your verdicts in data/courses/eval/human_check.csv
 """
 
 from __future__ import annotations
@@ -1046,6 +1047,70 @@ def human_agree(args) -> None:
     print("  (items shared by both systems cancel out of the gap)")
 
 
+def getch() -> str:
+    """One key press, without Enter (falls back to a line of input)."""
+    import sys
+    try:
+        import termios
+        import tty
+        fd = sys.stdin.fileno()
+        old = termios.tcgetattr(fd)
+        try:
+            tty.setraw(fd)
+            return sys.stdin.read(1)
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old)
+    except Exception:
+        return (input("> ").strip() or " ")[0]
+
+
+def label(args, key=getch, out=print) -> tuple[int, int]:
+    """Label the human-check sheet one row at a time. Shows only the sheet's own
+    fields; never opens the answers file. Saves after every key."""
+    import os
+    path = Path(args.sheet)
+    rows = read_sheet(path)
+    fields = list(rows[0].keys())
+    keys = {"1": "right", "2": "borderline", "3": "wrong"}
+
+    def save():
+        tmp = path.with_name(path.name + ".tmp")
+        with open(tmp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fields)
+            w.writeheader()
+            w.writerows(rows)
+        os.replace(tmp, path)  # never leaves a half-written sheet
+
+    pos = next((i for i, r in enumerate(rows) if not r["verdict"].strip()), len(rows))
+    skipped = set()
+    while 0 <= pos < len(rows):
+        r = rows[pos]
+        out("\033[2J\033[H", end="")
+        out("Rule: right = line covers the topic / shows the activity; borderline = topic only, partial or too generic; wrong = other sense or unsupported.\n")
+        out(f"{pos + 1}/{len(rows)}   course: {r['course']}\n")
+        out(f"LINE:  {r['line']}\n")
+        out(f"SKILL: {r['skill']}\n")
+        out(f"current: {r['verdict'] or '(none)'}\n")
+        out("1 right   2 borderline   3 wrong   b back   s skip   q quit")
+        k = key().lower()
+        if k in keys:
+            r["verdict"] = keys[k]
+            skipped.discard(pos)
+            save()
+            pos += 1
+        elif k == "b":
+            pos = max(0, pos - 1)
+        elif k == "s":
+            if not r["verdict"].strip():
+                skipped.add(pos)
+            pos += 1
+        elif k in ("q", "\x03"):
+            break
+    done = sum(1 for r in rows if r["verdict"].strip())
+    out(f"\n{done}/{len(rows)} labelled, {len(skipped)} skipped this session; saved to {path}")
+    return done, len(skipped)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1058,6 +1123,8 @@ def main() -> None:
     sub.add_parser("rescore")
     sub.add_parser("human-check")
     sub.add_parser("human-agree")
+    lb = sub.add_parser("label", help="label human_check.csv in the terminal, one key per row")
+    lb.add_argument("sheet", nargs="?", default=str(HUMAN))
     b = sub.add_parser("bench")
     b.add_argument("variant", nargs="*", default=[])
     b.add_argument("--split", default="test", choices=["dev", "test"])
@@ -1065,7 +1132,8 @@ def main() -> None:
     a = ap.parse_args()
     {"pool": pool, "merge": merge, "score": score, "bench": bench,
      "label-prep": label_prep, "gemini-prep": gemini_prep, "merge-gemini": merge_gemini,
-     "rescore": rescore, "human-check": human_check, "human-agree": human_agree}[a.cmd](a)
+     "rescore": rescore, "human-check": human_check, "human-agree": human_agree,
+     "label": label}[a.cmd](a)
 
 
 if __name__ == "__main__":
