@@ -64,5 +64,18 @@ class Label(unittest.TestCase):
             self.assertEqual([r["verdict"] for r in exp.read_sheet(p)], ["", "", "", ""])
 
 
+class GeminiCheck(unittest.TestCase):
+    def test_check_answer(self):
+        with tempfile.TemporaryDirectory() as d:
+            chunk, out = Path(d) / "chunk_01.csv", Path(d) / "out.csv"
+            chunk.write_text("id,course,line,skill,definition\ng0001,c,l,s,x\ng0002,c,l,s,x\ng0003,c,l,s,x\n")
+            out.write_text("```csv\nid,verdict\ng0002,right\ng0001,Wrong\ng0003,borderline\n```\n")
+            self.assertEqual(exp.check_answer(chunk, out), [])
+            out.write_text("id,verdict\ng0001,right\ng0001,right\ng0009,maybe\nNote: done,\n")
+            errs = "\n".join(exp.check_answer(chunk, out))
+            for want in ("4 rows, expected 3", "2 missing ids", "2 extra ids", "1 duplicated", "2 rows with an invalid"):
+                self.assertIn(want, errs)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -829,28 +829,63 @@ def gemini_drift() -> dict:
     return out
 
 
+def gemini_answer(out: Path) -> list[dict]:
+    """A saved Gemini answer as rows, without code fences around it."""
+    import io
+    text = out.read_text(encoding="utf-8-sig").strip().strip("`").removeprefix("csv").strip()
+    return list(csv.DictReader(io.StringIO(text + "\n")))
+
+
+def check_answer(chunk: Path, out: Path) -> list[str]:
+    """What is wrong with a saved answer to one chunk; [] if nothing."""
+    if not out.exists():
+        return [f"{chunk.name}: no output saved as {out}"]
+    want = [r["id"] for r in read_sheet(chunk)]
+    got = gemini_answer(out)
+    ids = [(r.get("id") or "").strip() for r in got]
+    errors = []
+    if len(ids) != len(want):
+        errors.append(f"{out.name}: {len(ids)} rows, expected {len(want)}")
+    missing = [i for i in want if i not in set(ids)]
+    extra = [i for i in ids if i not in set(want)]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    for name, x in (("missing ids", missing), ("extra ids or lines", extra), ("duplicated ids", dup)):
+        if x:
+            errors.append(f"{out.name}: {len(x)} {name}, e.g. {x[:5]}")
+    bad = [r.get("id") for r in got if (r.get("verdict") or "").strip().lower() not in ("right", "borderline", "wrong")]
+    if bad:
+        errors.append(f"{out.name}: {len(bad)} rows with an invalid verdict, e.g. {bad[:5]}")
+    return errors
+
+
+def check_gemini(args) -> None:
+    """Check one saved answer (gemini_web/out/chunk_NN.csv) against its chunk."""
+    out = Path(args.file)
+    chunk = GEMINI / out.name
+    if not chunk.exists():
+        raise SystemExit(f"no chunk named {out.name} in {GEMINI}; name the answer after its chunk")
+    errors = check_answer(chunk, out)
+    n = len(read_sheet(chunk))
+    print("\n".join(errors) if errors else f"{out.name}: OK, {n} of {n} rows, all ids, valid verdicts")
+    if errors:
+        raise SystemExit(1)
+
+
 def merge_gemini(args) -> None:
     """Validate each pasted Gemini output against its chunk (same ids, in any
     order, each once; verdicts right/borderline/wrong), then merge."""
     errors = []
     for f in sorted(GEMINI.glob("chunk_*.csv")):
         out = GEMINI / "out" / f.name
-        if not out.exists():
-            errors.append(f"{f.name}: no output saved as out/{f.name}")
-            continue
-        want = [r["id"] for r in read_sheet(f)]
-        text = out.read_text(encoding="utf-8-sig").strip().strip("`").removeprefix("csv").strip()
-        out.write_text(text + "\n", encoding="utf-8")
-        got = read_sheet(out)
-        ids = [r.get("id", "") for r in got]
-        if sorted(ids) != sorted(want):
-            errors.append(f"{f.name}: ids differ (missing {len(set(want) - set(ids))}, "
-                          f"unexpected {len(set(ids) - set(want))}, duplicated {len(ids) - len(set(ids))})")
-        bad = [r["id"] for r in got if r.get("verdict", "").strip().lower() not in RULES["lenient"] | {"wrong"}]
-        if bad:
-            errors.append(f"{f.name}: {len(bad)} rows with an invalid verdict, e.g. {bad[:3]}")
+        errors += check_answer(f, out)
     if errors:
         raise SystemExit("merge-gemini refused:\n  " + "\n  ".join(errors))
+    for f in sorted((GEMINI / "out").glob("chunk_*.csv")):   # fences stripped, as read
+        rows = gemini_answer(f)
+        with open(f, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, ["id", "verdict"], extrasaction="ignore")
+            w.writeheader()
+            w.writerows({"id": r["id"].strip(), "verdict": r["verdict"].strip().lower()} for r in rows)
     merge(args)
 
 
@@ -1120,6 +1155,8 @@ def main() -> None:
     sub.add_parser("label-prep")
     sub.add_parser("gemini-prep")
     sub.add_parser("merge-gemini")
+    cg = sub.add_parser("check-gemini", help="check one saved Gemini answer against its chunk")
+    cg.add_argument("file")
     sub.add_parser("rescore")
     sub.add_parser("human-check")
     sub.add_parser("human-agree")
@@ -1131,7 +1168,7 @@ def main() -> None:
     b.add_argument("--limit", type=int, default=0, help="first N queries only, not saved")
     a = ap.parse_args()
     {"pool": pool, "merge": merge, "score": score, "bench": bench,
-     "label-prep": label_prep, "gemini-prep": gemini_prep, "merge-gemini": merge_gemini,
+     "label-prep": label_prep, "gemini-prep": gemini_prep, "merge-gemini": merge_gemini, "check-gemini": check_gemini,
      "rescore": rescore, "human-check": human_check, "human-agree": human_agree,
      "label": label}[a.cmd](a)
 
