@@ -7,17 +7,17 @@ wrong                0      0     26   26
 All                 12      9     29   50
 right/borderline: original 24, overnight 21; moved up 0, down 4
 
-claude-orig x claude-uniform: 608 rows, agreement 0.83 (kappa 0.74), lenient share 0.535 -> 0.497
+claude-orig x claude-uniform: 608 rows, agreement 0.83 (kappa 0.73), lenient share 0.535 -> 0.503
             borderline  right  wrong
-borderline         121     19     44
+borderline         121     21     42
 right               17    124      0
-wrong               21      0    262
+wrong               23      0    260
 
-claude-new-overnight x claude-uniform: 1105 rows, agreement 0.88 (kappa 0.79), lenient share 0.417 -> 0.444
+claude-new-overnight x claude-uniform: 1105 rows, agreement 0.88 (kappa 0.78), lenient share 0.417 -> 0.446
             borderline  right  wrong
-borderline         242     24     18
+borderline         241     24     19
 right               34    138      5
-wrong               50      3    591
+wrong               53      3    588
 
 Headline by half, lenient P@3, groups excluded, labels claude-mixed
                   P@3 items in 608  hits items in new  hits prec 608 prec new
@@ -32,11 +32,11 @@ Headline by half, lenient P@3, groups excluded, labels claude-mixed
 
 Headline by half, lenient P@3, groups excluded, labels claude-uniform
                   P@3 items in 608  hits items in new  hits prec 608 prec new
-  current       0.469          369   173            0     0    0.469    0.000
-  tool          0.572          345   205           24     6    0.594    0.250
-  CPU profile   0.512          312   164           57    25    0.526    0.439
-  4B profile    0.724          164   133          205   134    0.811    0.654
-  4B - tool gap +0.152 = -0.195 from items in the original 608 + +0.347 from items in the new rows
+  current       0.472          369   174            0     0    0.472    0.000
+  tool          0.585          345   209           24     7    0.606    0.292
+  CPU profile   0.515          312   165           57    25    0.529    0.439
+  4B profile    0.726          164   134          205   134    0.817    0.654
+  4B - tool gap +0.141 = -0.203 from items in the original 608 + +0.344 from items in the new rows
   lines whose 4 systems' items are only original rows: 0
   lines whose 4B and tool items are only original rows: 1; P@3 4B 1.000, tool 0.667; 4B - tool +0.333
   lines whose 4 systems' items are only new rows: 0

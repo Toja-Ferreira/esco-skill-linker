@@ -386,7 +386,8 @@ def uniform_outputs(rater: str) -> list[tuple[Path, Path]]:
     """(input sheet, saved answer) pairs of the uniform relabelling for
     'claude' (subagent batches) or 'gemini' (pasted chunks)."""
     if rater == "claude":
-        return [(f, f.with_name(f.stem + ".labels.csv")) for f in sorted(UNIFORM.glob("batch_[0-9][0-9].csv"))]
+        return [(f, f.with_name(f.stem + ".labels.csv"))   # teach_NN (the teacher decision) overrides batch_NN
+                for p in ("batch_[0-9][0-9].csv", "teach_[0-9][0-9].csv") for f in sorted(UNIFORM.glob(p))]
     return [(f, GEMINI / "out" / f.name) for f in sorted(GEMINI.glob("chunk_*.csv"))]
 
 
@@ -772,6 +773,13 @@ def label_prep(args) -> None:
 
 
 CHUNK = 200
+TEACHERS = """
+Course decision: the course plurilingual-intercultural-education trains
+teachers; no other course here does.
+"""
+TEACH_COURSE = "plurilingual-intercultural-education"
+TEACH_SKILL = r"^(teach|educate|instruct|provide training|train)\b"
+
 RULE_TEXT = """You are labelling candidate ESCO skills for single lines of university course
 pages. Each CSV row has an `id`, the `course` the line comes from, a `line`
 from that course page, a candidate ESCO `skill` and its ESCO `definition`. Use
@@ -798,7 +806,7 @@ chunk file (`chunk_NN.csv`) underneath it. Save Gemini's answer as
 `out/chunk_NN.csv` (same number) in this folder.
 
 ---
-""" + RULE_TEXT + """
+""" + RULE_TEXT + TEACHERS + """
 Answer with CSV only, no commentary, no code fences, exactly one line per input
 row, in the input order, with this header:
 
@@ -1099,8 +1107,9 @@ def human_agree(args) -> None:
     done = {i for i, v in mine.items() if v in ("right", "borderline", "wrong")}
     print(f"{len(done)} of {len(key)} rows labelled")
     ok = lambda v: v in ("right", "borderline")
+    print("The 60 rows were sampled with the old labels (claude-mixed); categories keep that meaning.")
     for rater in (RATER, "gemini-uniform", "claude-mixed"):
-        print(f"\nyou vs {rater}")
+        print(f"\nyou vs {rater}" + (" (primary)" if rater == RATER else " (secondary)"))
         for cat in ("disagreement", "4B rank 1", "claude-wrong", "random", "all"):
             pairs = [(mine[i], lab[(k["course"], k["line"], k["skill_id"])][rater]) for i, k in key.items()
                      if i in done and (cat == "all" or k["category"] == cat)]
@@ -1115,53 +1124,78 @@ def human_agree(args) -> None:
                   f"kappa {kappa(la, lb):.2f}")
 
     # The gap: lenient P@3 differs only through items one system has and the
-    # other lacks. Claude's count of good one-sided items, scaled by the share
-    # you confirm on each side.
+    # other lacks. The rater's count of good one-sided items, scaled by the share
+    # you confirm on each side, plus its wrong ones scaled by the share you'd
+    # call good. Your rates come from the sampled one-sided rows (categories
+    # "disagreement" and "claude-wrong"), split by the given column's verdict.
     top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
     slots = {s: sum(len(v) for v in top[s].values()) for s in (HEADLINE, TOOL)}
-    one_sided = {"4B": 0, "tool": 0}
-    for k in top[HEADLINE]:
-        c, i = k.split("|")[0], int(k.split("|")[1])
-        r, t = top[HEADLINE][k], top[TOOL][k]
-        one_sided["4B"] += sum(ok(lab[(c, i, u)]["claude-mixed"]) for u in r if u not in t)
-        one_sided["tool"] += sum(ok(lab[(c, i, u)]["claude-mixed"]) for u in t if u not in r)
-    shared = lambda s: sum(ok(lab[(k.split("|")[0], int(k.split("|")[1]), u)]["claude-mixed"])
-                           for k in top[s] for u in top[s][k]) - one_sided["4B" if s == HEADLINE else "tool"]
-    one_wrong = {"4B": 0, "tool": 0}
-    for k in top[HEADLINE]:
-        c, i = k.split("|")[0], int(k.split("|")[1])
-        r, t = top[HEADLINE][k], top[TOOL][k]
-        one_wrong["4B"] += sum(lab[(c, i, u)]["claude-mixed"] == "wrong" for u in r if u not in t)
-        one_wrong["tool"] += sum(lab[(c, i, u)]["claude-mixed"] == "wrong" for u in t if u not in r)
+    sides = (("4B", HEADLINE, TOOL), ("tool", TOOL, HEADLINE))
+    sampled = [(i, k) for i, k in key.items() if i in done and k["category"] in ("disagreement", "claude-wrong")]
 
-    def rate(cat: str, n: str) -> tuple[float, int]:
-        xs = [ok(mine[i]) for i, k in key.items() if i in done and k["category"] == cat and k["side"] == n]
-        return (float(np.mean(xs)) if xs else float("nan"), len(xs))
-    conf = {n: rate("disagreement", n) for n in ("4B", "tool")}    # Claude good, you agree
-    rescue = {n: rate("claude-wrong", n) for n in ("4B", "tool")}  # Claude wrong, you say good
+    def gaps(col: str) -> None:
+        g = lambda c, i, u: ok(lab[(c, i, u)][col])
+        one = {n: [0, 0] for n, _, _ in sides}           # [good, wrong] one-sided items
+        shared = {n: 0 for n, _, _ in sides}
+        for n, s, o in sides:
+            for k in top[s]:
+                c, i = k.split("|")[0], int(k.split("|")[1])
+                for u in top[s][k]:
+                    if u in top[o][k]:
+                        shared[n] += g(c, i, u)
+                    else:
+                        one[n][0 if g(c, i, u) else 1] += 1
 
-    def gap(good_share: dict, wrong_share: dict) -> float:
-        p = {n: (shared(s) + one_sided[n] * good_share[n] + one_wrong[n] * wrong_share[n]) / slots[s]
-             for n, s in (("4B", HEADLINE), ("tool", TOOL))}
-        return p["4B"] - p["tool"]
-    print(f"\n4B profile vs tool, lenient P@3 (groups excluded):")
-    print(f"  one-sided items Claude calls right/borderline: 4B {one_sided['4B']}, tool {one_sided['tool']}; "
-          f"wrong: 4B {one_wrong['4B']}, tool {one_wrong['tool']}")
-    print(f"  Claude right/borderline, you confirm: 4B {conf['4B'][0]:.2f} (n={conf['4B'][1]}), "
-          f"tool {conf['tool'][0]:.2f} (n={conf['tool'][1]})")
-    print(f"  Claude wrong, you call right/borderline: 4B {rescue['4B'][0]:.2f} (n={rescue['4B'][1]}), "
-          f"tool {rescue['tool'][0]:.2f} (n={rescue['tool'][1]})")
-    one, zero = {"4B": 1.0, "tool": 1.0}, {"4B": 0.0, "tool": 0.0}
-    uni = lambda s: sum(ok(lab[(k.split("|")[0], int(k.split("|")[1]), u)][RATER])
-                        for k in top[s] for u in top[s][k]) / slots[s]
-    if all(r[RATER] for r in lab.values()):
-        print(f"  gap with the uniform Claude labels ({RATER})       {uni(HEADLINE) - uni(TOOL):+.3f}")
-    print("  The rows were chosen with the provisional Claude labels (claude-mixed); the scaled gaps use them:")
-    print(f"  gap with Claude's labels                              {gap(one, zero):+.3f}")
-    print(f"  Claude's good one-sided items scaled by your rates    {gap({n: conf[n][0] for n in conf}, zero):+.3f}")
-    print(f"  ... plus Claude's wrong ones you would call good      "
-          f"{gap({n: conf[n][0] for n in conf}, {n: rescue[n][0] for n in rescue}):+.3f}")
+        def rate(n: str, good: bool) -> tuple[float, int]:
+            xs = [ok(mine[i]) for i, k in sampled if k["side"] == n
+                  and ok(lab[(k["course"], k["line"], k["skill_id"])][col]) == good]
+            return (float(np.mean(xs)) if xs else float("nan"), len(xs))
+        conf = {n: rate(n, True) for n, _, _ in sides}
+        rescue = {n: rate(n, False) for n, _, _ in sides}
+
+        def gap(gs: dict, ws: dict) -> float:
+            p = {n: (shared[n] + one[n][0] * gs[n] + one[n][1] * ws[n]) / slots[s] for n, s, _ in sides}
+            return p["4B"] - p["tool"]
+        one_, zero = {"4B": 1.0, "tool": 1.0}, {"4B": 0.0, "tool": 0.0}
+        print(f"  one-sided items {col} calls right/borderline: 4B {one['4B'][0]}, tool {one['tool'][0]}; "
+              f"wrong: 4B {one['4B'][1]}, tool {one['tool'][1]}")
+        print(f"  {col} right/borderline, you confirm: 4B {conf['4B'][0]:.2f} (n={conf['4B'][1]}), "
+              f"tool {conf['tool'][0]:.2f} (n={conf['tool'][1]})")
+        print(f"  {col} wrong, you call right/borderline: 4B {rescue['4B'][0]:.2f} (n={rescue['4B'][1]}), "
+              f"tool {rescue['tool'][0]:.2f} (n={rescue['tool'][1]})")
+        print(f"  {'gap with ' + col + ' labels':52}{gap(one_, zero):+.3f}")
+        print(f"  {'its good one-sided items scaled by your rates':52}{gap({n: conf[n][0] for n in conf}, zero):+.3f}")
+        print(f"  {'... plus its wrong ones you would call good':52}"
+              f"{gap({n: conf[n][0] for n in conf}, {n: rescue[n][0] for n in rescue}):+.3f}")
+
+    print("\n4B profile vs tool, lenient P@3 (groups excluded)")
+    print("  Note: the 60 rows were sampled with the old labels (claude-mixed); the categories keep that")
+    print("  meaning. Your rates use the sampled one-sided rows, split by each column's own verdict.")
+    print(f"\n  primary: {RATER}")
+    gaps(RATER)
+    print("\n  secondary: claude-mixed (the old labels the sample was drawn with)")
+    gaps("claude-mixed")
     print("  (items shared by both systems cancel out of the gap)")
+
+
+def teach_prep(args) -> None:
+    """The teacher-training decision: every row of TEACH_COURSE whose skill is
+    a teach/educate/instruct/provide-training skill, as one blind batch
+    (claude_uniform/teach_01.csv, same opaque ids) for one fresh subagent,
+    whose labels override the batch labels in claude-uniform."""
+    import re
+    key = json.loads(UNIFORM_KEY.read_text(encoding="utf-8"))
+    ids = {(k["course"], k["line"], k["skill_id"]): i for i, k in key.items()}
+    lab = eval_labels()
+    rows = sorted(({"id": ids[k], "course": k[0], "line": r["evidence"], "skill": r["skill"],
+                    "definition": r["esco_definition"].strip() or NO_DESC}
+                   for k, r in lab.items() if k[0] == TEACH_COURSE and re.search(TEACH_SKILL, r["skill"], re.I)),
+                  key=lambda r: r["id"])
+    out = UNIFORM / "teach_01.csv"
+    if out.with_name("teach_01.labels.csv").exists():
+        raise SystemExit("teach_01.labels.csv exists; move it away first")
+    pd.DataFrame(rows, columns=["id", "course", "line", "skill", "definition"]).to_csv(out, index=False)
+    log(f"teach-prep: {len(rows)} rows -> {out}")
 
 
 def conditions(args) -> None:
@@ -1320,6 +1354,7 @@ def main() -> None:
     sc.add_argument("--rater", default=None, help=f"label column (default {RATER}); claude-mixed = provisional")
     sub.add_parser("conditions")
     sub.add_parser("uniform-prep")
+    sub.add_parser("teach-prep")
     sub.add_parser("label-prep")
     sub.add_parser("merge-gemini")
     cg = sub.add_parser("check-gemini", help="check one saved Gemini answer against its chunk")
@@ -1335,7 +1370,7 @@ def main() -> None:
     b.add_argument("--limit", type=int, default=0, help="first N queries only, not saved")
     a = ap.parse_args()
     {"pool": pool, "merge": merge, "score": score, "bench": bench,
-     "label-prep": label_prep, "uniform-prep": uniform_prep, "conditions": conditions, "merge-gemini": merge_gemini, "check-gemini": check_gemini,
+     "label-prep": label_prep, "uniform-prep": uniform_prep, "teach-prep": teach_prep, "conditions": conditions, "merge-gemini": merge_gemini, "check-gemini": check_gemini,
      "rescore": rescore, "human-check": human_check, "human-agree": human_agree,
      "label": label}[a.cmd](a)
 

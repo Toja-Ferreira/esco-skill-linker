@@ -3,11 +3,11 @@
  "unlabelled_variants": [],
  "variants_scored": 140,
  "cpu": {
-  "winner": "bm25 0.1, names 0.4",
-  "P@3": 0.5230352303523035,
-  "gain_vs_current": 0.054200542005420016,
-  "vs_tool": -0.04878048780487809,
-  "courses_won": 4,
+  "winner": "bm25 0.2, names 0.4",
+  "P@3": 0.5311653116531165,
+  "gain_vs_current": 0.05962059620596205,
+  "vs_tool": -0.054200542005420016,
+  "courses_won": 5,
   "loco": [
    {
     "held_out": "industrial-electronics",
@@ -30,8 +30,8 @@
    {
     "held_out": "plurilingual-intercultural-education",
     "picked": "bm25 0.2, names 0.4",
-    "gain_vs_current": 0.0444444444444444,
-    "vs_tool": -0.022222222222222254
+    "gain_vs_current": 0.0888888888888889,
+    "vs_tool": -0.06666666666666665
    },
    {
     "held_out": "programming-fundamentals",
@@ -46,14 +46,14 @@
     "vs_tool": -0.15000000000000002
    }
   ],
-  "loco_mean_gain_vs_current": 0.03145943562610227,
-  "loco_mean_vs_tool": -0.07048059964726631
+  "loco_mean_gain_vs_current": 0.038866843033509686,
+  "loco_mean_vs_tool": -0.07788800705467372
  },
  "overall": {
   "winner": "bm25 0.1, qwen3-4b",
-  "P@3": 0.7235772357723578,
-  "gain_vs_current": 0.2547425474254743,
-  "vs_tool": 0.1517615176151762,
+  "P@3": 0.7262872628726287,
+  "gain_vs_current": 0.2547425474254742,
+  "vs_tool": 0.14092140921409213,
   "courses_won": 6,
   "loco": [
    {
@@ -78,7 +78,7 @@
     "held_out": "plurilingual-intercultural-education",
     "picked": "bm25 0.1, qwen3-4b",
     "gain_vs_current": 0.0888888888888889,
-    "vs_tool": 0.022222222222222254
+    "vs_tool": -0.06666666666666665
    },
    {
     "held_out": "programming-fundamentals",
@@ -94,11 +94,11 @@
    }
   ],
   "loco_mean_gain_vs_current": 0.2400485008818342,
-  "loco_mean_vs_tool": 0.1381084656084656
+  "loco_mean_vs_tool": 0.1232936507936508
  },
  "best_per_family": {
   "b: BM25 weight": "bm25 0.2",
-  "e: name-level fusion": "bm25 0.1, names 0.4",
+  "e: name-level fusion": "bm25 0.2, names 0.4",
   "c: line cleaning": "bm25 0.2, clean",
   "d: query prompt": "prompt title",
   "f: reranker": "bm25 0.0, clean, qwen3-4b"

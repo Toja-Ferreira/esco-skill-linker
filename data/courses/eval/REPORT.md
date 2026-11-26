@@ -23,63 +23,94 @@ primary label):
 
 The old labels are kept as `claude-orig` and `claude-new-overnight`.
 
-### Headline (lenient P@3, skill groups excluded, `claude-uniform`)
+### Headline (lenient P@3, skill groups excluded, `claude-uniform`, teacher decision applied)
 
-| | P@3 | P@1 | strict P@3 | − current [95% CI] | courses won (of 6) | − tool [95% CI] | leave one course out: − current / − tool | before (mixed labels) |
-|---|---:|---:|---:|---|---:|---|---|---:|
-| current (BM25 0.4) | 0.469 | 0.577 | 0.220 | | | −0.103 [−0.161, −0.045] | | 0.496 |
-| tool | 0.572 | 0.683 | 0.295 | +0.103 [+0.045, +0.161] | 5 | | | 0.612 |
-| CPU profile `course_lines` (BM25 0.2, names 0.2) | 0.512 | 0.577 | 0.238 | +0.043 [+0.010, +0.073] | 4 | −0.060 [−0.135, +0.011] | +0.027 / −0.075 | 0.553 |
-| **4B profile `course_lines_rerank` (BM25 0.1, Qwen3-4B)** | **0.724** | **0.805** | **0.377** | **+0.255 [+0.167, +0.347]** | **6** | **+0.152 [+0.055, +0.234]** | **+0.240 / +0.138** | 0.726 |
+| | P@3 | P@1 | strict P@3 | − current [95% CI] | courses won (of 6) | − tool [95% CI] | leave one course out: − current / − tool | mixed labels | uniform, before the teacher decision |
+|---|---:|---:|---:|---|---:|---|---|---:|---:|
+| current (BM25 0.4) | 0.472 | 0.577 | 0.222 | | | −0.114 [−0.174, −0.053] | | 0.496 | 0.469 |
+| tool | 0.585 | 0.707 | 0.301 | +0.114 [+0.053, +0.174] | 5 | | | 0.612 | 0.572 |
+| CPU profile `course_lines` (BM25 0.2, names 0.2) | 0.515 | 0.577 | 0.241 | +0.043 [+0.010, +0.073] | 4 | −0.070 [−0.146, −0.003] | not picked (below) | 0.553 | 0.512 |
+| CPU rule's pick now: BM25 0.2, names 0.4 (not a profile) | 0.531 | 0.593 | 0.249 | +0.060 [+0.017, +0.098] | 5 | −0.054 [−0.141, +0.015] | +0.057 / −0.059 | 0.550 | |
+| **4B profile `course_lines_rerank` (BM25 0.1, Qwen3-4B)** | **0.726** | **0.805** | **0.382** | **+0.255 [+0.167, +0.347]** | **6** | **+0.141 [+0.040, +0.232]** | **+0.240 / +0.123** | 0.726 | 0.724 |
 
 With skill groups on, lenient P@3 is:
 
 | | P@3 with groups |
 |---|---:|
-| current | 0.501 |
-| tool as shown | 0.616 |
-| CPU profile | 0.523 |
-| 4B profile | 0.775 |
+| current | 0.504 |
+| tool as shown | 0.627 |
+| CPU profile | 0.526 |
+| BM25 0.2, names 0.4 | 0.534 |
+| 4B profile | 0.775 (+0.148 [+0.004, +0.276] over the tool) |
 
-The occupation benchmark doesn't depend on these labels: CPU −0.002, 4B +0.029 nDCG@10.
+Occupation benchmark (nDCG@10 − current; it doesn't depend on these labels):
 
-### What changed
+| | nDCG@10 − current [95% CI] |
+|---|---|
+| CPU profile | −0.002 |
+| BM25 0.2, names 0.4 | −0.004 [−0.010, +0.002] (within noise; newly benchmarked) |
+| 4B profile | +0.029 |
 
-- **Every system loses a little** except the 4B profile, which is unchanged (0.726 to 0.724).
-  The uniform condition is stricter on the original rows: their right/borderline share falls
-  from 0.535 to 0.497. It is more lenient on the new rows: 0.417 to 0.444. The current linker
-  and the tool sit almost entirely in the original rows, so they drop. Together the two halves
-  move the 4B profile's items about evenly.
-- **The 4B-vs-tool gap grows** from +0.114 [−0.000, +0.193] to **+0.152 [+0.055, +0.234]**.
-  The interval no longer touches 0, and leaving one course out gives +0.138.
+### The teacher-training decision
+
+The rule says "teach X" skills are wrong unless the course trains teachers. Before the uniform
+relabelling, nothing said whether plurilingual-intercultural-education does, and the subagents
+disagreed. Its 25 teach/educate rows had uniform labels of 1 right, 10 borderline and 14 wrong.
+Some pairs were inconsistent: "teach languages" was borderline on one learning outcome and wrong
+on a similar one.
+
+**Decision (yours): plurilingual-intercultural-education trains teachers; no other course does.**
+- The other 5 courses' 53 teach/educate rows were all labelled wrong already, so no other course
+  got a teacher-training reading.
+- The 25 rows were relabelled by one fresh blind subagent, with the same prompt plus "This
+  course trains teachers." The result is 3 right, 14 borderline and 8 wrong.
+- **12 rows changed:** 8 wrong → borderline, 2 borderline → right, 2 borderline → wrong. Its
+  labels (`claude_uniform/teach_01.labels.csv`) override the batch labels of those rows. The
+  batch label files are unchanged.
+- **Gemini gets the same decision**, in `gemini_web/GEMINI_PROMPT.md`: "Course decision: the
+  course plurilingual-intercultural-education trains teachers; no other course here does." The
+  chunks didn't need regenerating: rebuilt from scratch, they are byte-identical.
+
+Effect on lenient P@3:
+
+| | P@3 before → after | plurilingual course after |
+|---|---|---:|
+| current | 0.469 → 0.472 | 0.73 |
+| tool | 0.572 → 0.585 | 0.89 |
+| CPU profile | 0.512 → 0.515 | 0.80 |
+| 4B profile | 0.724 → 0.726 | 0.82 |
+
+The tool gains most: its plurilingual top 3 holds more "teach languages"-type items. So the
+4B-vs-tool gap shrinks from +0.152 to **+0.141 [+0.040, +0.232]**.
+
+### What changed against the mixed labels
+
+- **Every system except the 4B profile loses some P@3.** The uniform condition is stricter on
+  the original rows: their right/borderline share falls from 0.535 to 0.497. It is more lenient
+  on the new rows: 0.417 to 0.444.
+  - The current linker and the tool sit almost entirely in the original rows, so they drop.
+  - The 4B profile's items are split between the halves, so the two shifts roughly cancel and it
+    stays at 0.726.
+- **The 4B-vs-tool gap grows** from +0.114 [−0.000, +0.193] to +0.141 [+0.040, +0.232]. The
+  interval no longer touches 0, and leaving one course out gives +0.123.
 - **The 4B profile still loses tourism economics** to the tool: 0.42 against 0.47.
-- **Per course, the 4B profile scores:**
-
-  | course | P@3 |
-  |---|---:|
-  | industrial electronics | 0.74 |
-  | maths and statistics | 0.75 |
-  | molecular and cell biology | 0.87 |
-  | plurilingual education | 0.80 |
-  | programming | 0.79 |
-  | tourism economics | 0.42 |
 
 ### The two profiles' winner status
 
 - **`course_lines_rerank` (BM25 0.1, Qwen3-Reranker-4B): still the overall winner** under the
-  fixed rule, on the full set and on 4 of the 6 leave-one-course-out folds. The other 2 folds
-  pick "BM25 0.0, cleaned, Qwen3-4B", a near-identical neighbour.
-- **`course_lines` (BM25 0.2, names 0.2): still the adopted CPU profile, but weaker.**
-  - The rule's dev-only pick is again "BM25 0.1, names 0.4", at 0.523. It drops on occupations
-    (−0.011), as before.
-  - Among the three candidates that pass the occupation benchmark, the rule picks
-    `course_lines` on the full set: 0.512, against 0.507 for BM25 0.3 with names 0.2 and 0.482
-    for BM25 0.3.
-  - Leaving one course out, it picks BM25 0.3 with names 0.2 on 4 of 6 folds. That estimate is
-    +0.027 over the current linker and −0.075 against the tool.
-  - It wins 4 of 6 courses, down from 6 of 6. It is still clearly behind the tool.
-- The 0.6B reranker is now level with the tool (−0.003 [−0.124, +0.131]) and still loses on
-  occupations.
+  fixed rule, on the full set and on 4 of 6 leave-one-course-out folds. The other 2 folds pick
+  "BM25 0.0, cleaned, Qwen3-4B", a near-identical neighbour.
+- **`course_lines` (BM25 0.2, names 0.2) is no longer the CPU winner.**
+  - The rule's dev-only pick is now "BM25 0.2, names 0.4": 0.531, 5 of 6 courses. I benchmarked
+    it on occupations: −0.004 [−0.010, +0.002], within noise. So, unlike the earlier pick, it
+    passes, and the rule picks it on the full set and on all 6 leave-one-course-out folds
+    (+0.057 over the current linker, −0.059 against the tool).
+  - `course_lines` scores 0.515 and wins 4 of 6 courses.
+  - **I haven't switched the profile.** That changes `PROFILES` in `src/linker.py`, the test
+    fixture and the tests. Both CPU candidates stay well behind the tool either way. The
+    difference between them (0.016) is small against the intervals, and it is sensitive to
+    labelling details: the teacher decision alone moved the pick.
+- The 0.6B reranker is about level with the tool and still loses on occupations.
 
 ### Labelling conditions
 
@@ -89,7 +120,8 @@ The occupation benchmark doesn't depend on these labels: CPU −0.002, 4B +0.029
 | Claude, original 608 (`claude-orig`) | column | **cut to 220–240 characters** | yes | **cut to 90–110 characters**; placeholder on 22 | older short rule | row number, skill URI, reuse level |
 | Claude subagents, 1,105 new (`claude-new-overnight`) | in the id (`course:row`) | full | yes | full; blank on 97 (ESCO has none) | clarified rule | row number in the id |
 | **Claude subagents, all 1,713 (`claude-uniform`, primary)** | column | full | yes | full; "(no ESCO description)" on 100 | clarified rule + the definition sentence | opaque id only |
-| Gemini web, all 1,713 (`gemini-uniform`, to come) | column | full | yes | full; "(no ESCO description)" on 100 | word for word the same as `claude-uniform` | opaque id only |
+| Gemini web, all 1,713 (`gemini-uniform`, to come) | column | full | yes | full; "(no ESCO description)" on 100 | word for word the same as `claude-uniform`, + the teacher decision | opaque id only |
+| Claude subagent, 25 teach rows of plurilingual education (overrides `claude-uniform`) | column | full | yes | full | as `claude-uniform` + "This course trains teachers." | opaque id only |
 | You, 60 human-check rows | column | full | yes | full, wrapped; "(no ESCO description)" on 3 | short form of the same rule | opaque id only |
 
 How the earlier labels compare with `claude-uniform`:
@@ -115,8 +147,13 @@ Notes on the relabelling:
   classified") were mostly marked borderline. One treated the plurilingual education course as
   teacher training, so its "teach X" skills could be right.
 - The human-check rows were chosen with the earlier mixed labels (`claude-mixed`).
-  `human-agree` reports agreement with `claude-uniform`, `gemini-uniform` and `claude-mixed`.
-  It computes the corrected gaps with `claude-mixed`, the labels the rows were sampled on.
+  `human-agree` uses `claude-uniform` as the primary label for agreement and the corrected
+  gaps, and reports `claude-mixed` as a secondary version.
+  - Category membership stays as sampled, and the output says so.
+  - Your confirmation rates come from the sampled one-sided rows, split by each column's own
+    verdict.
+  - A fake-label check shows each column reproduces its own gap: +0.141 for `claude-uniform`
+    and +0.114 for `claude-mixed`.
 
 **Everything below this line is the first version of the report, with the mixed labels**
 (`claude-mixed`: `claude-orig` on the 608, `claude-new-overnight` on the new rows). It is kept for
@@ -345,6 +382,8 @@ python -m experiments.18_course_lines pool          # 140 variants; resumes from
 python -m experiments.18_course_lines label-prep    # blind batches for the labelling subagents
 python -m experiments.18_course_lines uniform-prep  # one condition: opaque Claude batches + Gemini chunks for all 1,713 rows
 python -m experiments.18_course_lines merge         # every label column -> fixed evaluation set
+python -m experiments.18_course_lines teach-prep    # the 25 teach rows of plurilingual education, for the teacher decision
+python -m experiments.18_course_lines merge         # again, with teach_01.labels.csv
 python -m experiments.18_course_lines conditions    # drift and the headline by half
 python -m experiments.18_course_lines score         # step C, plus the selection rule and leave-one-course-out of step D
 python -m experiments.18_course_lines bench "bm25 0.2, names 0.2" "bm25 0.1, qwen3-4b"   # step E

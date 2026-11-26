@@ -23,6 +23,9 @@ Verdicts:
   "educate on X" or "provide training in X" are wrong unless the course trains
   teachers.
 
+Course decision: the course plurilingual-intercultural-education trains
+teachers; no other course here does.
+
 Answer with CSV only, no commentary, no code fences, exactly one line per input
 row, in the input order, with this header:
 
