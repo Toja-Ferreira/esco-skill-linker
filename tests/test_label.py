@@ -17,10 +17,10 @@ exp = importlib.import_module("experiments.18_course_lines")
 def sheet(dir, n=4):
     p = Path(dir) / "human_check.csv"
     with open(p, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, ["id", "course", "line", "skill", "verdict"])
+        w = csv.DictWriter(f, ["id", "course", "line", "skill", "definition", "verdict"])
         w.writeheader()
-        w.writerows({"id": f"h{i:02d}", "course": "c", "line": f"line {i}", "skill": f"s{i}", "verdict": ""}
-                    for i in range(n))
+        w.writerows({"id": f"h{i:02d}", "course": "c", "line": f"line {i}", "skill": f"s{i}",
+                     "definition": f"what skill {i} means" if i else "", "verdict": ""} for i in range(n))
     return p
 
 
@@ -43,6 +43,8 @@ class Label(unittest.TestCase):
             self.assertEqual(done, 2)
             self.assertIn("current: borderline", shown)
             self.assertNotIn("h0", shown)  # ids are not shown
+            self.assertIn("what skill 1 means", shown)
+            self.assertIn("(no ESCO description)", shown)  # row 0 has none
             # resume at row 3; skip it, label row 4, then the loop ends
             (done, skipped), v, shown = run(p, ["s", "1"])
             self.assertIn("3/4", shown)

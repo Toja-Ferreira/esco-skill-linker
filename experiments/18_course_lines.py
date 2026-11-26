@@ -54,6 +54,12 @@ FIELDS = ["course", "row", "skill", "esco_definition", "evidence", "verdict",
           "note", "skill_id", "reuse_level"]
 BATCHES = D / "eval" / "claude_batches"
 GEMINI = D / "eval" / "gemini_web"
+UNIFORM = D / "eval" / "claude_uniform"          # the uniform relabelling: blind batches + labels
+UNIFORM_KEY = D / "eval" / "uniform.key.json"    # opaque id -> (course, line, concept); never in a batch folder
+CLAUDE_PROMPT = D / "eval" / "PROMPT_claude.md"
+RATER = "claude-uniform"                         # the primary label
+LABELS = ["claude-uniform", "gemini-uniform", "claude-orig", "gemini-orig", "claude-new-overnight"]
+NO_DESC = "(no ESCO description)"
 TOP, DEPTH = 3, 50
 WEIGHTS = (0.0, 0.1, 0.2, 0.3, 0.4)
 NAME_WEIGHTS = (0.2, 0.4, 0.6, 0.8, 1.0)
@@ -359,19 +365,11 @@ def original_hash() -> str:
     return h.hexdigest()
 
 
-def new_labels(rater: str) -> dict[tuple[str, int], str]:
-    """(course, row of NEW_SHEET) -> verdict, from the Claude batch label files
-    (claude_batches/batch_NN.labels.csv) or the pasted Gemini outputs
-    (gemini_web/out/chunk_NN.csv, through gemini_web.key.json; drift-check
-    rows are left out), whichever `rater` names."""
+def new_labels(rater: str = "claude") -> dict[tuple[str, int], str]:
+    """(course, row of NEW_SHEET) -> verdict from the overnight Claude batches
+    (claude_batches/batch_NN.labels.csv; batch_00, the drift check, left out)."""
+    assert rater == "claude"
     out = {}
-    if rater == "gemini":
-        key = json.loads(GEMINI_KEY.read_text(encoding="utf-8")) if GEMINI_KEY.exists() else {}
-        for i, v in gemini_outputs().items():
-            k = key[i]
-            if k["kind"] == "new":      # drift rows keep their original label in the 608
-                out[(k["course"], k["row"])] = v
-        return out
     for f in sorted(BATCHES.glob("batch_*.labels.csv")):
         for r in read_sheet(f):
             if r["id"].rsplit(":", 1)[1].startswith("d"):   # the drift check, not a new row
@@ -384,22 +382,62 @@ def new_labels(rater: str) -> dict[tuple[str, int], str]:
     return out
 
 
+def uniform_outputs(rater: str) -> list[tuple[Path, Path]]:
+    """(input sheet, saved answer) pairs of the uniform relabelling for
+    'claude' (subagent batches) or 'gemini' (pasted chunks)."""
+    if rater == "claude":
+        return [(f, f.with_name(f.stem + ".labels.csv")) for f in sorted(UNIFORM.glob("batch_[0-9][0-9].csv"))]
+    return [(f, GEMINI / "out" / f.name) for f in sorted(GEMINI.glob("chunk_*.csv"))]
+
+
+def uniform_labels(rater: str) -> dict[tuple, str]:
+    """(course, line, concept) -> verdict from the saved answers of the uniform
+    relabelling, through uniform.key.json. Answers not saved yet are skipped;
+    a saved answer that fails check_answer stops everything."""
+    if not UNIFORM_KEY.exists():
+        return {}
+    key = json.loads(UNIFORM_KEY.read_text(encoding="utf-8"))
+    out, errors = {}, []
+    for sheet, ans in uniform_outputs(rater):
+        if not ans.exists():
+            continue
+        bad = check_answer(sheet, ans)
+        if bad:
+            errors += bad
+            continue
+        for r in gemini_answer(ans):
+            k = key[r["id"].strip()]
+            out[(k["course"], k["line"], k["skill_id"])] = r["verdict"].strip().lower()
+    if errors:
+        raise SystemExit(f"{rater} uniform labels refused:\n  " + "\n  ".join(errors))
+    return out
+
+
 def merge(args) -> None:
+    """The evaluation set: every pooled (course, line, concept) once, with each
+    label kept in its own column (LABELS). claude-uniform is primary; the
+    others are kept for reference: the original 608 (claude-orig,
+    gemini-orig) and the overnight Claude labels of the 1,105 new rows."""
     before = original_hash()
     lines = {(ln["course"], ln["line"]): ln["text"] for ln in tool_lines()}
     info = concept_info()
-    rows = {k: dict(v, labelled_by="gemini+claude (2026-11-26 sheet)") for k, v in old_labels().items()}
+    rows = {k: {"set": "original 608", "claude-orig": v["claude"], "gemini-orig": v["gemini"]}
+            for k, v in old_labels().items()}
     key = {(k["course"], k["row"]): k for k in
            json.loads(NEW_SHEET.with_suffix(".key.json").read_text(encoding="utf-8"))}
-    cl, gm = new_labels("claude"), new_labels("gemini")
-    for ck in sorted(set(cl) | set(gm)):
+    for ck, v in new_labels("claude").items():
         k = key[ck]
-        rows[(k["course"], k["line"], k["skill_id"])] = {
-            "gemini": gm.get(ck, ""), "claude": cl.get(ck, ""),
-            "labelled_by": "+".join(n for n, d in (("gemini-new", gm), ("claude-new", cl)) if ck in d)}
+        rows.setdefault((k["course"], k["line"], k["skill_id"]), {"set": "new 1105"})["claude-new-overnight"] = v
+    got = {}
+    for rater in ("claude", "gemini"):
+        got[rater] = uniform_labels(rater)
+        for k, v in got[rater].items():
+            if k not in rows:
+                raise SystemExit(f"a {rater} uniform label for a row outside the pool: {k}")
+            rows[k][f"{rater}-uniform"] = v
     with open(EVAL, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ["course", "line", "evidence", "skill", "skill_id", "esco_definition",
-                               "reuse_level", "gemini", "claude", "labelled_by"])
+                               "reuse_level", "set", *LABELS], restval="")
         w.writeheader()
         for (c, i, u), v in sorted(rows.items()):
             name, desc, reuse = info.get(u, (u.removeprefix("unknown:"), "", ""))
@@ -410,12 +448,12 @@ def merge(args) -> None:
     after = original_hash()
     if after != before:
         raise SystemExit("the original 608 labelled rows changed during merge")
-    log(f"merge: {EVAL.name}: {len(rows)} rows; new labels claude {len(cl)}, gemini {len(gm)}; "
-        f"original 608 rows unchanged (sha256 {after[:12]})")
+    log(f"merge: {EVAL.name}: {len(rows)} rows; uniform labels claude {len(got['claude'])}, "
+        f"gemini {len(got['gemini'])}; original 608 rows unchanged (sha256 {after[:12]})")
 
 
 RULES = {"strict": {"right"}, "lenient": {"right", "borderline"}}
-PRIMARY = ("claude", "lenient", "P@3")
+PRIMARY = (RATER, "lenient", "P@3")
 SCORES = REPO_ROOT / "results" / "course_lines_scores.csv"
 SELECTION = REPO_ROOT / "results" / "course_lines_selection.json"
 
@@ -498,18 +536,22 @@ def select(pcs: dict[str, dict], courses: list[str], candidates: list[str]) -> s
     return min(near, key=lambda v: (cost(v), -value(pcs[v], courses, "P@3"), v))
 
 
+def selection_path(rater: str) -> Path:
+    return SELECTION if rater == RATER else SELECTION.with_name(f"course_lines_selection_{rater}.json")
+
+
 def score(args) -> None:
     """Every fully labelled variant on the same 123 lines; intervals from
     resampling the 6 courses (2,000 draws, seed 42), paired."""
-    rater_main = getattr(args, "rater", "claude")
-    lab = {(r["course"], int(r["line"]), r["skill_id"]): r for r in read_sheet(EVAL)}
+    rater_main = getattr(args, "rater", None) or RATER
+    lab = eval_labels()
     top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
     courses = sorted({k.split("|")[0] for k in top["tool"]})
     rng = np.random.default_rng(42)
     draws = [list(rng.choice(courses, len(courses))) for _ in range(2000)]
     rows, unlabelled = [], []
     for v in top:
-        for rater in ("claude", "gemini"):
+        for rater in dict.fromkeys((rater_main, RATER, "gemini-uniform")):
             for rule in RULES:
                 pc = counts(top, lab, v, rater, rule)
                 if pc is None:
@@ -533,7 +575,7 @@ def score(args) -> None:
                     row[f"{m} per course"] = {c: round(value(pc, [c], m), 3) for c in courses}
                 rows.append(row)
     df = pd.DataFrame(rows)
-    out = SCORES if rater_main == "claude" else SCORES.with_name(f"course_lines_scores_{rater_main}.csv")
+    out = SCORES if rater_main == RATER else SCORES.with_name(f"course_lines_scores_{rater_main}.csv")
     df.to_csv(out, index=False)
 
     # Step D: the selection rule, on the primary metric.
@@ -568,8 +610,10 @@ def score(args) -> None:
         if v != "bm25 0.4" and (f not in best or value(pcs[v], courses, "P@3") > value(pcs[best[f]], courses, "P@3")):
             best[f] = v
     sel["best_per_family"] = best
-    out = SELECTION if rater_main == "claude" else SELECTION.with_name(f"course_lines_selection_{rater_main}.json")
+    out = selection_path(rater_main)
     out.write_text(json.dumps(sel, indent=1), encoding="utf-8")
+    if not pcs:
+        raise SystemExit(f"score ({rater}): no variant is fully labelled yet")
     log(f"score ({rater}): {len(pcs)} variants fully labelled, {len(set(unlabelled))} not; "
         f"cpu winner {sel['cpu']['winner']}, overall {sel['overall']['winner']}")
 
@@ -728,17 +772,12 @@ def label_prep(args) -> None:
 
 
 CHUNK = 200
-GEMINI_PROMPT = """# Labelling instructions for Gemini (paste with each chunk)
-
-Paste everything between the two lines below, then the whole contents of one
-chunk file (`chunk_NN.csv`) underneath it. Save Gemini's answer as
-`out/chunk_NN.csv` (same number) in this folder.
-
----
-You are labelling candidate ESCO skills for single lines of university course
+RULE_TEXT = """You are labelling candidate ESCO skills for single lines of university course
 pages. Each CSV row has an `id`, the `course` the line comes from, a `line`
-from that course page, a candidate ESCO `skill` and its ESCO `definition`. Judge each row on its own, using only the
-line shown (not the rest of the course, not other rows).
+from that course page, a candidate ESCO `skill` and its ESCO `definition`. Use
+the definition to understand what the skill means; then judge only whether the
+line supports it. Judge each row on its own, using only the line shown (not the
+rest of the course, not other rows).
 
 Verdicts:
 - right: the line names or covers the topic (for knowledge items; a line that
@@ -750,7 +789,16 @@ Verdicts:
   the line does not support the skill. Skills of the form "teach X",
   "educate on X" or "provide training in X" are wrong unless the course trains
   teachers.
+"""
 
+GEMINI_PROMPT = """# Labelling instructions for Gemini (paste with each chunk)
+
+Paste everything between the two lines below, then the whole contents of one
+chunk file (`chunk_NN.csv`) underneath it. Save Gemini's answer as
+`out/chunk_NN.csv` (same number) in this folder.
+
+---
+""" + RULE_TEXT + """
 Answer with CSV only, no commentary, no code fences, exactly one line per input
 row, in the input order, with this header:
 
@@ -760,72 +808,90 @@ where id is copied exactly and verdict is one of right, borderline, wrong.
 ---
 """
 
+CLAUDE_TASK = RULE_TEXT + """
+Files: {files} (in that order). Read ONLY these files. Do not open, list or
+search any other file or folder (no key files, no other CSV, JSON or Markdown,
+no code, no git). Do not run any program except to read these files and write
+your output files.
 
-GEMINI_KEY = D / "eval" / "gemini_web.key.json"
-GEMINI_DRIFT = 60
+Output: for each batch_NN.csv, write batch_NN.labels.csv in the same folder with
+header `id,verdict` and one line per input row (every id exactly once, copied
+exactly), verdict one of right, borderline, wrong. Write each batch's output as
+soon as you finish it, before starting the next. Pair each verdict with its id
+explicitly; don't rely on position in a bare list. Work through every row
+carefully; don't guess in bulk. Read files in chunks if they are long.
+
+When done, reply with just: the files written and the count of
+right/borderline/wrong per file.
+"""
+UNIFORM_BATCH, UNIFORM_AGENTS = 100, 6
 
 
-def gemini_prep(args) -> None:
-    """ALL new rows (no cap) plus GEMINI_DRIFT random rows of the original
-    Gemini sheet, shuffled together, under opaque ids (g0001...), in chunks of
-    CHUNK for the Gemini web app. The key (id -> new row, or original row and
-    its original Gemini verdict) stays outside gemini_web/."""
-    new = read_sheet(NEW_SHEET)
-    old = read_sheet(OLD_SHEETS["gemini"])
-    rows = [({"course": r["course"], "line": r["evidence"], "skill": r["skill"],
-              "definition": r["esco_definition"]}, {"kind": "new", "course": r["course"], "row": int(r["row"])})
-            for r in new]
-    rows += [({"course": r["course"], "line": r["evidence"], "skill": r["skill"],
-               "definition": r["esco_definition"]},
-              {"kind": "drift", "course": r["course"], "row": int(r["row"]), "original": r["verdict"]})
-             for r in random.Random(60).sample(old, GEMINI_DRIFT)]
-    random.Random(1165).shuffle(rows)
-    GEMINI.mkdir(parents=True, exist_ok=True)
+def uniform_prep(args) -> None:
+    """One labelling condition for every pooled row (the original 608 and the
+    1,105 new): opaque ids (u0001...), columns id, course, line, skill,
+    definition (full; NO_DESC when ESCO has none), shuffled together. Claude
+    subagent batches of UNIFORM_BATCH in claude_uniform/, Gemini chunks of
+    CHUNK in gemini_web/, the same ids and order; the key outside both.
+    Refuses to overwrite saved answers."""
+    if [a for r in ("claude", "gemini") for _, a in uniform_outputs(r) if a.exists()]:
+        raise SystemExit("answers are already saved; move them away first")
+    lab = eval_labels()
+    rows = [{"course": c, "line": r["evidence"], "skill": r["skill"],
+             "definition": r["esco_definition"].strip() or NO_DESC, "_key": [c, i, u]}
+            for (c, i, u), r in sorted(lab.items())]
+    random.Random(1713).shuffle(rows)
+    key = {}
+    for n, r in enumerate(rows, 1):
+        r["id"] = f"u{n:04d}"
+        key[r["id"]] = dict(zip(("course", "line", "skill_id"), r.pop("_key")))
+    cols = ["id", "course", "line", "skill", "definition"]
+    for folder, pat, size in ((UNIFORM, "batch_{:02d}.csv", UNIFORM_BATCH), (GEMINI, "chunk_{:02d}.csv", CHUNK)):
+        folder.mkdir(parents=True, exist_ok=True)
+        for f in folder.glob(pat.replace("{:02d}", "*")):
+            f.unlink()
+        for b in range(0, len(rows), size):
+            pd.DataFrame(rows[b:b + size], columns=cols).to_csv(folder / pat.format(b // size + 1), index=False)
     (GEMINI / "out").mkdir(exist_ok=True)
-    for f in GEMINI.glob("chunk_*.csv"):
-        f.unlink()
-    key, out = {}, []
-    for n, (row, k) in enumerate(rows, 1):
-        key[f"g{n:04d}"] = k
-        out.append({"id": f"g{n:04d}", **row})
-    for b in range(0, len(out), CHUNK):
-        pd.DataFrame(out[b:b + CHUNK]).to_csv(GEMINI / f"chunk_{b // CHUNK + 1:02d}.csv", index=False)
-    GEMINI_KEY.write_text(json.dumps(key, indent=1), encoding="utf-8")
+    UNIFORM_KEY.write_text(json.dumps(key, indent=1), encoding="utf-8")
     (GEMINI / "GEMINI_PROMPT.md").write_text(GEMINI_PROMPT, encoding="utf-8")
-    log(f"gemini-prep: {len(out)} rows ({len(new)} new + {GEMINI_DRIFT} drift-check rows from the "
-        f"original Gemini sheet, shuffled) in {-(-len(out) // CHUNK)} chunks -> {GEMINI}")
+    batches = sorted(UNIFORM.glob("batch_[0-9][0-9].csv"))
+    per = -(-len(batches) // UNIFORM_AGENTS)
+    groups = [batches[a:a + per] for a in range(0, len(batches), per)]
+    files = lambda g: ", ".join(str(f) for f in g)
+    CLAUDE_PROMPT.write_text(
+        "# Prompt given to each Claude subagent (uniform relabelling)\n\n"
+        "Verbatim. Each subagent got this text with `{files}` replaced by its own batch files\n"
+        "(table below); it wrote `batch_NN.labels.csv` beside each batch. The rule (from \"You are\n"
+        "labelling\" to the end of the verdicts) is word for word the rule in\n"
+        "`gemini_web/GEMINI_PROMPT.md`.\n\n---\n" + CLAUDE_TASK + "---\n\n"
+        "| Subagent | `{files}` |\n|---|---|\n"
+        + "".join(f"| {n} | {files(g)} |\n" for n, g in enumerate(groups, 1)), encoding="utf-8")
+    assert len(key) == len(lab) and len(set(key)) == len(rows)
+    old = GEMINI / ".." / "gemini_web.key.json"
+    if old.exists():
+        old.unlink()                     # the earlier chunks' key; in git history
+    log(f"uniform-prep: {len(rows)} rows -> {len(batches)} Claude batches in {UNIFORM.name}/ "
+        f"({len(groups)} subagents), {-(-len(rows) // CHUNK)} Gemini chunks in {GEMINI.name}/")
 
 
-def gemini_outputs() -> dict[str, str]:
-    """id -> verdict from the pasted Gemini outputs (gemini_web/out/chunk_NN.csv)."""
-    out = {}
-    for f in sorted((GEMINI / "out").glob("chunk_*.csv")):
-        for r in read_sheet(f):
-            v = r["verdict"].strip().lower()
-            if v not in ("right", "borderline", "wrong"):
-                raise ValueError(f"{f.name}: id {r['id']}: verdict '{r['verdict']}'")
-            out[r["id"]] = v
-    return out
 
-
-def gemini_drift() -> dict:
-    """The reconstructed prompt against the original Gemini labels, on the
-    drift-check rows: agreement and Cohen's kappa, three verdicts, lenient
-    (wrong vs not) and strict (right vs not)."""
-    key = json.loads(GEMINI_KEY.read_text(encoding="utf-8"))
-    got = gemini_outputs()
-    pairs = [(k["original"].strip().lower(), got[i]) for i, k in key.items()
-             if k["kind"] == "drift" and i in got]
+def agreement(a_col: str, b_col: str) -> dict:
+    """Two label columns of the evaluation set on the rows both have: agreement
+    and Cohen's kappa, three verdicts, lenient (wrong vs not) and strict (right
+    vs not), and the confusion table."""
+    pairs = [(r[a_col], r[b_col]) for r in eval_labels().values() if r[a_col] and r[b_col]]
     if not pairs:
         return {"rows": 0}
     a, b = map(list, zip(*pairs))
-    out = {"rows": len(pairs)}
+    out = {"rows": len(pairs), "columns": [a_col, b_col]}
     for name, f in (("three verdicts", lambda x: x), ("lenient", lambda x: x != "wrong"),
                     ("strict", lambda x: x == "right")):
         fa, fb = [f(x) for x in a], [f(x) for x in b]
         out[name] = {"agreement": float(np.mean([x == y for x, y in zip(fa, fb)])), "kappa": kappa(fa, fb)}
-    out["confusion (rows original, columns new)"] = pd.crosstab(pd.Series(a, name="original"),
-                                                                 pd.Series(b, name="new")).to_dict()
+    out["confusion"] = pd.crosstab(pd.Series(a, name=a_col), pd.Series(b, name=b_col)).to_dict()
+    out["lenient share"] = {a_col: float(np.mean([x != "wrong" for x in a])),
+                            b_col: float(np.mean([x != "wrong" for x in b]))}
     return out
 
 
@@ -872,15 +938,14 @@ def check_gemini(args) -> None:
 
 
 def merge_gemini(args) -> None:
-    """Validate each pasted Gemini output against its chunk (same ids, in any
+    """Validate every pasted Gemini answer against its chunk (same ids, in any
     order, each once; verdicts right/borderline/wrong), then merge."""
     errors = []
-    for f in sorted(GEMINI.glob("chunk_*.csv")):
-        out = GEMINI / "out" / f.name
+    for f, out in uniform_outputs("gemini"):
         errors += check_answer(f, out)
     if errors:
         raise SystemExit("merge-gemini refused:\n  " + "\n  ".join(errors))
-    for f in sorted((GEMINI / "out").glob("chunk_*.csv")):   # fences stripped, as read
+    for _, f in uniform_outputs("gemini"):   # fences stripped, as read
         rows = gemini_answer(f)
         with open(f, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, ["id", "verdict"], extrasaction="ignore")
@@ -890,31 +955,35 @@ def merge_gemini(args) -> None:
 
 
 def rescore(args) -> None:
-    """Steps C to E again with Gemini's labels, beside Claude's; first, how
-    well the reconstructed prompt reproduces the original Gemini labels."""
-    drift = gemini_drift()
+    """Steps C to E with the uniform Gemini labels beside the uniform Claude
+    labels; first, how well this Gemini run reproduces the original Gemini
+    labels on the 608 rows (different prompt and fields, so a drift check of
+    the conditions, not of the model alone)."""
+    drift = agreement("gemini-orig", "gemini-uniform")
     (REPO_ROOT / "results" / "course_lines_gemini_drift.json").write_text(json.dumps(drift, indent=1),
                                                                          encoding="utf-8")
     print(f"Gemini drift check ({drift['rows']} original rows, relabelled with GEMINI_PROMPT.md):")
     for name in ("three verdicts", "lenient", "strict"):
         if name in drift:
             print(f"  {name:15} agreement {drift[name]['agreement']:.2f}  kappa {drift[name]['kappa']:.2f}")
-    if drift["rows"] and drift["three verdicts"]["agreement"] < 0.8:
-        print("  ! below 0.8: the reconstructed prompt does not reproduce the original labelling well")
-    for rater in ("claude", "gemini"):
+    if drift["rows"]:
+        print(f"  lenient share: original {drift['lenient share']['gemini-orig']:.2f}, "
+              f"now {drift['lenient share']['gemini-uniform']:.2f}")
+        if drift["three verdicts"]["agreement"] < 0.8:
+            print("  ! below 0.8: this run does not reproduce the original Gemini labelling well")
+    raters = (RATER, "gemini-uniform")
+    for rater in raters:
         args.rater = rater
         score(args)
-    sel = {r: json.loads((SELECTION if r == "claude" else
-                          SELECTION.with_name("course_lines_selection_gemini.json")).read_text())
-           for r in ("claude", "gemini")}
+    sel = {r: json.loads(selection_path(r).read_text()) for r in raters}
     for name in ("cpu", "overall"):
-        print(f"{name:8} claude: {sel['claude'][name]['winner']:40} gemini: {sel['gemini'][name]['winner']}")
-        print(f"{'':8} LOCO gain vs current: claude {sel['claude'][name]['loco_mean_gain_vs_current']:+.3f}"
-              f"  gemini {sel['gemini'][name]['loco_mean_gain_vs_current']:+.3f}")
-        print(f"{'':8} LOCO vs tool:         claude {sel['claude'][name]['loco_mean_vs_tool']:+.3f}"
-              f"  gemini {sel['gemini'][name]['loco_mean_vs_tool']:+.3f}")
+        print(f"{name:8} " + "  ".join(f"{r}: {sel[r][name]['winner']:32}" for r in raters))
+        print(f"{'':8} LOCO gain vs current: " + "  ".join(
+            f"{r} {sel[r][name]['loco_mean_gain_vs_current']:+.3f}" for r in raters))
+        print(f"{'':8} LOCO vs tool:         " + "  ".join(
+            f"{r} {sel[r][name]['loco_mean_vs_tool']:+.3f}" for r in raters))
     args.variant = sorted({sel[r][n]["winner"] for r in sel for n in ("cpu", "overall")}
-                          | set(sel["gemini"]["best_per_family"].values()))
+                          | set(sel["gemini-uniform"]["best_per_family"].values()))
     args.split, args.limit = "test", 0
     bench(args)
 
@@ -922,10 +991,18 @@ def rescore(args) -> None:
 HUMAN = D / "eval" / "human_check.csv"
 HUMAN_KEY = D / "eval" / "human_check.answers.json"
 HEADLINE, TOOL, CURRENT = "bm25 0.1, qwen3-4b", "tool", "bm25 0.4"
+CPU_PROFILE = "bm25 0.2, names 0.2"
 
 
 def eval_labels() -> dict[tuple, dict]:
-    return {(r["course"], int(r["line"]), r["skill_id"]): r for r in read_sheet(EVAL)}
+    """(course, line, concept) -> evaluation-set row, plus "claude-mixed": the
+    provisional Claude label before the uniform relabelling (original for the
+    608, overnight for the new rows), which chose the human-check rows."""
+    out = {}
+    for r in read_sheet(EVAL):
+        r["claude-mixed"] = r["claude-orig"] or r["claude-new-overnight"]
+        out[(r["course"], int(r["line"]), r["skill_id"])] = r
+    return out
 
 
 def human_check(args) -> None:
@@ -943,7 +1020,7 @@ def human_check(args) -> None:
     lab = eval_labels()
     top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
     text = {(ln["course"], ln["line"]): ln["text"] for ln in tool_lines()}
-    good = lambda c, i, u: lab[(c, i, u)]["claude"] in ("right", "borderline")
+    good = lambda c, i, u: lab[(c, i, u)]["claude-mixed"] in ("right", "borderline")
     rng = random.Random(50)
     side: dict[str, dict[str, list]] = {}
     for k in top[HEADLINE]:
@@ -977,7 +1054,7 @@ def human_check(args) -> None:
         r, t = top[HEADLINE][k], top[TOOL][k]
         for name, mine, other in (("4B", r, t), ("tool", t, r)):
             wrong.setdefault(name, {}).setdefault(c, []).extend(
-                (c, i, u) for u in mine if u not in other and lab[(c, i, u)]["claude"] == "wrong")
+                (c, i, u) for u in mine if u not in other and lab[(c, i, u)]["claude-mixed"] == "wrong")
     for name in ("4B", "tool"):          # 5 per side, round-robin over the courses
         pools = {c: rng.sample(v, len(v)) for c, v in sorted(wrong[name].items())}
         order = rng.sample(sorted(pools), len(pools))
@@ -996,7 +1073,7 @@ def human_check(args) -> None:
     rows, key = [], {}
     for n, ((c, i, u), meta) in enumerate(items):
         rows.append({"id": f"h{n:02d}", "course": c, "line": text[(c, i)], "skill": lab[(c, i, u)]["skill"],
-                     "verdict": ""})
+                     "definition": lab[(c, i, u)]["esco_definition"].strip() or NO_DESC, "verdict": ""})
         key[f"h{n:02d}"] = {"course": c, "line": i, "skill_id": u, **meta}
     pd.DataFrame(rows).to_csv(HUMAN, index=False)
     HUMAN_KEY.write_text(json.dumps(key, indent=1), encoding="utf-8")
@@ -1013,8 +1090,8 @@ def kappa(a: list, b: list) -> float:
 
 
 def human_agree(args) -> None:
-    """Your verdicts in human_check.csv against Claude's and Gemini's, per
-    category; then the 4B-vs-tool lenient P@3 gap recomputed on the
+    """Your verdicts in human_check.csv against the uniform Claude and Gemini
+    labels and the provisional Claude labels that chose the rows, per category; then the 4B-vs-tool lenient P@3 gap recomputed on the
     disagreement rows with your labels."""
     key = json.loads(HUMAN_KEY.read_text(encoding="utf-8"))
     lab = eval_labels()
@@ -1022,7 +1099,7 @@ def human_agree(args) -> None:
     done = {i for i, v in mine.items() if v in ("right", "borderline", "wrong")}
     print(f"{len(done)} of {len(key)} rows labelled")
     ok = lambda v: v in ("right", "borderline")
-    for rater in ("claude", "gemini"):
+    for rater in (RATER, "gemini-uniform", "claude-mixed"):
         print(f"\nyou vs {rater}")
         for cat in ("disagreement", "4B rank 1", "claude-wrong", "random", "all"):
             pairs = [(mine[i], lab[(k["course"], k["line"], k["skill_id"])][rater]) for i, k in key.items()
@@ -1046,16 +1123,16 @@ def human_agree(args) -> None:
     for k in top[HEADLINE]:
         c, i = k.split("|")[0], int(k.split("|")[1])
         r, t = top[HEADLINE][k], top[TOOL][k]
-        one_sided["4B"] += sum(ok(lab[(c, i, u)]["claude"]) for u in r if u not in t)
-        one_sided["tool"] += sum(ok(lab[(c, i, u)]["claude"]) for u in t if u not in r)
-    shared = lambda s: sum(ok(lab[(k.split("|")[0], int(k.split("|")[1]), u)]["claude"])
+        one_sided["4B"] += sum(ok(lab[(c, i, u)]["claude-mixed"]) for u in r if u not in t)
+        one_sided["tool"] += sum(ok(lab[(c, i, u)]["claude-mixed"]) for u in t if u not in r)
+    shared = lambda s: sum(ok(lab[(k.split("|")[0], int(k.split("|")[1]), u)]["claude-mixed"])
                            for k in top[s] for u in top[s][k]) - one_sided["4B" if s == HEADLINE else "tool"]
     one_wrong = {"4B": 0, "tool": 0}
     for k in top[HEADLINE]:
         c, i = k.split("|")[0], int(k.split("|")[1])
         r, t = top[HEADLINE][k], top[TOOL][k]
-        one_wrong["4B"] += sum(lab[(c, i, u)]["claude"] == "wrong" for u in r if u not in t)
-        one_wrong["tool"] += sum(lab[(c, i, u)]["claude"] == "wrong" for u in t if u not in r)
+        one_wrong["4B"] += sum(lab[(c, i, u)]["claude-mixed"] == "wrong" for u in r if u not in t)
+        one_wrong["tool"] += sum(lab[(c, i, u)]["claude-mixed"] == "wrong" for u in t if u not in r)
 
     def rate(cat: str, n: str) -> tuple[float, int]:
         xs = [ok(mine[i]) for i, k in key.items() if i in done and k["category"] == cat and k["side"] == n]
@@ -1075,11 +1152,92 @@ def human_agree(args) -> None:
     print(f"  Claude wrong, you call right/borderline: 4B {rescue['4B'][0]:.2f} (n={rescue['4B'][1]}), "
           f"tool {rescue['tool'][0]:.2f} (n={rescue['tool'][1]})")
     one, zero = {"4B": 1.0, "tool": 1.0}, {"4B": 0.0, "tool": 0.0}
+    uni = lambda s: sum(ok(lab[(k.split("|")[0], int(k.split("|")[1]), u)][RATER])
+                        for k in top[s] for u in top[s][k]) / slots[s]
+    if all(r[RATER] for r in lab.values()):
+        print(f"  gap with the uniform Claude labels ({RATER})       {uni(HEADLINE) - uni(TOOL):+.3f}")
+    print("  The rows were chosen with the provisional Claude labels (claude-mixed); the scaled gaps use them:")
     print(f"  gap with Claude's labels                              {gap(one, zero):+.3f}")
     print(f"  Claude's good one-sided items scaled by your rates    {gap({n: conf[n][0] for n in conf}, zero):+.3f}")
     print(f"  ... plus Claude's wrong ones you would call good      "
           f"{gap({n: conf[n][0] for n in conf}, {n: rescue[n][0] for n in rescue}):+.3f}")
     print("  (items shared by both systems cancel out of the gap)")
+
+
+def conditions(args) -> None:
+    """How much the headline depends on the labelling conditions: the drift
+    check of the overnight Claude subagents (50 original rows), the uniform
+    relabelling against each earlier column, and the headline split by the
+    half of the evaluation set (original 608 / new 1,105) each item is in."""
+    old = {(r["course"], r["row"]): r["verdict"].strip().lower() for r in read_sheet(OLD_SHEETS["claude"])}
+    ans = {r["id"]: (r["course"], r["row"]) for r in read_sheet(D / "eval" / "claude_batches_answers" /
+                                                                "drift_answers.csv")}
+    new = {r["id"]: r["verdict"].strip().lower() for r in read_sheet(BATCHES / "batch_00.labels.csv")}
+    a, b = [old[ans[i]] for i in new], [new[i] for i in new]
+    print(f"Claude drift check: {len(a)} original rows, original label (rows) x overnight subagent (columns)")
+    print(pd.crosstab(pd.Series(a, name="original"), pd.Series(b, name="overnight"), margins=True).to_string())
+    print(f"right/borderline: original {sum(x != 'wrong' for x in a)}, overnight {sum(x != 'wrong' for x in b)}; "
+          f"moved up {sum(o < n for o, n in zip(map(ORDER.get, a), map(ORDER.get, b)))}, "
+          f"down {sum(o > n for o, n in zip(map(ORDER.get, a), map(ORDER.get, b)))}")
+    for x, y in (("claude-orig", RATER), ("claude-new-overnight", RATER), ("gemini-orig", "gemini-uniform"),
+                 (RATER, "gemini-uniform")):
+        ag = agreement(x, y)
+        if ag["rows"]:
+            print(f"\n{x} x {y}: {ag['rows']} rows, agreement {ag['three verdicts']['agreement']:.2f} "
+                  f"(kappa {ag['three verdicts']['kappa']:.2f}), lenient share {ag['lenient share'][x]:.3f} -> "
+                  f"{ag['lenient share'][y]:.3f}")
+            print(pd.DataFrame(ag["confusion"]).fillna(0).astype(int).to_string())
+
+    lab = eval_labels()
+    top = json.loads(EVAL_KEY.read_text(encoding="utf-8"))
+    systems = {"current": CURRENT, "tool": TOOL, "CPU profile": CPU_PROFILE, "4B profile": HEADLINE}
+    for col in ("claude-mixed", RATER):
+        if not all(r[col] for r in lab.values()):
+            continue
+        print(f"\nHeadline by half, lenient P@3, groups excluded, labels {col}")
+        print(f"  {'':12} {'P@3':>6} {'items in 608':>12} {'hits':>5} {'items in new':>12} {'hits':>5}"
+              f" {'prec 608':>8} {'prec new':>8}")
+        stat = {}
+        for name, v in systems.items():
+            st = {"orig": [0, 0], "new": [0, 0]}
+            for k, us in top[v].items():
+                c, i = k.split("|")
+                for u in us:
+                    r = lab[(c, int(i), u)]
+                    h = st["orig" if r["set"] == "original 608" else "new"]
+                    h[0] += 1
+                    h[1] += r[col] in RULES["lenient"]
+            n = st["orig"][0] + st["new"][0]
+            stat[name] = st
+            print(f"  {name:12} {(st['orig'][1] + st['new'][1]) / n:6.3f} {st['orig'][0]:12} {st['orig'][1]:5} "
+                  f"{st['new'][0]:12} {st['new'][1]:5} {st['orig'][1] / max(st['orig'][0], 1):8.3f} "
+                  f"{st['new'][1] / max(st['new'][0], 1):8.3f}")
+        n = sum(len(us) for us in top[TOOL].values())
+        d = {h: (stat["4B profile"][h][1] - stat["tool"][h][1]) / n for h in ("orig", "new")}
+        print(f"  4B - tool gap {d['orig'] + d['new']:+.3f} = {d['orig']:+.3f} from items in the original 608 "
+              f"+ {d['new']:+.3f} from items in the new rows")
+        for h, name in (("original 608", "only original rows"), ("new 1105", "only new rows")):
+            ks = [k for k in top[TOOL] if all(lab[(k.split("|")[0], int(k.split("|")[1]), u)]["set"] == h
+                                              for v in systems.values() for u in top[v][k])]
+            if ks:
+                p = {s: np.mean([lab[(k.split("|")[0], int(k.split("|")[1]), u)][col] in RULES["lenient"]
+                                 for k in ks for u in top[v][k]]) for s, v in systems.items()}
+                print(f"  lines whose 4 systems' items are {name}: {len(ks)}; P@3 " +
+                      ", ".join(f"{s} {x:.3f}" for s, x in p.items()) +
+                      f"; 4B - tool {p['4B profile'] - p['tool']:+.3f}")
+            else:
+                print(f"  lines whose 4 systems' items are {name}: 0")
+            pair = {"4B profile": HEADLINE, "tool": TOOL}
+            ks = [k for k in top[TOOL] if all(lab[(k.split("|")[0], int(k.split("|")[1]), u)]["set"] == h
+                                              for v in pair.values() for u in top[v][k])]
+            if ks:
+                p = {s: np.mean([lab[(k.split("|")[0], int(k.split("|")[1]), u)][col] in RULES["lenient"]
+                                 for k in ks for u in top[v][k]]) for s, v in pair.items()}
+                print(f"  lines whose 4B and tool items are {name}: {len(ks)}; P@3 4B {p['4B profile']:.3f}, "
+                      f"tool {p['tool']:.3f}; 4B - tool {p['4B profile'] - p['tool']:+.3f}")
+
+
+ORDER = {"wrong": 0, "borderline": 1, "right": 2}
 
 
 def getch() -> str:
@@ -1103,7 +1261,10 @@ def label(args, key=getch, out=print) -> tuple[int, int]:
     """Label the human-check sheet one row at a time. Shows only the sheet's own
     fields; never opens the answers file. Saves after every key."""
     import os
+    import shutil
+    import textwrap
     path = Path(args.sheet)
+    width = min(100, shutil.get_terminal_size().columns - 2)
     rows = read_sheet(path)
     fields = list(rows[0].keys())
     keys = {"1": "right", "2": "borderline", "3": "wrong"}
@@ -1121,10 +1282,14 @@ def label(args, key=getch, out=print) -> tuple[int, int]:
     while 0 <= pos < len(rows):
         r = rows[pos]
         out("\033[2J\033[H", end="")
-        out("Rule: right = line covers the topic / shows the activity; borderline = topic only, partial or too generic; wrong = other sense or unsupported.\n")
+        out("Rule: use the definition to understand the skill, then judge only the line. right = line covers "
+            "the topic / shows the activity; borderline = topic only, partial or too generic; "
+            "wrong = other sense or unsupported.\n")
         out(f"{pos + 1}/{len(rows)}   course: {r['course']}\n")
         out(f"LINE:  {r['line']}\n")
-        out(f"SKILL: {r['skill']}\n")
+        out(f"SKILL: {r['skill']}")
+        out("\n".join(textwrap.wrap((r.get("definition") or "").strip() or NO_DESC, width,
+                                   initial_indent="  ", subsequent_indent="  ")) + "\n")
         out(f"current: {r['verdict'] or '(none)'}\n")
         out("1 right   2 borderline   3 wrong   b back   s skip   q quit")
         k = key().lower()
@@ -1151,9 +1316,11 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("pool")
     sub.add_parser("merge")
-    sub.add_parser("score")
+    sc = sub.add_parser("score")
+    sc.add_argument("--rater", default=None, help=f"label column (default {RATER}); claude-mixed = provisional")
+    sub.add_parser("conditions")
+    sub.add_parser("uniform-prep")
     sub.add_parser("label-prep")
-    sub.add_parser("gemini-prep")
     sub.add_parser("merge-gemini")
     cg = sub.add_parser("check-gemini", help="check one saved Gemini answer against its chunk")
     cg.add_argument("file")
@@ -1168,7 +1335,7 @@ def main() -> None:
     b.add_argument("--limit", type=int, default=0, help="first N queries only, not saved")
     a = ap.parse_args()
     {"pool": pool, "merge": merge, "score": score, "bench": bench,
-     "label-prep": label_prep, "gemini-prep": gemini_prep, "merge-gemini": merge_gemini, "check-gemini": check_gemini,
+     "label-prep": label_prep, "uniform-prep": uniform_prep, "conditions": conditions, "merge-gemini": merge_gemini, "check-gemini": check_gemini,
      "rescore": rescore, "human-check": human_check, "human-agree": human_agree,
      "label": label}[a.cmd](a)
 

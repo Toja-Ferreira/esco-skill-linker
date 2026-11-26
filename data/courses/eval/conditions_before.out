@@ -1,0 +1,19 @@
+Claude drift check: 50 original rows, original label (rows) x overnight subagent (columns)
+overnight   borderline  right  wrong  All
+original                                 
+borderline          11      0      3   14
+right                1      9      0   10
+wrong                0      0     26   26
+All                 12      9     29   50
+right/borderline: original 24, overnight 21; moved up 0, down 4
+
+Headline by half, lenient P@3, groups excluded, labels claude-mixed
+                  P@3 items in 608  hits items in new  hits prec 608 prec new
+  current       0.496          369   183            0     0    0.496    0.000
+  tool          0.612          345   221           24     5    0.641    0.208
+  CPU profile   0.553          312   180           57    24    0.577    0.421
+  4B profile    0.726          164   144          205   124    0.878    0.605
+  4B - tool gap +0.114 = -0.209 from items in the original 608 + +0.322 from items in the new rows
+  lines whose 4 systems' items are only original rows: 0
+  lines whose 4B and tool items are only original rows: 1; P@3 4B 1.000, tool 0.667; 4B - tool +0.333
+  lines whose 4 systems' items are only new rows: 0
