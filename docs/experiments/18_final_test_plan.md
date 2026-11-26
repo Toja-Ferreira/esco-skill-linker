@@ -157,3 +157,33 @@ Teacher-training decisions (from each page, before labelling):
 | | | |
 
 Frozen commit: ________
+
+## 7. Pre-run decisions for the chosen set (26 Nov 2026)
+
+The test pages are the 8 units in `data/courses/test/`: 6 main units and 2 spares. Their
+selection rule, spares rule, public check and file hashes are in
+`data/courses/test/SELECTION.md`. These decisions were fixed before any system saw the files:
+
+- **Line-count rule:** "If the main 6 courses yield fewer than 90 non-noise lines after the EC
+  tool's split, both spares are added. Decided by line count only, counted before any candidate
+  is looked at."
+- **Teacher training:** "None of the test courses trains teachers" (decided from course names;
+  applies to all 8, spares included). This replaces the per-course decisions of §4 and §6 for
+  this set.
+- **Departments** are listed in SELECTION.md, with their sources. The 6 main units span at least
+  5 departments or schools. "Energia nos Edifícios" is the closest neighbour to dev (energy). It
+  is kept because it is a different subject area (buildings).
+- **Public pages are not a criterion.** The dev courses were also exported from POF's DPUC
+  table, not taken from public pages. The EC tool only sees the pasted text, so whether a
+  public page exists doesn't affect the test. So §1's "public" and "read on the university's
+  own site" don't apply, and the spares rule no longer has "POF page not public". Spares come in
+  only if a main unit's English text is missing or mostly Portuguese, if it has fewer than 3
+  content lines, or under the line-count rule. The main 6 are unchanged. The public pages found
+  are listed in SELECTION.md as provenance only. Decided 26 Nov 2026, before any system saw the
+  files.
+- **Metodologias de Avaliação em Fisioterapia:** the 41274 export is used. The public page found
+  shows code 42464, probably a later recoding. Provenance only.
+- **Publication:** whether real course texts may be published is an open question. That covers
+  the test files and the dev files. The branch is not pushed until it is resolved.
+- **EC tool input:** `data/courses/test/text/<slug>.txt`, in the format reconstructed from the dev
+  runs: each section heading on its own line, followed by that section's text.

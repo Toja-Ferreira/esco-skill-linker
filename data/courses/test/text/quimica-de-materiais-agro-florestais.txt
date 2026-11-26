@@ -1,0 +1,17 @@
+Learning outcomes
+This discipline aims:
+-to provide students the basic knowledge on the chemistry and structure of wood and its components; with the knowledge gained in this course, students should, based on the establishment of structure.
+-property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy.
+At the end of the course, the student should:
+-know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)
+Contents
+1. Wood Chemistry
+1.1. Structure, Morphology and Chemical Composition of Wood.
+1.2. Wood polysaccharides.
+1.3. Structure and chemistry of lignin.
+1.4. Extractives.
+2. Pulping chemistry
+2.1. Processos de produção de pasta.
+2.2. Chemistry of kraft pulping.
+2.3. Chemistry of sulphite pulping.
+2.4. Bleaching chemistry.

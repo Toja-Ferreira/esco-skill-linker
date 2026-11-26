@@ -1,0 +1,30 @@
+Learning outcomes
+Upon completion of this course the student should be able to:
+• Understand a building as an energy system (with particular emphasis on the thermal component, i.e., climate control and its applicable regulatory constraints),
+• Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.
+• relate current regulation (SCE) to the two objectives listed above.
+Contents
+1. Regulatory Framework (Climatization)
+2. Dynamic Simulation of Building Energy Consumption
+• Theoretical principles
+• Available Software
+• Geometry definition, thermal zoning
+3. Passive Building Thermal Component
+• The Opaque and Glazed Envelope
+• The inertia
+4. Active Building Thermal Component
+• Centralized Solutions and Decentralized Solutions
+• Direct expansion systems and hydronic systems; All air systems and indirect systems; Minimum Design Requirements (RECS)
+• Auxiliary systems: ventilation, pumping, filtration and energy accumulation
+5. Specific charges / consumption
+• Sensitive and Latent Thermal Loads
+• Natural and artificial lighting
+• Implications of lighting in climate control
+6. Energy efficiency in buildings
+• Solar orientation
+• passive and active solutions
+7. Existing Buildings
+• Energy rehabilitation
+• Energy audit in buildings
+• The role of dynamic simulation
+• Validation of dynamic building models.
