@@ -1,0 +1,32 @@
+Learning outcomes
+The curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics. Thus, the objectives focus on:
+Mathematically formulate simple problems arising from the performance of multiple functions in the management area.
+Solve simple problems using such arithmetic and geometric progressions.
+Graphically interpret real functions of real variable.
+Apply the functions in modeling real hypotheses.
+Collect, organize and define a set of data through exploratory data analysis techniques.
+Determine punctual and interval indicators of population parameters.
+Use software as a tool for data analysis.
+Contents
+1. Percentages and Interest.
+Concepts.
+Application in the resolution of financial problems.
+2. Successions of Real Numbers.
+General information.
+Properties and arithmetic and geometric progressions.
+3. Functions of Real Variable.
+General information.
+Polynomial and rational functions.
+Logarithmic and exponential functions.
+4. Organization and Description of Data.
+Types of variables and scales of measures
+Sample characteristics.
+Graphical representations.
+5. Variables and Probability Distributions.
+Distribution and parameters of a random variable.
+Normal distribution.
+The central limit theorem.
+6. Point and Interval Estimation.
+Point estimates.
+The confidence intervals and level of confidence.
+Interval estimates for the mean, variance and proportions.

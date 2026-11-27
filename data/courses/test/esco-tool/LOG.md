@@ -102,3 +102,29 @@ All 6 pass. Fundamentos ran on 26 Nov and the other 5 on 27 Nov, all with tool v
 
 EC tool **v1.3.1** on the test set against **v1.3.0** on dev. See §8 of the plan, which also
 describes the optional check on the 6 dev texts.
+
+## Optional check: the 6 dev texts on v1.3.1 (27 Nov 2026, 09:20–09:45)
+
+Inputs: the dev course texts in the same format (`dev_rerun_v1.3.1/text/`); results in
+`dev_rerun_v1.3.1/*.json`. These are dev data only, with no labelling.
+
+- Industrial electronics, maths and statistics, molecular and cell biology, plurilingual
+  education and programming completed.
+- **Tourism economics did not complete:** its noise request timed out after 60 s and the page
+  hung. That is the same server failure as on 26 Nov. The check is optional, so it was stopped
+  there and not retried.
+
+| course | lines v1.3.0 / v1.3.1 | same line text | same noise flag | non-noise lines compared | top 3 identical |
+|---|---|---:|---:|---:|---:|
+| industrial-electronics | 28 / 28 | 28 | 28 | 24 | 24 |
+| maths-and-statistics | 32 / 32 | 30 | 30 | 20 | 20 |
+| molecular-cell-biology-labs | 20 / 20 | 20 | 20 | 18 | 18 |
+| plurilingual-intercultural-education | 17 / 17 | 17 | 17 | 15 | 15 |
+| programming-fundamentals | 28 / 28 | 28 | 28 | 25 | 25 |
+| **total** | 125 / 125 | 123 | 123 | 102 | **102 (1.000)** |
+
+**Every compared line has the same top 3 (labels and order); the top 5 is identical too.** The 2
+maths lines with different text are the ones around the "/" in the dev file. That "/" was not
+reproduced on v1.3.1: the tool's lines join back exactly to the input. So it was most likely an
+artefact of copying the dev result by hand. On this evidence, v1.3.1 behaves like v1.3.0 on these
+texts.

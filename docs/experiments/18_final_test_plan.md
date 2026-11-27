@@ -200,3 +200,7 @@ selection rule, spares rule, public check and file hashes are in
   tool on dev. The planned optional check: rerun the 6 dev texts on v1.3.1, without labelling,
   and report the share of lines whose top 3 is unchanged. It is done only if the tool is
   responsive, and it doesn't hold up the rest.
+- **Result of the optional check (27 Nov):** 5 of the 6 dev texts completed on v1.3.1 (tourism
+  economics hit a server timeout and was not retried). Every compared non-noise line, 102 of
+  102, has an identical top 3, and its top 5 is identical too. Details are in
+  `data/courses/test/esco-tool/LOG.md`.

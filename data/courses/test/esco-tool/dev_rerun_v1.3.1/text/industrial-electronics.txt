@@ -1,0 +1,25 @@
+Learning outcomes
+Using instrumentation and measurement equipment.
+Recognize the basic principles of electronics.
+Perform accurate measurements with appropriate laboratory instruments.
+Learn the fundamental concepts of electronics.
+Know the passive and active components for electronic circuits.
+Building electronic circuits.
+Acquire skills to design electronic circuits.
+Undertake analysis and testing of electronic circuits.
+Contents
+1 - Basic concepts of electronics;
+2 - Ohm's Law; Association of resistors in series and parallel;
+3 - The power voltage and current, voltmeter, ammeter and ohmmeter.
+4 - Node and mesh laws.
+5 - Voltage divider, current divider.
+6 - Concept of Power and Energy, Joule's Law.
+7 - nodal analysis, mesh analysis.
+8 - Introduction to alternate current, frequency and period;
+9 - The function generator and the oscilloscope.
+10 - The condenser and coil; Its association in series and parallel.
+11 - The transformer.
+12 - Semiconductors; diode and the transistor.
+13 - Transistors.
+14 - Introduction to power supplies.
+15 - Operational Amplifiers.
