@@ -191,3 +191,12 @@ selection rule, spares rule, public check and file hashes are in
   the test files and the dev files. The branch is not pushed until it is resolved.
 - **EC tool input:** `data/courses/test/text/<slug>.txt`, in the format reconstructed from the dev
   runs: each section heading on its own line, followed by that section's text.
+
+## 8. Limitation recorded before the systems run (27 Nov 2026)
+
+- **EC tool version:** the test runs used ESCO Open Access Mapping **v1.3.1**, as the tool's footer
+  showed on 26 and 27 Nov. The dev runs (25 Nov) recorded **v1.3.0**. The tool's split, noise
+  marking and suggestions may differ between versions, so the tool on test is not exactly the
+  tool on dev. The planned optional check: rerun the 6 dev texts on v1.3.1, without labelling,
+  and report the share of lines whose top 3 is unchanged. It is done only if the tool is
+  responsive, and it doesn't hold up the rest.

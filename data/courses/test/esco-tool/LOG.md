@@ -97,3 +97,8 @@ Validation against the dev format (`data/courses/esco-tool/*.json`):
 - types are "knowledge" or "skill/competence".
 
 All 6 pass. Fundamentos ran on 26 Nov and the other 5 on 27 Nov, all with tool version 1.3.1.
+
+## Limitation (recorded 27 Nov 2026, before the systems run)
+
+EC tool **v1.3.1** on the test set against **v1.3.0** on dev. See §8 of the plan, which also
+describes the optional check on the 6 dev texts.
