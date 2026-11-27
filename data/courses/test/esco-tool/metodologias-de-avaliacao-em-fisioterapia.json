@@ -1,0 +1,784 @@
+{
+ "course": "metodologias-de-avaliacao-em-fisioterapia",
+ "tool": "ESCO Open Access Mapping 1.3.1",
+ "url": "https://ec.europa.eu/esco/open-access-mapping/en/linking-tool",
+ "settings": {
+  "language": "en",
+  "top_k": 15,
+  "split": "tool default",
+  "noise": "tool default"
+ },
+ "kept": "top 5 per line (of 15)",
+ "run": "2026-11-27",
+ "lines": [
+  {
+   "line": "Learning outcomes",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "The contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "conduct physiotherapy evaluation",
+     "type": "skill/competence"
+    },
+    {
+     "label": "physical therapy",
+     "type": "knowledge"
+    },
+    {
+     "label": "prescribe tests for physiotherapy",
+     "type": "skill/competence"
+    },
+    {
+     "label": "provide physio-therapy diagnosis",
+     "type": "skill/competence"
+    },
+    {
+     "label": "provide advanced clinical practice for physiotherapy",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "application of advanced practice with regard to clinical decision-making",
+     "type": "skill/competence"
+    },
+    {
+     "label": "perform clinical decision-making",
+     "type": "skill/competence"
+    },
+    {
+     "label": "employ clinical reasoning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "use clinical judgment methods",
+     "type": "skill/competence"
+    },
+    {
+     "label": "implement scientific decision making in healthcare",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Thus, it is believed that there is consistency between the objectives and program content .",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "formulate program theory",
+     "type": "skill/competence"
+    },
+    {
+     "label": "program management",
+     "type": "knowledge"
+    },
+    {
+     "label": "establish program ideas",
+     "type": "skill/competence"
+    },
+    {
+     "label": "produce artistic programming policy",
+     "type": "skill/competence"
+    },
+    {
+     "label": "curriculum goals",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Contents",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "1. Assessment method",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "assessment methods",
+     "type": "knowledge"
+    },
+    {
+     "label": "assessment procedures",
+     "type": "knowledge"
+    },
+    {
+     "label": "methods of evaluation",
+     "type": "knowledge"
+    },
+    {
+     "label": "evaluation methodologies",
+     "type": "knowledge"
+    },
+    {
+     "label": "assessment systems",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Subjective assessment",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "evaluate an assessment",
+     "type": "skill/competence"
+    },
+    {
+     "label": "assessment process",
+     "type": "knowledge"
+    },
+    {
+     "label": "types of evaluation",
+     "type": "knowledge"
+    },
+    {
+     "label": "participant assessment",
+     "type": "knowledge"
+    },
+    {
+     "label": "evaluation theory",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Objective assessment",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "specify evaluation goals and scope",
+     "type": "skill/competence"
+    },
+    {
+     "label": "assessment process",
+     "type": "knowledge"
+    },
+    {
+     "label": "evaluate an assessment",
+     "type": "skill/competence"
+    },
+    {
+     "label": "define evaluation needs",
+     "type": "skill/competence"
+    },
+    {
+     "label": "evaluation approaches",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "2. Assessment of posture, pain and gait analysis.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "analyse musculoskeletal conditions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "perform chiropractic assessments",
+     "type": "skill/competence"
+    },
+    {
+     "label": "provide chiropractic diagnostic analsysis",
+     "type": "skill/competence"
+    },
+    {
+     "label": "provide physiotherpay diagnoses",
+     "type": "skill/competence"
+    },
+    {
+     "label": "carry out chiropractic examination",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Characterization/ differentiation of diverse types of pain.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "manage acute pain",
+     "type": "skill/competence"
+    },
+    {
+     "label": "medication for pain relief",
+     "type": "knowledge"
+    },
+    {
+     "label": "relieve pain symtoms and suffering",
+     "type": "skill/competence"
+    },
+    {
+     "label": "manage veterinary patient's pain",
+     "type": "skill/competence"
+    },
+    {
+     "label": "pain-alleviating massage",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Identification and distinction of different types of postures.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "adopting a relaxed posture",
+     "type": "skill/competence"
+    },
+    {
+     "label": "kinanthropometrics",
+     "type": "knowledge"
+    },
+    {
+     "label": "Kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "applied-kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "ergonomics",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Posture deviations and consequences",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "adopting a relaxed posture",
+     "type": "skill/competence"
+    },
+    {
+     "label": "kinanthropometrics",
+     "type": "knowledge"
+    },
+    {
+     "label": "abnormalities in balance",
+     "type": "knowledge"
+    },
+    {
+     "label": "ergonomics",
+     "type": "knowledge"
+    },
+    {
+     "label": "correct movements that may harm the performer",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Assessment and recording",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "guide recorded performance's analysis",
+     "type": "skill/competence"
+    },
+    {
+     "label": "plan a recording",
+     "type": "skill/competence"
+    },
+    {
+     "label": "audio recording",
+     "type": "skill/competence"
+    },
+    {
+     "label": "record audio",
+     "type": "skill/competence"
+    },
+    {
+     "label": "set up an audio recording",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Gait analysis",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "fundamental analysis",
+     "type": "knowledge"
+    },
+    {
+     "label": "analysis procedures",
+     "type": "knowledge"
+    },
+    {
+     "label": "quantitative analysis",
+     "type": "knowledge"
+    },
+    {
+     "label": "GTS",
+     "type": "knowledge"
+    },
+    {
+     "label": "apply minitab statistical analysis techniques",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Gait patterns",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "3. Human movement assessment",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "study of human movement",
+     "type": "knowledge"
+    },
+    {
+     "label": "kinanthropometry",
+     "type": "knowledge"
+    },
+    {
+     "label": "movement practice",
+     "type": "knowledge"
+    },
+    {
+     "label": "physiatry",
+     "type": "knowledge"
+    },
+    {
+     "label": "body motion technique",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Theory of the assessment and recording",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "guide recorded performance's analysis",
+     "type": "skill/competence"
+    },
+    {
+     "label": "assessment methods",
+     "type": "knowledge"
+    },
+    {
+     "label": "types of evaluation",
+     "type": "knowledge"
+    },
+    {
+     "label": "assessment procedures",
+     "type": "knowledge"
+    },
+    {
+     "label": "theory and models of evaluation",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Human movement assessment of the upper limb",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "kinanthropometry",
+     "type": "knowledge"
+    },
+    {
+     "label": "human kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "kinesiatrics",
+     "type": "knowledge"
+    },
+    {
+     "label": "applied-kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "musculoskeletal anatomy",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Human movement assessment of the trunk",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "study of human movement",
+     "type": "knowledge"
+    },
+    {
+     "label": "kinanthropometry",
+     "type": "knowledge"
+    },
+    {
+     "label": "move body",
+     "type": "skill/competence"
+    },
+    {
+     "label": "movement technique",
+     "type": "knowledge"
+    },
+    {
+     "label": "animal locomotion analysing",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Human movement assessment of the lower limb",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "kinanthropometry",
+     "type": "knowledge"
+    },
+    {
+     "label": "human kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "applied-kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "kinesiatrics",
+     "type": "knowledge"
+    },
+    {
+     "label": "diagnose muscular and skeletal conditions",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "4. Muscle functional testing",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "exercise-physiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "muscular and skeletal anatomy",
+     "type": "knowledge"
+    },
+    {
+     "label": "study of human physiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "Kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "biometry",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Theory of the assessment and recording",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "guide recorded performance's analysis",
+     "type": "skill/competence"
+    },
+    {
+     "label": "assessment methods",
+     "type": "knowledge"
+    },
+    {
+     "label": "types of evaluation",
+     "type": "knowledge"
+    },
+    {
+     "label": "assessment procedures",
+     "type": "knowledge"
+    },
+    {
+     "label": "theory and models of evaluation",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Upper limb muscle testing",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "diagnose muscular and skeletal conditions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "muscular and skeletal anatomy",
+     "type": "knowledge"
+    },
+    {
+     "label": "Kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "order tests for physiotherapy",
+     "type": "skill/competence"
+    },
+    {
+     "label": "kinanthropometry",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Trunk muscle testing",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "exercise physiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "organise physical stress test with models",
+     "type": "skill/competence"
+    },
+    {
+     "label": "Kinesiology",
+     "type": "knowledge"
+    },
+    {
+     "label": "c arrying out physical training",
+     "type": "skill/competence"
+    },
+    {
+     "label": "diagnose muscular and skeletal conditions",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Lower limb muscle testing",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "diagnose muscular and skeletal conditions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "muscular and skeletal anatomy",
+     "type": "knowledge"
+    },
+    {
+     "label": "order tests for physiotherapy",
+     "type": "skill/competence"
+    },
+    {
+     "label": "conduct physiotherapy examinations",
+     "type": "skill/competence"
+    },
+    {
+     "label": "Kinesiology",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "5. Massage",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "massage",
+     "type": "skill/competence"
+    },
+    {
+     "label": "forms of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "principles of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "therapeutic massages",
+     "type": "knowledge"
+    },
+    {
+     "label": "perform massage therapy",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "History of massage techniques",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "principles of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "forms of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "therapeutic massage techniques",
+     "type": "knowledge"
+    },
+    {
+     "label": "use massage therapy techniques",
+     "type": "skill/competence"
+    },
+    {
+     "label": "massage",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Physiological effects of massaging",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "principles of therapeutic body massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "medical massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "massage",
+     "type": "skill/competence"
+    },
+    {
+     "label": "perform massage therapy",
+     "type": "skill/competence"
+    },
+    {
+     "label": "massage therapies",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Identification and palpation of body structures",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "human body anatomy",
+     "type": "knowledge"
+    },
+    {
+     "label": "muscular and skeletal anatomy",
+     "type": "knowledge"
+    },
+    {
+     "label": "measure the human body",
+     "type": "skill/competence"
+    },
+    {
+     "label": "examine scanned data of the body",
+     "type": "skill/competence"
+    },
+    {
+     "label": "using body modification techniques",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Massage techniques, characterization and application",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "forms of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "therapeutic massage techniques",
+     "type": "knowledge"
+    },
+    {
+     "label": "apply massage therapy techniques",
+     "type": "skill/competence"
+    },
+    {
+     "label": "principles of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "massage",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Indications and the contra-indications.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "contraindications",
+     "type": "knowledge"
+    },
+    {
+     "label": "interpret a prescription",
+     "type": "skill/competence"
+    },
+    {
+     "label": "obey clinical guidelines",
+     "type": "skill/competence"
+    },
+    {
+     "label": "ensure information on treatment risks for informed consent",
+     "type": "skill/competence"
+    },
+    {
+     "label": "matching of clinical statements with standard codes of illness and treatments",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Most used massage techniques.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "variety of massage techniques",
+     "type": "knowledge"
+    },
+    {
+     "label": "therapeutic massage techniques",
+     "type": "knowledge"
+    },
+    {
+     "label": "use massage therapy techniques",
+     "type": "skill/competence"
+    },
+    {
+     "label": "principles of massage",
+     "type": "knowledge"
+    },
+    {
+     "label": "massage",
+     "type": "skill/competence"
+    }
+   ]
+  }
+ ]
+}

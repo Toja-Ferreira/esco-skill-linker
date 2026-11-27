@@ -1,0 +1,789 @@
+{
+ "course": "energia-nos-edificios",
+ "tool": "ESCO Open Access Mapping 1.3.1",
+ "url": "https://ec.europa.eu/esco/open-access-mapping/en/linking-tool",
+ "settings": {
+  "language": "en",
+  "top_k": 15,
+  "split": "tool default",
+  "noise": "tool default"
+ },
+ "kept": "top 5 per line (of 15)",
+ "run": "2026-11-27",
+ "lines": [
+  {
+   "line": "Learning outcomes",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "Upon completion of this course the student should be able to:",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "• Understand a building as an energy system (with particular emphasis on the thermal component, i.e., climate control and its applicable regulatory constraints),",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "define energy profiles in buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "energy performance of buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "design district heating and cooling energy systems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "advise on heating systems energy efficiency",
+     "type": "skill/competence"
+    },
+    {
+     "label": "select heating and cooling systems fitting the building design",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "energy performance of buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "determine energy profiles of buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "run energy assessments models",
+     "type": "skill/competence"
+    },
+    {
+     "label": "wero energy buildings design",
+     "type": "knowledge"
+    },
+    {
+     "label": "design district heating and cooling energy systems",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• relate current regulation (SCE) to the two objectives listed above.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "ETC regulation",
+     "type": "knowledge"
+    },
+    {
+     "label": "meet regulatory requirements",
+     "type": "skill/competence"
+    },
+    {
+     "label": "regulation enforcement",
+     "type": "knowledge"
+    },
+    {
+     "label": "understand regulations",
+     "type": "skill/competence"
+    },
+    {
+     "label": "make recommendations on how to effectively meet regulatory requirements",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Contents",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "1. Regulatory Framework (Climatization)",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "climate control operating",
+     "type": "skill/competence"
+    },
+    {
+     "label": "climatology",
+     "type": "knowledge"
+    },
+    {
+     "label": "environmental regulations",
+     "type": "knowledge"
+    },
+    {
+     "label": "design of micro climate strategies in nzeb",
+     "type": "skill/competence"
+    },
+    {
+     "label": "thermal requirements specifying",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "2. Dynamic Simulation of Building Energy Consumption",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "determine energy profiles of buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "energy performance of buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "run energy simulations",
+     "type": "skill/competence"
+    },
+    {
+     "label": "science of energy efficiency",
+     "type": "knowledge"
+    },
+    {
+     "label": "energy demand shifting",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Theoretical principles",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "basic principles of philosophy",
+     "type": "knowledge"
+    },
+    {
+     "label": "abstract philosophy",
+     "type": "knowledge"
+    },
+    {
+     "label": "philosophies",
+     "type": "knowledge"
+    },
+    {
+     "label": "theory of constraints paradigm",
+     "type": "knowledge"
+    },
+    {
+     "label": "implement theoretical principless for ICT systems",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Available Software",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "built-in software",
+     "type": "knowledge"
+    },
+    {
+     "label": "Visual Studio",
+     "type": "knowledge"
+    },
+    {
+     "label": "install software",
+     "type": "skill/competence"
+    },
+    {
+     "label": "Source 2007",
+     "type": "knowledge"
+    },
+    {
+     "label": "kdevplatform",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Geometry definition, thermal zoning",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "thermal requirements specifying",
+     "type": "skill/competence"
+    },
+    {
+     "label": "thermal equipment specifying",
+     "type": "skill/competence"
+    },
+    {
+     "label": "geometry",
+     "type": "knowledge"
+    },
+    {
+     "label": "typology of thermal treatment",
+     "type": "knowledge"
+    },
+    {
+     "label": "clarify geometric dimensions and tolerances",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "3. Passive Building",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "principles of constructing buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "construction approaches",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    },
+    {
+     "label": "constructing",
+     "type": "skill/competence"
+    },
+    {
+     "label": "create buildings",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Thermal Component",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "thermal materials",
+     "type": "knowledge"
+    },
+    {
+     "label": "thermal equipment design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "cooling materials",
+     "type": "skill/competence"
+    },
+    {
+     "label": "heating materials",
+     "type": "skill/competence"
+    },
+    {
+     "label": "thermal management providing",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• The Opaque and Glazed Envelope",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "treating envelopes",
+     "type": "skill/competence"
+    },
+    {
+     "label": "sorts of glazing",
+     "type": "knowledge"
+    },
+    {
+     "label": "use opaque",
+     "type": "skill/competence"
+    },
+    {
+     "label": "ensure envelope qualities",
+     "type": "skill/competence"
+    },
+    {
+     "label": "envelope systems",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• The inertia",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "phenomenology",
+     "type": "knowledge"
+    },
+    {
+     "label": "MDX",
+     "type": "knowledge"
+    },
+    {
+     "label": "OBS",
+     "type": "knowledge"
+    },
+    {
+     "label": "RAGE",
+     "type": "knowledge"
+    },
+    {
+     "label": "assertion",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "4. Active Building Thermal Component",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "thermal equipment design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "thermal materials",
+     "type": "knowledge"
+    },
+    {
+     "label": "heating, ventilation, air conditioning and refrigeration components",
+     "type": "knowledge"
+    },
+    {
+     "label": "thermal management providing",
+     "type": "skill/competence"
+    },
+    {
+     "label": "systems for heating industrial buildings",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Centralized Solutions and Decentralized Solutions",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "distributed computing",
+     "type": "knowledge"
+    },
+    {
+     "label": "solution deployment",
+     "type": "knowledge"
+    },
+    {
+     "label": "decentralized software characteristics",
+     "type": "knowledge"
+    },
+    {
+     "label": "consensus as a service",
+     "type": "knowledge"
+    },
+    {
+     "label": "manage failover solutions",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Direct expansion systems and hydronic systems;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "introduce hydraulic systems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "hydraulics",
+     "type": "knowledge"
+    },
+    {
+     "label": "hydraulic systems",
+     "type": "knowledge"
+    },
+    {
+     "label": "use hydraulic pumping systems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "maintaining hydraulic systems",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "All air systems and indirect systems;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "systems for ventilation",
+     "type": "knowledge"
+    },
+    {
+     "label": "set up bleed air systems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "systems used to control flight of aeroplanes",
+     "type": "knowledge"
+    },
+    {
+     "label": "mind air-cleaning system",
+     "type": "skill/competence"
+    },
+    {
+     "label": "components of air conditioning systems",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Minimum Design Requirements (RECS)",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "define design specifications",
+     "type": "skill/competence"
+    },
+    {
+     "label": "define part requirements",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architecture requirements",
+     "type": "knowledge"
+    },
+    {
+     "label": "define technical requirements",
+     "type": "skill/competence"
+    },
+    {
+     "label": "design principles",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Auxiliary systems: ventilation, pumping, filtration and energy accumulation",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "systems for ventilation",
+     "type": "knowledge"
+    },
+    {
+     "label": "pumping systems operating",
+     "type": "skill/competence"
+    },
+    {
+     "label": "operating pumping systems or equipment",
+     "type": "skill/competence"
+    },
+    {
+     "label": "examine ventilation systems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "ensure pumping system operates effectively",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "5. Specific charges / consumption",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "• Sensitive and Latent Thermal Loads",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "using thermal management",
+     "type": "skill/competence"
+    },
+    {
+     "label": "typology of thermal treatment",
+     "type": "knowledge"
+    },
+    {
+     "label": "hold high temperatures",
+     "type": "skill/competence"
+    },
+    {
+     "label": "warm materials",
+     "type": "skill/competence"
+    },
+    {
+     "label": "typology of heat transfer",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Natural and artificial lighting",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "create artificial lighting",
+     "type": "skill/competence"
+    },
+    {
+     "label": "lighting practices",
+     "type": "knowledge"
+    },
+    {
+     "label": "artificial lighting systems",
+     "type": "knowledge"
+    },
+    {
+     "label": "create lighting",
+     "type": "skill/competence"
+    },
+    {
+     "label": "design an artificial lighting system",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Implications of lighting in climate control",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "climate control adjusting",
+     "type": "skill/competence"
+    },
+    {
+     "label": "climatology",
+     "type": "knowledge"
+    },
+    {
+     "label": "lighting practices",
+     "type": "knowledge"
+    },
+    {
+     "label": "coordinate greenhouse environment",
+     "type": "skill/competence"
+    },
+    {
+     "label": "climate change impact",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "6. Energy efficiency in buildings",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "energy performance of buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "energy efficiency",
+     "type": "knowledge"
+    },
+    {
+     "label": "energy-efficient building codes",
+     "type": "knowledge"
+    },
+    {
+     "label": "define energy profiles in buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "energy optimisation",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Solar orientation",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "determine solar panel orientation",
+     "type": "skill/competence"
+    },
+    {
+     "label": "sun energy",
+     "type": "knowledge"
+    },
+    {
+     "label": "solar devices",
+     "type": "knowledge"
+    },
+    {
+     "label": "solar panels",
+     "type": "knowledge"
+    },
+    {
+     "label": "place solar installation",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• passive and active solutions",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "implementation of solutions",
+     "type": "knowledge"
+    },
+    {
+     "label": "create solutions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "developing solutions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "create solutions to problems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "creative solutions",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "7. Existing Buildings",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "define buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    },
+    {
+     "label": "principles of constructing buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "retrofit buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "plans for building construction",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Energy rehabilitation",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "energy healing",
+     "type": "knowledge"
+    },
+    {
+     "label": "reiki",
+     "type": "knowledge"
+    },
+    {
+     "label": "energy",
+     "type": "knowledge"
+    },
+    {
+     "label": "energy conservation",
+     "type": "knowledge"
+    },
+    {
+     "label": "conservation of energy",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Energy audit in buildings",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "carrying out energy audit of facilities",
+     "type": "skill/competence"
+    },
+    {
+     "label": "conduct energy audit",
+     "type": "skill/competence"
+    },
+    {
+     "label": "building's energy performance",
+     "type": "knowledge"
+    },
+    {
+     "label": "determine energy profiles of buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "energy consumption analysing",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• The role of dynamic simulation",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "use simulations",
+     "type": "skill/competence"
+    },
+    {
+     "label": "computer-based simulation",
+     "type": "knowledge"
+    },
+    {
+     "label": "conduct digital simulation",
+     "type": "skill/competence"
+    },
+    {
+     "label": "Monte Carlo simulation",
+     "type": "knowledge"
+    },
+    {
+     "label": "carry out preventive simulations",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Validation of dynamic building models.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "theoretical architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "building construction theories",
+     "type": "knowledge"
+    },
+    {
+     "label": "develop buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    },
+    {
+     "label": "consider building constraints in architectural blueprints",
+     "type": "skill/competence"
+    }
+   ]
+  }
+ ]
+}

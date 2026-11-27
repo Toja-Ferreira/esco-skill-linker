@@ -1,0 +1,404 @@
+{
+ "course": "quimica-de-materiais-agro-florestais",
+ "tool": "ESCO Open Access Mapping 1.3.1",
+ "url": "https://ec.europa.eu/esco/open-access-mapping/en/linking-tool",
+ "settings": {
+  "language": "en",
+  "top_k": 15,
+  "split": "tool default",
+  "noise": "tool default"
+ },
+ "kept": "top 5 per line (of 15)",
+ "run": "2026-11-27",
+ "lines": [
+  {
+   "line": "Learning outcomes",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "This discipline aims:",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "-to provide students the basic knowledge on the chemistry and structure of wood and its components;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "chemistry of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "wood products",
+     "type": "knowledge"
+    },
+    {
+     "label": "type of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "characteristics of wood and wood-based products",
+     "type": "knowledge"
+    },
+    {
+     "label": "inspect wood materials",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "with the knowledge gained in this course, students should, based on the establishment of structure.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "architectural theory",
+     "type": "knowledge"
+    },
+    {
+     "label": "complete basic structural frameworks",
+     "type": "skill/competence"
+    },
+    {
+     "label": "organisation structures",
+     "type": "knowledge"
+    },
+    {
+     "label": "principles of constructing buildings",
+     "type": "knowledge"
+    },
+    {
+     "label": "design architecture",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "-property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "composition of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "wood products",
+     "type": "knowledge"
+    },
+    {
+     "label": "characteristics of wood and wood-based products",
+     "type": "knowledge"
+    },
+    {
+     "label": "type of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "inspect wood materials",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "- sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "conversion of biomass",
+     "type": "knowledge"
+    },
+    {
+     "label": "carry out feasibility study of biomass systems",
+     "type": "skill/competence"
+    },
+    {
+     "label": "crops cultivating for biomass",
+     "type": "skill/competence"
+    },
+    {
+     "label": "biomass fuel technology",
+     "type": "knowledge"
+    },
+    {
+     "label": "design biomass energy system",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "At the end of the course, the student should:",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "-know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "chemistry of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "prepare wood",
+     "type": "skill/competence"
+    },
+    {
+     "label": "wood working processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "wood products",
+     "type": "knowledge"
+    },
+    {
+     "label": "Preservation of wood",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Contents",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "1. Wood Chemistry",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "wood chemistry",
+     "type": "knowledge"
+    },
+    {
+     "label": "wood commodities",
+     "type": "knowledge"
+    },
+    {
+     "label": "characteristics of wood and wood-based products",
+     "type": "knowledge"
+    },
+    {
+     "label": "categories of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "wood essence",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "1.1. Structure, Morphology and Chemical Composition of Wood.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "composition of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "type of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "wood products",
+     "type": "knowledge"
+    },
+    {
+     "label": "characteristics of wood and wood-based products",
+     "type": "knowledge"
+    },
+    {
+     "label": "Preservation of wood",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "1.2. Wood polysaccharides.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "chemistry of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "a wood product",
+     "type": "knowledge"
+    },
+    {
+     "label": "types of wood and wood-based products",
+     "type": "knowledge"
+    },
+    {
+     "label": "types of wood",
+     "type": "knowledge"
+    },
+    {
+     "label": "sorts of polymers",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "1.3. Structure and chemistry of lignin.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "chemistry",
+     "type": "skill/competence"
+    },
+    {
+     "label": "chemistry",
+     "type": "knowledge"
+    },
+    {
+     "label": "materials chemistry",
+     "type": "knowledge"
+    },
+    {
+     "label": "basic chemicals",
+     "type": "knowledge"
+    },
+    {
+     "label": "chemistry of compounds and substances containing carbon",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "1.4. Extractives.",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "2. Pulping chemistry",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "categories of pulp",
+     "type": "knowledge"
+    },
+    {
+     "label": "grade pulp",
+     "type": "skill/competence"
+    },
+    {
+     "label": "reduce pulp slurry",
+     "type": "skill/competence"
+    },
+    {
+     "label": "monitor pulp qualities",
+     "type": "skill/competence"
+    },
+    {
+     "label": "chemistry",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "2.1. Processos de produção de pasta.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "produce food production processes",
+     "type": "skill/competence"
+    },
+    {
+     "label": "production processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "starch production procedures",
+     "type": "knowledge"
+    },
+    {
+     "label": "paper production processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "process pulp slurry",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "2.2. Chemistry of kraft pulping.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "type of pulp",
+     "type": "knowledge"
+    },
+    {
+     "label": "grade pulp",
+     "type": "skill/competence"
+    },
+    {
+     "label": "reduce pulp slurry",
+     "type": "skill/competence"
+    },
+    {
+     "label": "use pulper",
+     "type": "skill/competence"
+    },
+    {
+     "label": "use pulp control machine",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "2.3. Chemistry of sulphite pulping.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "reduce pulp slurry",
+     "type": "skill/competence"
+    },
+    {
+     "label": "sulphuric acid",
+     "type": "knowledge"
+    },
+    {
+     "label": "processes to recover sulphur",
+     "type": "knowledge"
+    },
+    {
+     "label": "processes of chemicals",
+     "type": "knowledge"
+    },
+    {
+     "label": "grade pulp",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "2.4. Bleaching chemistry.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "categories of bleach",
+     "type": "knowledge"
+    },
+    {
+     "label": "source colour chemistry",
+     "type": "knowledge"
+    },
+    {
+     "label": "dyeing chemistry",
+     "type": "knowledge"
+    },
+    {
+     "label": "bioleaching principles",
+     "type": "knowledge"
+    },
+    {
+     "label": "principles of chemicals",
+     "type": "knowledge"
+    }
+   ]
+  }
+ ]
+}

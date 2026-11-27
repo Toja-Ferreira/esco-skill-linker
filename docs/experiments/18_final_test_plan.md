@@ -46,6 +46,10 @@ The dev run used version 1.3.0. If the version differs, record that, and run any
 ## 3. Systems, frozen
 
 Four systems, at the commit that adds this file. Record that commit's hash in the results.
+
+**Frozen-systems commit: `35512d061d2e748450c2a0f3475ea258d82bfaa4`** ("Final test set frozen
+(pre-registration)"). From this point on, `src/`, the profiles, the experiment's scoring and the
+labelling prompts don't change.
 **Nothing is tuned on the test pages.**
 
 | system | configuration |
@@ -156,7 +160,7 @@ Teacher-training decisions (from each page, before labelling):
 |---|---|---|
 | | | |
 
-Frozen commit: ________
+Frozen commit: `35512d061d2e748450c2a0f3475ea258d82bfaa4`
 
 ## 7. Pre-run decisions for the chosen set (26 Nov 2026)
 
