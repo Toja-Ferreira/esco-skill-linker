@@ -42,7 +42,7 @@ HUMAN = E / "human_check.csv"
 HUMAN_KEY = E / "human_check.answers.json"
 LOG = E / "run.log"
 FROZEN = "35512d061d2e748450c2a0f3475ea258d82bfaa4"
-DECISION = "\nCourse decision: none of these courses trains teachers.\n"
+DECISION = "\nCourse decision: None of these courses trains teachers.\n"
 
 # Variant names as on dev, so experiment 18's scoring and human-check code apply unchanged.
 SYSTEMS = {

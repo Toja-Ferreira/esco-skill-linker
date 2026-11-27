@@ -5,3 +5,5 @@
 2026-11-27 09:19:59  run bm25 0.2, names 0.4, groups: 108 lines, 84 ms per line, GPU 1.18 GiB
 2026-11-27 09:23:52  run bm25 0.1, groups, qwen3-4b: 108 lines, 1858 ms per line, GPU 8.73 GiB
 2026-11-27 09:23:57  run done: 8 variants x 108 lines -> top3.json
+2026-11-27 09:24:38  prep: 829 pooled rows -> 9 Claude batches (3 subagents), 5 Gemini chunks; key pool.key.json
+2026-11-27 09:24:47  prep: 829 pooled rows -> 9 Claude batches (3 subagents), 5 Gemini chunks; key pool.key.json
