@@ -968,7 +968,7 @@ computed("lines.test.lines", "`data/courses/test/eval/run_meta.json` `lines`: no
          lambda: float(json.loads(CLT_META.read_text())["lines"]), ())
 for vkey in ("cpu", "rerank", "current"):
     computed(f"lines.test.s.{vkey}", f"`data/courses/test/eval/run_meta.json` `s_per_line` [{CL_VARIANTS[vkey]}]: "
-             "seconds per line, GPU, the frozen run", lambda v=CL_VARIANTS[vkey]: float(json.loads(
+             "seconds per line, the frozen run, on the 12 GB laptop GPU (device inferred, not recorded)", lambda v=CL_VARIANTS[vkey]: float(json.loads(
                  CLT_META.read_text())["s_per_line"][v]), ())
 computed("lines.test.rows", "`data/courses/test/eval/test_eval.csv`: pooled (line, skill) rows labelled",
          lambda: float(len(pd.read_csv(CLT_DIR / "eval" / "test_eval.csv"))), ())

@@ -205,8 +205,7 @@ selection rule, spares rule, public check and file hashes are in
   files.
 - **Metodologias de Avaliação em Fisioterapia:** the 41274 export is used. The public page found
   shows code 42464, probably a later recoding. Provenance only.
-- **Publication:** whether real course texts may be published is an open question. That covers
-  the test files and the dev files. The branch is not pushed until it is resolved.
+- **Publication:** Course texts are public information (decided 28 Nov 2026). That covers the test files and the dev files.
 - **EC tool input:** `data/courses/test/text/<slug>.txt`, in the format reconstructed from the dev
   runs: each section heading on its own line, followed by that section's text.
 

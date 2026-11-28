@@ -1,10 +1,10 @@
 # Experiment 18: course lines, the linker against the EC's ESCO Open Access Mapping tool
 
 Branch `course-lines`. Code: `experiments/18_course_lines.py`. Working report, with every
-intermediate step: `data/courses/eval/REPORT.md`. **These are development results only.** The
-same lines were used to diagnose problems, choose the configurations and score them. The final
-test on new pages is pre-registered in [18_final_test_plan.md](18_final_test_plan.md) and has not
-been run.
+intermediate step: `data/courses/eval/REPORT.md`. The development results below come from
+lines that were also used to diagnose problems, choose the configurations and score them. The
+final test on new pages, pre-registered in [18_final_test_plan.md](18_final_test_plan.md), is
+reported in "Final test (new course pages)" at the end.
 
 ## Question
 
@@ -58,7 +58,7 @@ confirm it are listed with it.
 
    The pool confirms it. Qwen3-Reranker-4B over a first stage's top 50 adds +0.230 to +0.252
    lenient P@3 to that first stage, whichever of the 10 BM25/cleaning first stages it is
-   (Claude labels; +0.165 to +0.187 with Gemini's). The first-stage variants themselves span
+   (Claude labels; +0.165 to +0.187 with Gemini's). All CPU variants (no reranker) span
    only 0.469 to 0.531 (0.420 to 0.488) (`results/course_lines_scores.csv`,
    `results/course_lines_scores_gemini-uniform.csv`).
 3. **Hidden labels don't matter here.** Of the tool's labels, 251 matched an ESCO alternative
@@ -475,6 +475,8 @@ tool included.
 - **The EC tool's version differs.** The tool was v1.3.1 on test and v1.3.0 on dev. On the dev texts
   rerun on v1.3.1, 102 of 102 compared lines had the same top 3. Tourism economics timed out on
   v1.3.1, so it isn't among them.
-- **The 4B profile is slow and needs a GPU.** In the frozen test run it took 1.60 s per line on the
-  GPU, against 0.075 s for the current linker and 0.088 s for `course_lines`. Qwen3-Reranker-4B
-  takes 7.58 GiB of GPU memory. It runs on a CPU only when asked, and is very slow there.
+- **The 4B profile is slow and needs a GPU.** It took 1.60 s per line, against 0.075 s for the
+  current linker and 0.088 s for `course_lines`. These times come from the frozen run's
+  `data/courses/test/eval/run_meta.json`, measured on your 12 GB laptop GPU (device inferred, not
+  recorded). Qwen3-Reranker-4B takes 7.58 GiB of GPU memory. It runs on a CPU only when asked, and
+  is very slow there.

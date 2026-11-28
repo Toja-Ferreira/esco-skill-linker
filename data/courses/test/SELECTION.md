@@ -84,9 +84,8 @@ site's own id, not `cod_uc`.
 
 ## Publication of course texts
 
-Whether real course texts may be published is an open question. That applies to these files and
-to the dev course files (`data/courses/text/`, `data/courses/esco-tool/`). **Don't push this
-branch until it is resolved.**
+Course texts are public information (decided 28 Nov 2026). That applies to these files and to the dev course files (`data/courses/text/`,
+`data/courses/esco-tool/`).
 
 ## Pre-run decisions (fixed before any system sees these files)
 

@@ -1,6 +1,6 @@
 # Experiment 18: course lines, linker vs the EC's ESCO Open Access Mapping tool
 
-Branch `course-lines` (local commits only, nothing pushed). The primary numbers rest on LLM
+Branch `course-lines`. Course texts are public information (decided 28 Nov 2026). The primary numbers rest on LLM
 labels from Claude, the same model family that wrote this code. The Gemini relabelling and your
 60-row human check are now in (see "Rater conditions" and the side-by-side headline). The final
 test on new course pages is done: see "Final test" right below.
@@ -153,9 +153,11 @@ tool included.
 - **The EC tool's version differs.** The tool was v1.3.1 on test and v1.3.0 on dev. On the dev texts
   rerun on v1.3.1, 102 of 102 compared lines had the same top 3. Tourism economics timed out on
   v1.3.1, so it isn't among them.
-- **The 4B profile is slow and needs a GPU.** In the frozen test run it took 1.60 s per line on the
-  GPU, against 0.075 s for the current linker and 0.088 s for `course_lines`. Qwen3-Reranker-4B
-  takes 7.58 GiB of GPU memory. It runs on a CPU only when asked, and is very slow there.
+- **The 4B profile is slow and needs a GPU.** It took 1.60 s per line, against 0.075 s for the
+  current linker and 0.088 s for `course_lines`. These times come from the frozen run's
+  `data/courses/test/eval/run_meta.json`, measured on your 12 GB laptop GPU (device inferred, not
+  recorded). Qwen3-Reranker-4B takes 7.58 GiB of GPU memory. It runs on a CPU only when asked, and
+  is very slow there.
 
 ## Update 26 Nov: one labelling condition for every row
 
@@ -265,8 +267,8 @@ The tool gains most: its plurilingual top 3 holds more "teach languages"-type it
 ### What changed against the mixed labels
 
 - **Every system except the 4B profile loses some P@3.** The uniform condition is stricter on
-  the original rows: their right/borderline share falls from 0.535 to 0.497. It is more lenient
-  on the new rows: 0.417 to 0.444.
+  the original rows: their right/borderline share falls from 0.535 to 0.503. It is more lenient
+  on the new rows: 0.417 to 0.446.
   - The current linker and the tool sit almost entirely in the original rows, so they drop.
   - The 4B profile's items are split between the halves, so the two shifts roughly cancel and it
     stays at 0.726.
@@ -371,8 +373,8 @@ How the earlier labels compare with `claude-uniform`:
 
 | comparison | rows | agreement | kappa | right/borderline share |
 |---|---:|---:|---:|---|
-| `claude-orig` vs `claude-uniform` | 608 | 0.83 | 0.74 | 0.535 → 0.497 |
-| `claude-new-overnight` vs `claude-uniform` | 1,105 | 0.88 | 0.79 | 0.417 → 0.444 |
+| `claude-orig` vs `claude-uniform` | 608 | 0.83 | 0.73 | 0.535 → 0.503 |
+| `claude-new-overnight` vs `claude-uniform` | 1,105 | 0.88 | 0.78 | 0.417 → 0.446 |
 
 The overnight drift check pointed the same way on the original rows. On 50 original rows the
 overnight subagents moved 4 verdicts down and none up; right/borderline fell from 24 to 21.
@@ -505,9 +507,9 @@ Every other variant needs new rows, which have no Gemini label yet.
 | family | curve | verdict |
 |---|---|---|
 | BM25 weight | 0.0: 0.518 · 0.1: 0.518 · 0.2: 0.520 · 0.3: 0.512 · 0.4: 0.496 | Flat gain of about +0.02 below 0.4. Only 0.3's interval is above 0. Lowering the weight costs the occupation benchmark (0.2: −0.007). |
-| line cleaning | at BM25 0.0–0.4: 0.515 · 0.509 · 0.518 · 0.507 · 0.491 | No gain: P@3 is equal or 0.003–0.009 lower than without cleaning at every weight, though P@1 is +0.02–0.03 higher. **Not adopted.** |
+| line cleaning | at BM25 0.0–0.4: 0.515 · 0.509 · 0.518 · 0.507 · 0.491 | No gain: P@3 is 0.002–0.009 lower than without cleaning at every weight, though P@1 is +0.016 to +0.033 higher. **Not adopted.** |
 | query prompt | current 0.496 · title: preferred label 0.477 · symmetric similarity (sts) 0.461 | Both worse (sts −0.035 [−0.063, −0.005]). The current code does embed lines with EmbeddingGemma's query prompt (`task: search result \| query: `), and that stays. |
-| name-level fusion (raw lines) | BM25 0.0: 0.542 / 0.550 / 0.537 / 0.515 / 0.491; BM25 0.1: 0.553 / 0.556 / 0.542 / 0.526; BM25 0.2: 0.553 / 0.550 / 0.534 / 0.496; BM25 0.3: 0.539 / 0.531 / 0.507; BM25 0.4: 0.491 / 0.493 / 0.477 (name weight 0.2 / 0.4 / 0.6 / 0.8 / 1.0) | A broad plateau at BM25 0.1–0.2 and name weight 0.2–0.4 (0.550–0.556). It falls with a high name weight or BM25 at 0.4. With cleaning the grid is 0.01 lower. |
+| name-level fusion (raw lines) | BM25 0.0: 0.542 / 0.550 / 0.537 / 0.515 / 0.491; BM25 0.1: 0.553 / 0.556 / 0.542 / 0.526; BM25 0.2: 0.553 / 0.550 / 0.534 / 0.496; BM25 0.3: 0.539 / 0.531 / 0.507; BM25 0.4: 0.491 / 0.493 / 0.477 (name weight 0.2 / 0.4 / 0.6 / 0.8 / 1.0) | A broad plateau at BM25 0.1–0.2 and name weight 0.2–0.4 (0.550–0.556). It falls with a high name weight or BM25 at 0.4. With cleaning the grid is level on average (−0.002; from −0.019 to +0.022 per grid point). |
 | reranker, Qwen3-Reranker-0.6B | over BM25 0.0–0.4 first stages: 0.604 · 0.599 · 0.596 · 0.596 · 0.593 (cleaned 0.583–0.596) | +0.10 over the current linker, about level with the tool (−0.008 [−0.109, +0.105]); loses 0.030 nDCG@10 on occupations. |
 | reranker, Qwen3-Reranker-4B | 0.718 · 0.726 · 0.724 · 0.715 · 0.718 (cleaned 0.715–0.726) | +0.22 to +0.23 whatever the first stage: the most robust result here. |
 
@@ -568,7 +570,7 @@ the rerun gave identical values. The noise used here is the paired 95% interval 
 | BM25 0.2, cleaned | 0.3725 | 0.2849 | −0.007 [−0.011, −0.003] | −0.007 [−0.012, −0.002] | 93 |
 | BM25 0.3 | 0.3777 | 0.2903 | −0.002 [−0.004, +0.001] | −0.001 [−0.005, +0.002] | 89 |
 | BM25 0.1, names 0.4 | 0.3683 | 0.2811 | −0.011 [−0.018, −0.004] | −0.011 [−0.017, −0.004] | 94 |
-| BM25 0.1, names 0.2 | 0.3704 | 0.2821 | −0.009 [−0.015, −0.004] | −0.010 [−0.016, −0.004] | — |
+| BM25 0.1, names 0.2 | 0.3704 | 0.2821 | −0.009 [−0.015, −0.004] | −0.010 [−0.016, −0.004] | 89 |
 | **BM25 0.2, names 0.2** | 0.3773 | 0.2890 | −0.002 [−0.007, +0.002] | −0.003 [−0.008, +0.003] | 97 |
 | BM25 0.3, names 0.2 | 0.3810 | 0.2934 | +0.002 [−0.002, +0.005] | +0.002 [−0.002, +0.006] | 98 |
 | BM25 0.0, Qwen3-0.6B | 0.3495 | 0.2729 | −0.030 [−0.041, −0.018] | −0.019 [−0.029, −0.009] | 402 |
