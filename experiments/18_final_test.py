@@ -13,6 +13,8 @@ those paths pointed at the test files (`_test_paths`).
     python -m experiments.18_final_test check-gemini FILE
     python -m experiments.18_final_test merge         # labels -> test/eval/test_eval.csv
     python -m experiments.18_final_test human-check   # 60 rows (30/10/10/10), as on dev
+    python -m experiments.18_final_test score         # dev's score on the test labels -> test/eval/test_scores*.csv
+    python -m experiments.18_final_test human-agree   # dev's human-agree on the test human check
 """
 
 from __future__ import annotations
@@ -41,6 +43,9 @@ EVAL = E / "test_eval.csv"
 HUMAN = E / "human_check.csv"
 HUMAN_KEY = E / "human_check.answers.json"
 LOG = E / "run.log"
+SCORES = E / "test_scores.csv"
+# dev's score also runs its selection rule; on test it decides nothing (the systems are frozen)
+SELECTION = E / "test_selection.json"
 FROZEN = "35512d061d2e748450c2a0f3475ea258d82bfaa4"
 DECISION = "\nCourse decision: None of these courses trains teachers.\n"
 
@@ -239,6 +244,7 @@ def eval_labels() -> dict[tuple, dict]:
 def _test_paths():
     """Experiment 18's functions, reading and writing the test files."""
     with mock.patch.multiple(exp, EVAL=EVAL, EVAL_KEY=TOP3, HUMAN=HUMAN, HUMAN_KEY=HUMAN_KEY, LOG=LOG,
+                             SCORES=SCORES, SELECTION=SELECTION,
                              eval_labels=eval_labels, tool_lines=tool_lines):
         yield
 
@@ -254,16 +260,31 @@ def human_check(args) -> None:
         exp.human_check(args)
 
 
+def score(args) -> None:
+    """Dev's score (2,000 course draws, seed 42, paired), on the test labels:
+    Claude primary, Gemini alongside."""
+    if not all(r["claude-uniform"] and r["gemini-uniform"] for r in eval_labels().values()):
+        raise SystemExit("every row needs its Claude and Gemini labels first (merge)")
+    with _test_paths():
+        exp.score(argparse.Namespace(rater=None))
+
+
+def human_agree(args) -> None:
+    """Dev's human-agree on the test human check ("claude-mixed" is the test Claude label)."""
+    with _test_paths():
+        exp.human_agree(args)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("run", "prep", "check", "merge", "human-check"):
+    for name in ("run", "prep", "check", "merge", "human-check", "score", "human-agree"):
         sub.add_parser(name)
     cg = sub.add_parser("check-gemini")
     cg.add_argument("file")
     a = ap.parse_args()
     {"run": run, "prep": prep, "check": check, "check-gemini": check_gemini, "merge": merge,
-     "human-check": human_check}[a.cmd](a)
+     "human-check": human_check, "score": score, "human-agree": human_agree}[a.cmd](a)
 
 
 if __name__ == "__main__":

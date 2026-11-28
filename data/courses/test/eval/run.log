@@ -9,3 +9,5 @@
 2026-11-27 09:24:47  prep: 829 pooled rows -> 9 Claude batches (3 subagents), 5 Gemini chunks; key pool.key.json
 2026-11-27 09:26:47  merge: 829 rows; claude 829, gemini 0 labels
 09:26:52  human-check: 60 rows -> /home/toja/esco-skill-linker/data/courses/test/eval/human_check.csv ({'disagreement': 30, '4B rank 1': 10, 'random': 10, 'claude-wrong': 10}; answers in human_check.answers.json: don't open before labelling)
+2026-11-28 19:19:56  merge: 829 rows; claude 829, gemini 829 labels
+19:19:57  score (claude-uniform): 8 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
