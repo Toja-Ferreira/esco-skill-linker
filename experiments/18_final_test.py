@@ -13,7 +13,7 @@ those paths pointed at the test files (`_test_paths`).
     python -m experiments.18_final_test check-gemini FILE
     python -m experiments.18_final_test merge         # labels -> test/eval/test_eval.csv
     python -m experiments.18_final_test human-check   # 60 rows (30/10/10/10), as on dev
-    python -m experiments.18_final_test score         # dev's score on the test labels -> test/eval/test_scores*.csv
+    python -m experiments.18_final_test score         # dev's score on the test labels -> results/course_lines_test_scores.csv
     python -m experiments.18_final_test human-agree   # dev's human-agree on the test human check
 """
 
@@ -43,7 +43,7 @@ EVAL = E / "test_eval.csv"
 HUMAN = E / "human_check.csv"
 HUMAN_KEY = E / "human_check.answers.json"
 LOG = E / "run.log"
-SCORES = E / "test_scores.csv"
+SCORES = exp.REPO_ROOT / "results" / "course_lines_test_scores.csv"
 # dev's score also runs its selection rule; on test it decides nothing (the systems are frozen)
 SELECTION = E / "test_selection.json"
 FROZEN = "35512d061d2e748450c2a0f3475ea258d82bfaa4"

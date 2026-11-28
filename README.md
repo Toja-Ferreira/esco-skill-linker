@@ -603,10 +603,19 @@ On 123 lines from 6 University of Aveiro courses (lenient P@3, Claude labels), t
 scores [0.726](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") against [0.585](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") for the European
 Commission's ESCO mapping tool ([+0.141](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md"), 95% CI [+0.040](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") to [+0.232](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md"); [+0.081](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") with Gemini labels).
 The CPU profile scores [0.531](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md"): above the current linker
-([0.472](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md")), below the tool. **These are development results only:** the
-same lines were used to choose the profiles, and the final test on new course pages is
-[pre-registered](docs/experiments/18_final_test_plan.md) and still to come. Details are in
-[experiment 18](docs/experiments/18_course_lines.md).
+([0.472](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md")), below the tool. Those lines were also used to choose the
+profiles. The [pre-registered](docs/experiments/18_final_test_plan.md) final test, on
+[108](results/figure_sources.md#lines.test.lines "recorded in figure_sources.md") lines from [six](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") new course pages, gives:
+
+- **`course_lines_rerank` beats the tool on new pages:** [0.552](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md")
+  against [0.469](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") ([+0.083](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md"), 95% CI
+  [+0.005](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") to [+0.163](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md");
+  [+0.040](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") with Gemini labels).
+- **`course_lines` shows no measurable gain on new pages:** [+0.025](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md")
+  over the current linker, 95% CI [−0.002](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md") to
+  [+0.071](docs/experiments/18_course_lines.md "from ../docs/experiments/18_course_lines.md").
+
+Details are in [experiment 18](docs/experiments/18_course_lines.md).
 
 ## Design notes
 

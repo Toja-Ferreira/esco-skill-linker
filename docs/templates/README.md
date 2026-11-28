@@ -603,10 +603,19 @@ On 123 lines from 6 University of Aveiro courses (lenient P@3, Claude labels), t
 scores {{lines.claude.rerank.p3:.3f}} against {{lines.claude.tool.p3:.3f}} for the European
 Commission's ESCO mapping tool ({{lines.claude.rerank_tool:+.3f}}, 95% CI {{lines.claude.rerank_tool.lo:+.3f}} to {{lines.claude.rerank_tool.hi:+.3f}}; {{lines.gemini.rerank_tool:+.3f}} with Gemini labels).
 The CPU profile scores {{lines.claude.cpu.p3:.3f}}: above the current linker
-({{lines.claude.current.p3:.3f}}), below the tool. **These are development results only:** the
-same lines were used to choose the profiles, and the final test on new course pages is
-[pre-registered](docs/experiments/18_final_test_plan.md) and still to come. Details are in
-[experiment 18](docs/experiments/18_course_lines.md).
+({{lines.claude.current.p3:.3f}}), below the tool. Those lines were also used to choose the
+profiles. The [pre-registered](docs/experiments/18_final_test_plan.md) final test, on
+{{lines.test.lines:.0f}} lines from {{lines.test.courses:w}} new course pages, gives:
+
+- **`course_lines_rerank` beats the tool on new pages:** {{lines.test.claude.rerank.p3:.3f}}
+  against {{lines.test.claude.tool.p3:.3f}} ({{lines.test.claude.rerank_tool:+.3f}}, 95% CI
+  {{lines.test.claude.rerank_tool.lo:+.3f}} to {{lines.test.claude.rerank_tool.hi:+.3f}};
+  {{lines.test.gemini.rerank_tool:+.3f}} with Gemini labels).
+- **`course_lines` shows no measurable gain on new pages:** {{lines.test.claude.cpu_current:+.3f}}
+  over the current linker, 95% CI {{lines.test.claude.cpu_current.lo:+.3f}} to
+  {{lines.test.claude.cpu_current.hi:+.3f}}.
+
+Details are in [experiment 18](docs/experiments/18_course_lines.md).
 
 ## Design notes
 

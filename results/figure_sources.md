@@ -751,6 +751,17 @@ The registry is `experiments/figures.py`.
 | <a id="lines.ms.gpu.cpu_profile"></a>`lines.ms.gpu.cpu_profile` | 75 | computed | `data/courses/eval/NIGHT_LOG.md`, 10:05 timing on all 123 lines: GPU, course_lines, ms per line (measured with names 0.2; not reproducible from results/) |
 | <a id="lines.ms.gpu.default"></a>`lines.ms.gpu.default` | 59 | computed | `data/courses/eval/NIGHT_LOG.md`, 10:05 timing on all 123 lines: GPU, default, ms per line (measured with names 0.2; not reproducible from results/) |
 | <a id="lines.s.gpu.rerank"></a>`lines.s.gpu.rerank` | 1.5 | computed | `data/courses/eval/NIGHT_LOG.md`, 10:05 timing on all 123 lines: GPU, course_lines_rerank, s per line (measured with names 0.2; not reproducible from results/) |
+| <a id="lines.test.claude.cpu_current"></a>`lines.test.claude.cpu_current` | 0.0246913580246913 | lookup | `course_lines_test_scores.csv` [variant=bm25 0.2, names 0.4, rater=claude-uniform, rule=lenient] `P@3 - current` |
+| <a id="lines.test.claude.cpu_current.hi"></a>`lines.test.claude.cpu_current.hi` | 0.071 | computed | `course_lines_test_scores.csv` [variant=bm25 0.2, names 0.4, rater=claude-uniform, rule=lenient] `P@3 - current ci`, hi |
+| <a id="lines.test.claude.cpu_current.lo"></a>`lines.test.claude.cpu_current.lo` | -0.002 | computed | `course_lines_test_scores.csv` [variant=bm25 0.2, names 0.4, rater=claude-uniform, rule=lenient] `P@3 - current ci`, lo |
+| <a id="lines.test.claude.rerank.p3"></a>`lines.test.claude.rerank.p3` | 0.5524691358024691 | lookup | `course_lines_test_scores.csv` [variant=bm25 0.1, qwen3-4b, rater=claude-uniform, rule=lenient] `P@3` |
+| <a id="lines.test.claude.rerank_tool"></a>`lines.test.claude.rerank_tool` | 0.0833333333333333 | lookup | `course_lines_test_scores.csv` [variant=bm25 0.1, qwen3-4b, rater=claude-uniform, rule=lenient] `P@3 - tool` |
+| <a id="lines.test.claude.rerank_tool.hi"></a>`lines.test.claude.rerank_tool.hi` | 0.163 | computed | `course_lines_test_scores.csv` [variant=bm25 0.1, qwen3-4b, rater=claude-uniform, rule=lenient] `P@3 - tool ci`, hi |
+| <a id="lines.test.claude.rerank_tool.lo"></a>`lines.test.claude.rerank_tool.lo` | 0.005 | computed | `course_lines_test_scores.csv` [variant=bm25 0.1, qwen3-4b, rater=claude-uniform, rule=lenient] `P@3 - tool ci`, lo |
+| <a id="lines.test.claude.tool.p3"></a>`lines.test.claude.tool.p3` | 0.4691358024691358 | lookup | `course_lines_test_scores.csv` [variant=tool, rater=claude-uniform, rule=lenient] `P@3` |
+| <a id="lines.test.courses"></a>`lines.test.courses` | 6 | computed | `course_lines_test_scores.csv`: courses in `P@3 per course` |
+| <a id="lines.test.gemini.rerank_tool"></a>`lines.test.gemini.rerank_tool` | 0.0401234567901235 | lookup | `course_lines_test_scores.csv` [variant=bm25 0.1, qwen3-4b, rater=gemini-uniform, rule=lenient] `P@3 - tool` |
+| <a id="lines.test.lines"></a>`lines.test.lines` | 108 | computed | `data/courses/test/eval/run_meta.json` `lines`: non-noise lines scored |
 | <a id="llm.dev_queries"></a>`llm.dev_queries` | 200 | constant | dev subsample size, `experiments/15_llm_rerank.py` |
 | <a id="llm.ds_minus_qwen.en.hi"></a>`llm.ds_minus_qwen.en.hi` | 0.0375032289271326 | lookup | `llm_compare.csv` [comparison=DeepSeek (API) minus Qwen3-4B (local), language=en] `hi` |
 | <a id="llm.ds_minus_qwen.en.lo"></a>`llm.ds_minus_qwen.en.lo` | 0.0249986100971076 | lookup | `llm_compare.csv` [comparison=DeepSeek (API) minus Qwen3-4B (local), language=en] `lo` |

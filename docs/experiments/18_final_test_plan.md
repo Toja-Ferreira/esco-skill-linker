@@ -129,36 +129,54 @@ worse than on dev, or the tool wins.
 
 ## 6. Records (filled in before any system runs)
 
-Dev courses' URLs and degrees. To look up on the UA site: no URL for them is recorded anywhere
-in either repository, so they could not be fetched.
+Filled in on 28 Nov 2026, after the test was scored. The decisions themselves were made and
+committed before any system ran: the pages and spares in `data/courses/test/SELECTION.md`
+(26 Nov), and the teacher-training decision in §7. Nothing below is a new choice. Where a field
+was never recorded, it says so.
+
+Dev courses' URLs and degrees. Not recorded. The dev units, like the test units, are exports of
+POF's DPUC table, not public pages (§7). They were never looked up on the UA site; instead, the
+test pages were chosen by excluding the dev areas by name (`SELECTION.md`, "Selection rule").
 
 | dev course (file in `data/courses/text/`) | URL | degree(s) |
 |---|---|---|
-| industrial electronics (`industrial-electronics.json`) | | |
-| maths and statistics (`maths-and-statistics.json`) | | |
-| molecular and cell biology labs (`molecular-cell-biology-labs.json`) | | |
-| plurilingual and intercultural education (`plurilingual-intercultural-education.json`) | | |
-| programming fundamentals (`programming-fundamentals.json`) | | |
-| tourism economics (`tourism-economics.json`, Portuguese title "Introdução à Economia do Turismo") | | |
+| industrial electronics (`industrial-electronics.json`) | not recorded (DPUC export) | not recorded |
+| maths and statistics (`maths-and-statistics.json`) | not recorded (DPUC export) | not recorded |
+| molecular and cell biology labs (`molecular-cell-biology-labs.json`) | not recorded (DPUC export) | not recorded |
+| plurilingual and intercultural education (`plurilingual-intercultural-education.json`) | not recorded (DPUC export) | not recorded |
+| programming fundamentals (`programming-fundamentals.json`) | not recorded (DPUC export) | not recorded |
+| tourism economics (`tourism-economics.json`, Portuguese title "Introdução à Economia do Turismo") | not recorded (DPUC export) | not recorded |
 
-Test pages:
+Test pages, from `data/courses/test/SELECTION.md`. Each is a DPUC export (id, `cod_uc`). Public
+pages are provenance only (§7). The department and degree come from the source named in
+SELECTION.md, or from the name where none was found.
 
 | # | URL | department | degree | page type | why picked |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
-| reserve 1 | | | | | |
-| reserve 2 | | | | | |
+| 1 | not located (DPUC id 234, `cod_uc` 18050), Fundamentos do Design | ESAN | TeSP Design de Produto (2019-20 course report) | mostly learning outcomes | first row by id in the Design slot |
+| 2 | not located (DPUC id 7742, `cod_uc` 47653), Legislação e Administração Urbanística | DCSPT (inferred) | not recorded | mostly topic list | first row by id in the Law slot |
+| 3 | https://www.ua.pt/en/uc/6254 (DPUC id 4026, `cod_uc` 41977), Química de Materiais Agro-Florestais | DQ | Engenharia Química (course reports) | mostly learning outcomes | first row by id in the Chemistry slot |
+| 4 | https://www.ua.pt/en/uc/15837 (shows code 42464; DPUC id 2594, `cod_uc` 41274), Metodologias de Avaliação em Fisioterapia | ESSUA | Licenciatura em Fisioterapia | mostly topic list | Health slot, the next row after *Linguística Clínica* was swapped out on review (too close to language education) |
+| 5 | not located (DPUC id 4146, `cod_uc` 42026), História da Arquitetura, das Estruturas e Técnicas Construtivas | DECivil (inferred) | not recorded | mostly learning outcomes | first row by id in the History slot |
+| 6 | https://www.ua.pt/en/uc/14487 (DPUC id 3424, `cod_uc` 41680), Energia nos Edifícios | DEM | Mestrado em Engenharia Mecânica | mostly topic list | first row by id in the Civil engineering slot; the closest neighbour to dev (energy), kept as a different area (buildings) |
+| reserve 1 | not located (DPUC id 3557, `cod_uc` 41732), Gestão de Competências Pessoais e Interpessoais para as Empresas e Organizações | DEGEIT (inferred) | not recorded | mostly learning outcomes | first row by id in the Management slot |
+| reserve 2 | https://www.ua.pt/en/uc/5603 (DPUC id 11096, `cod_uc` 40131), Psicologia Relacional | ESSUA | Enfermagem and Fisioterapia plans | mostly topic list | Psychology slot, the next row after *Psicologia da Educação II* was swapped out on review (teacher-education-adjacent) |
+
+The reserves were not used: the 6 main units gave 108 non-noise lines, above the 90-line rule
+(`data/courses/test/esco-tool/LOG.md`, 27 Nov).
 
 Teacher-training decisions (from each page, before labelling):
 
 | course | trains teachers? | reason |
 |---|---|---|
-| | | |
+| Fundamentos do Design | no | one decision for the whole set, from the course names, before any system ran (§7) |
+| Legislação e Administração Urbanística | no | as above |
+| Química de Materiais Agro-Florestais | no | as above |
+| Metodologias de Avaliação em Fisioterapia | no | as above |
+| História da Arquitetura, das Estruturas e Técnicas Construtivas | no | as above |
+| Energia nos Edifícios | no | as above |
+
+Both raters' prompts carried "Course decision: None of these courses trains teachers."
 
 Frozen commit: `35512d061d2e748450c2a0f3475ea258d82bfaa4`
 

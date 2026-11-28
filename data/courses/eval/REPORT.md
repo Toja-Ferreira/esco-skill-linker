@@ -3,7 +3,159 @@
 Branch `course-lines` (local commits only, nothing pushed). The primary numbers rest on LLM
 labels from Claude, the same model family that wrote this code. The Gemini relabelling and your
 60-row human check are now in (see "Rater conditions" and the side-by-side headline). The final
-test on new course pages is still to come.
+test on new course pages is done: see "Final test" right below.
+
+## Final test (new course pages)
+
+The [pre-registered plan](../../../docs/experiments/18_final_test_plan.md) was run once, on 27–28 Nov 2026, and nothing was tuned on the
+test pages.
+- **Systems:** the four systems frozen at commit `35512d0`.
+- **Pages:** six new University of Aveiro course units from at least five departments or schools,
+  none from a dev area. They give 108 lines the EC tool keeps (`data/courses/test/SELECTION.md`,
+  `data/courses/test/esco-tool/LOG.md`).
+- **Labels:** every one of the 829 pooled (line, skill) rows has a label from fresh blind Claude
+  subagents (primary) and from Gemini web (secondary). You also labelled a 60-row human check, drawn
+  as on dev.
+- **Metric:** lenient P@3 with skill groups excluded, intervals from 2,000 paired draws over the
+  courses (seed 42).
+
+Sources:
+- `results/course_lines_test_scores.csv`, written by `python -m experiments.18_final_test score`
+  with dev's scoring code;
+- `data/courses/test/eval/human_agree.out`;
+- `data/courses/test/eval/gemini_web/out/LOG.md`.
+
+### The three pre-registered claims
+
+The plan's rule: a claim holds if the difference is positive with a 95% CI that excludes zero under
+Claude's labels, **and** positive (point estimate) under Gemini's. Otherwise it is not supported.
+"Loses to" needs the mirror: negative with a CI that excludes zero under Claude, and negative under
+Gemini.
+
+| claim | Claude [95% CI] | Gemini | verdict |
+|---|---|---|---|
+| the 4B profile beats the tool | +0.083 [+0.005, +0.163] | +0.040 | **holds** |
+| the CPU profile beats the current linker | +0.025 [−0.002, +0.071] | +0.059 | **not supported:** Claude's CI includes zero |
+| the CPU profile beats the tool | −0.065 [−0.147, +0.021] | −0.040 | **not supported.** "Loses to" is not supported either: Claude's CI includes zero. |
+
+**On new pages, `course_lines_rerank` beats the EC tool, and `course_lines` shows no measurable gain
+over the current linker.**
+
+### Every system, both raters
+
+Lenient P@3, skill groups excluded. "Courses won" counts the courses where the system's P@3 is
+higher, out of six.
+
+| | P@3 Claude | P@3 Gemini | P@1 Claude / Gemini | − current, Claude | − current, Gemini | − tool, Claude | − tool, Gemini | courses won against current / tool, Claude | the same, Gemini |
+|---|---:|---:|---|---|---|---|---|---|---|
+| current (default) | 0.380 | 0.469 | 0.509 / 0.565 |  |  | −0.090 [−0.193, −0.013] | −0.099 [−0.207, −0.014] | – / 2 | – / 1 |
+| tool | 0.469 | 0.568 | 0.565 / 0.602 | +0.090 [+0.013, +0.193] | +0.099 [+0.014, +0.207] |  |  | 3 / – | 4 / – |
+| `course_lines` (BM25 0.2, names 0.4) | 0.404 | 0.528 | 0.537 / 0.602 | +0.025 [−0.002, +0.071] | +0.059 [−0.010, +0.154] | −0.065 [−0.147, +0.021] | −0.040 [−0.104, +0.044] | 5 / 2 | 5 / 2 |
+| `course_lines_rerank` (BM25 0.1, Qwen3-4B) | 0.552 | 0.608 | 0.657 / 0.648 | +0.173 [+0.120, +0.279] | +0.139 [+0.067, +0.268] | +0.083 [+0.005, +0.163] | +0.040 [−0.033, +0.107] | 6 / 5 | 6 / 4 |
+
+**By course** (lenient P@3, Claude / Gemini; `P@3 per course` in the score file):
+
+| | Fundamentos do Design | Legislação e Administração Urbanística | Química de Materiais Agro-Florestais | Metodologias de Avaliação em Fisioterapia | História da Arquitetura | Energia nos Edifícios |
+|---|---|---|---|---|---|---|
+| current | 0.37 / 0.59 | 0.33 / 0.35 | 0.43 / 0.50 | 0.42 / 0.45 | 0.27 / 0.36 | 0.38 / 0.54 |
+| tool | 0.33 / 0.63 | 0.60 / 0.62 | 0.41 / 0.50 | 0.52 / 0.56 | 0.58 / 0.67 | 0.38 / 0.52 |
+| `course_lines` | 0.48 / 0.78 | 0.38 / 0.50 | 0.45 / 0.64 | 0.44 / 0.48 | 0.36 / 0.48 | 0.36 / 0.47 |
+| `course_lines_rerank` | 0.48 / 0.74 | 0.52 / 0.62 | 0.59 / 0.59 | 0.54 / 0.48 | 0.79 / 0.79 | 0.49 / 0.62 |
+
+- **The 4B profile beats the tool on five of six courses under Claude and four under Gemini.**
+  - Under Claude, Legislação goes to the tool: 0.52 against 0.60.
+  - Under Gemini, Legislação is a tie at 0.62, and Fisioterapia goes to the tool: 0.48 against 0.56.
+- **The 4B profile beats the current linker on all six courses under both raters.**
+- **The CPU profile beats the current linker on five of six courses under each rater, but by
+  little.** Under Claude, its largest gain is Fundamentos do Design: 0.48 against 0.37. It loses
+  Energia nos Edifícios: 0.36 against 0.38.
+
+### Human check
+
+60 rows, labelled by you, blind (`data/courses/test/eval/human_check.csv`). They were drawn as on
+dev, from the test Claude labels:
+- 30 rows where the 4B profile and the tool disagree;
+- 10 of the 4B profile's rank-1 items that the current linker lacks;
+- 10 one-sided items Claude labelled wrong;
+- 10 random rows.
+
+On test there is one Claude condition, so `claude-mixed` in `human_agree.out` is the same column as
+`claude-uniform`.
+
+| you against | all 60, three verdicts: agreement / kappa | all 60, lenient: agreement / kappa | lenient agreement: disagreement rows | 4B rank 1 | Claude-wrong | random |
+|---|---|---|---|---|---|---|
+| `claude-uniform` (primary) | 0.58 / 0.36 | 0.80 / 0.49 | 1.00 | 0.70 | 0.50 | 0.60 |
+| `gemini-uniform` | 0.58 / 0.35 | 0.82 / 0.52 | 0.93 | 0.70 | 0.60 | 0.80 |
+
+On the 30 disagreement rows, every verdict from you and from Claude was right or borderline. So
+lenient agreement is complete there, and kappa is undefined.
+
+**Corrected 4B-vs-tool gap** (lenient P@3, as on dev). The gap counts only items one system has and
+the other doesn't. Your verdicts on the sampled one-sided rows rescale Claude's:
+
+| | gap |
+|---|---:|
+| with `claude-uniform` labels | +0.083 |
+| Claude's right/borderline one-sided items, scaled by how often you confirm them | +0.083 |
+| ... plus Claude's wrong one-sided items you would call right/borderline | +0.124 |
+
+You confirmed Claude's right/borderline items at 1.00 for the 4B profile (n=18) and 1.00 for the
+tool (n=12). You called Claude's "wrong" items right or borderline at 0.60 (n=5) and 0.40 (n=5). As
+on dev, these corrections are coarse and carry no interval. The last row rests on 5 rows per side.
+They say the human check doesn't shrink the gap; they don't measure it.
+
+### Secondary results (reported, deciding nothing)
+
+- **Skill groups on:** each system's own groups run; for the tool, its groups as shown.
+  - The 4B profile against the tool: +0.116 [+0.048, +0.194] under Claude, +0.062 [−0.022, +0.146]
+    under Gemini.
+  - The CPU profile against the current linker: +0.028 [+0.005, +0.071] under Claude, +0.062
+    [−0.002, +0.154] under Gemini.
+- **Strict P@3** (only "right" counts):
+  - The 4B profile scores 0.235 under Claude and 0.160 under Gemini. The tool scores 0.191 and
+    0.182.
+  - The 4B profile against the tool: +0.043 [+0.005, +0.117] under Claude, and **−0.022 [−0.095,
+    +0.084] under Gemini, a negative point estimate.**
+- **Gemini's own interval on the 4B profile against the tool includes zero:** +0.040 [−0.033,
+  +0.107]. The plan asks Gemini for a positive point estimate only, which holds. The interval is
+  reported here, not used.
+- **The tool against the current linker:** +0.090 [+0.013, +0.193] under Claude, +0.099 [+0.014,
+  +0.207] under Gemini.
+
+### Dev against test
+
+| lenient P@3 | dev | test |
+|---|---|---|
+| 4B profile − tool, Claude | +0.141 [+0.040, +0.232] | +0.083 [+0.005, +0.163] |
+| 4B profile − tool, Gemini | +0.081 [+0.027, +0.120] | +0.040 [−0.033, +0.107] |
+| CPU profile − current, Claude | +0.060 [+0.017, +0.098] | +0.025 [−0.002, +0.071] |
+| CPU profile − tool, Claude | −0.054 [−0.141, +0.015] | −0.065 [−0.147, +0.021] |
+| 4B profile, Claude | 0.726 | 0.552 |
+| tool, Claude | 0.585 | 0.469 |
+| current, Claude | 0.472 | 0.380 |
+
+**The 4B-vs-tool gap shrinks from +0.141 on dev to +0.083 on test** (−0.058). That is the expected
+cost of choosing on dev, and the gap stays positive. The CPU profile's dev gain over the current
+linker (+0.060) does not carry over. Every system scores lower on the test pages than on dev, the
+tool included.
+
+### Limitations of the final test
+
+- **6 courses on each side.** Dev and test each have six courses, from one university, in English.
+  The intervals resample six courses, so they are rough. The 4B claim's lower bound, +0.005, only
+  just clears zero.
+- **LLM raters are primary.** Claude, the primary rater, is the same model family that wrote this
+  code, and an LLM reranker may favour what LLM raters like. Gemini and the 60-row human check agree
+  on the direction of the 4B claim, but the human check is small. Your lenient agreement with Claude
+  is 0.80 (kappa 0.49).
+- **Gemini is "Auto".** The Gemini web run used "Auto", the setting on dev, so it is not one known
+  model (`data/courses/test/eval/gemini_web/out/MODEL.txt`).
+- **The EC tool's version differs.** The tool was v1.3.1 on test and v1.3.0 on dev. On the dev texts
+  rerun on v1.3.1, 102 of 102 compared lines had the same top 3. Tourism economics timed out on
+  v1.3.1, so it isn't among them.
+- **The 4B profile is slow and needs a GPU.** In the frozen test run it took 1.60 s per line on the
+  GPU, against 0.075 s for the current linker and 0.088 s for `course_lines`. Qwen3-Reranker-4B
+  takes 7.58 GiB of GPU memory. It runs on a CPU only when asked, and is very slow there.
 
 ## Update 26 Nov: one labelling condition for every row
 
@@ -497,7 +649,5 @@ python -m src.linker --lang en --profile course_lines "Learn the fundamental con
    `merge-gemini`, then `rescore`, which starts with a drift check against the original 608
    Gemini labels.
 3. **Then** run `human-agree`.
-4. **Final test.** Run new public course pages through the EC tool (needs your Chrome), save
-   them in the `data/courses/esco-tool` format, and score the two profiles once. No tuning on
-   them.
+4. **Final test.** Done (27–28 Nov 2026), as pre-registered: see "Final test" at the top.
 5. **Nothing goes into esco-course-agent before its teacher study.**
