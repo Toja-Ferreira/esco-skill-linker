@@ -1,0 +1,44 @@
+60 of 60 rows labelled
+The 60 rows were sampled with the old labels (claude-mixed); categories keep that meaning.
+
+you vs claude-uniform (primary)
+  disagreement  n=30  three verdicts: agreement 0.83, kappa 0.72  |  lenient: agreement 0.90, kappa 0.52
+  4B rank 1     n=10  three verdicts: agreement 0.70, kappa 0.42  |  lenient: agreement 0.80, kappa 0.37
+  claude-wrong  n=10  three verdicts: agreement 0.80, kappa 0.41  |  lenient: agreement 0.80, kappa 0.41
+  random        n=10  three verdicts: agreement 0.60, kappa 0.44  |  lenient: agreement 0.80, kappa 0.60
+  all           n=60  three verdicts: agreement 0.77, kappa 0.65  |  lenient: agreement 0.85, kappa 0.64
+
+you vs gemini-uniform (secondary)
+  disagreement  no rows with both labels
+  4B rank 1     no rows with both labels
+  claude-wrong  no rows with both labels
+  random        no rows with both labels
+  all           no rows with both labels
+
+you vs claude-mixed (secondary)
+  disagreement  n=30  three verdicts: agreement 0.83, kappa 0.70  |  lenient: agreement 0.90, kappa 0.00
+  4B rank 1     n=10  three verdicts: agreement 0.70, kappa 0.46  |  lenient: agreement 0.80, kappa 0.55
+  claude-wrong  n=10  three verdicts: agreement 0.70, kappa 0.00  |  lenient: agreement 0.70, kappa 0.00
+  random        n=10  three verdicts: agreement 0.70, kappa 0.57  |  lenient: agreement 0.80, kappa 0.60
+  all           n=60  three verdicts: agreement 0.77, kappa 0.65  |  lenient: agreement 0.83, kappa 0.59
+
+4B profile vs tool, lenient P@3 (groups excluded)
+  Note: the 60 rows were sampled with the old labels (claude-mixed); the categories keep that
+  meaning. Your rates use the sampled one-sided rows, split by each column's own verdict.
+
+  primary: claude-uniform
+  one-sided items claude-uniform calls right/borderline: 4B 169, tool 117; wrong: 4B 88, tool 140
+  claude-uniform right/borderline, you confirm: 4B 1.00 (n=16), tool 0.91 (n=11)
+  claude-uniform wrong, you call right/borderline: 4B 0.43 (n=7), tool 0.17 (n=6)
+  gap with claude-uniform labels                      +0.141
+  its good one-sided items scaled by your rates       +0.170
+  ... plus its wrong ones you would call good         +0.209
+
+  secondary: claude-mixed (the old labels the sample was drawn with)
+  one-sided items claude-mixed calls right/borderline: 4B 164, tool 122; wrong: 4B 93, tool 135
+  claude-mixed right/borderline, you confirm: 4B 0.94 (n=18), tool 0.83 (n=12)
+  claude-mixed wrong, you call right/borderline: 4B 0.40 (n=5), tool 0.20 (n=5)
+  gap with claude-mixed labels                        +0.114
+  its good one-sided items scaled by your rates       +0.144
+  ... plus its wrong ones you would call good         +0.172
+  (items shared by both systems cancel out of the gap)

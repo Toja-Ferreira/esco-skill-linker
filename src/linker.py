@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import time
 import unicodedata
@@ -34,6 +35,7 @@ from src.retrieval.bm25 import (BM25Index, build_documents, get_stemmer,
 from src.retrieval.dense import MODELS, DenseIndex
 from src.retrieval.fusion import weighted_score_fusion
 from src.retrieval.llm_rerank import LLMS, apply_ranking, build_llm_reranker
+from src.retrieval.rerank import rerank_at_depth
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = REPO_ROOT / "data" / "processed"
@@ -48,7 +50,21 @@ RERANK_DEPTH = 20    # dev-selected in experiment 15 for both models
 RERANK_TOP_K = 10
 CANDIDATE_WORDS = 40
 
-# ESCO's own names for its two concept types, in the query language.
+# Configurations selected for single course lines in experiment 18, on 123
+# dev lines of 6 courses with LLM labels: provisional, and English only.
+# Off unless asked for; each is a set of SkillLinker keyword options.
+PROFILES = {
+    # Best without a reranker (runs on a CPU) that does not lose on the
+    # occupation benchmark: less BM25, plus a run scoring each skill by its
+    # best-matching single label. The fixed CPU selection rule picks it under
+    # both the Claude and the Gemini uniform labels (experiment 18; it was
+    # names 0.2 before those labels).
+    "course_lines": {"bm25_weight": 0.2, "name_weight": 0.4},
+    # Best overall: Qwen3-Reranker-4B over the fused top 50 (GPU).
+    "course_lines_rerank": {"bm25_weight": 0.1, "cross_rerank": "qwen3-4b",
+                            "cross_depth": 50},
+}
+
 # ESCO's two concept types, used as section headings, query language first.
 TYPE_HEADING = {"pt": {"skill": "Competências", "knowledge": "Conhecimentos"},
                 "en": {"skill": "Skills", "knowledge": "Knowledge"}}
@@ -87,6 +103,21 @@ def clean(text: str) -> str:
     return unicodedata.normalize("NFC", text.replace("\ufffd", "")).strip()
 
 
+# A course line's enumerator ("1.4.", "C5.", "01.", "6 -", "a)", bullets) and
+# cross-references to other outcomes ("(O2, O3, O4)") carry no topic and can
+# match ESCO tokens in another sense ("O2" -> oxygen).
+_LEAD = re.compile(r"^\s*(?:[•·▪◦\-–—*]+\s*|[A-Za-z]?\d+(?:\.\d+)+\.?\s+"
+                   r"|[A-Za-z]?\d+\s*[.)\-–:]\s*|[a-zA-Z][.)]\s+)+")
+_XREF = re.compile(r"\(\s*[A-Z]{1,2}\d+(?:\s*[,;/]\s*[A-Z]{0,2}\d+)*\s*\)")
+
+
+def clean_line(text: str) -> str:
+    """Strip a course line's numbering, bullet and outcome cross-references."""
+    out = _XREF.sub(" ", _LEAD.sub("", text))
+    out = re.sub(r"\s+([.,;])", r"\1", re.sub(r"\s+", " ", out)).strip(" ;:,")
+    return out or text
+
+
 def truncate(text: str, words: int = CANDIDATE_WORDS) -> str:
     parts = text.split()
     return " ".join(parts[:words]) + ("..." if len(parts) > words else "")
@@ -94,7 +125,34 @@ def truncate(text: str, words: int = CANDIDATE_WORDS) -> str:
 
 class SkillLinker:
     def __init__(self, lang: str, rerank: str | None = None,
-                 device: str | None = None):
+                 device: str | None = None, *, lines: bool = False,
+                 bm25_weight: float | None = None, name_weight: float = 0.0,
+                 skill_groups: bool = False, cross_rerank: str | None = None,
+                 cross_depth: int = 50, profile: str | None = None):
+        """The keyword options are the course-line experiment (18). Left at
+        their defaults the linker is exactly the selected configuration.
+
+        lines         strip numbering, bullets and cross-references first
+        bm25_weight   BM25's fusion weight instead of the dev-selected one
+        name_weight   weight of a run scoring each skill by its best-matching
+                      label (preferred, alt, hidden), each embedded alone;
+                      the document run gets 1 - bm25_weight - name_weight
+        skill_groups  also rank ESCO's skill groups (skillGroups_<lang>.csv)
+        cross_rerank  a cross-encoder from RERANKERS over the top cross_depth
+        profile       a name from PROFILES: its options replace the ones above
+        """
+        if profile is not None:
+            if profile not in PROFILES:
+                raise ValueError(f"unknown profile '{profile}'; expected one of {list(PROFILES)}")
+            if lang != "en":
+                raise ValueError("the course-line profiles were selected on English only")
+            opts = {"lines": False, "bm25_weight": None, "name_weight": 0.0,
+                    "skill_groups": False, "cross_rerank": None, "cross_depth": 50,
+                    **PROFILES[profile]}
+            lines, bm25_weight, name_weight = opts["lines"], opts["bm25_weight"], opts["name_weight"]
+            skill_groups, cross_rerank = opts["skill_groups"], opts["cross_rerank"]
+            cross_depth = opts["cross_depth"]
+        self.profile = profile
         if lang not in ("pt", "en"):
             raise ValueError("lang must be 'pt' or 'en'")
         self.lang = lang
@@ -125,11 +183,64 @@ class SkillLinker:
 
         docs = build_documents(list(self.uris), preferred, alt, description,
                                VARIANT)
-        self.bm25 = BM25Index(list(self.uris), docs, get_stemmer(lang),
-                              get_stopwords(lang))
         self.dense = DenseIndex(MODELS[DENSE], device=device).build(
             list(self.uris), docs, lang, VARIANT)
-        self.weight = fusion_weight(lang)
+        self.description = description
+        if skill_groups:
+            g = pd.read_csv(REPO_ROOT / "data" / "raw" / lang
+                            / f"skillGroups_{lang}.csv")
+            g = g.sort_values("conceptUri")
+            g_uris = g["conceptUri"].tolist()
+            g_alt = {u: str(a).split("\n") for u, a in
+                     zip(g_uris, g["altLabels"]) if isinstance(a, str)}
+            g_pref = dict(zip(g_uris, g["preferredLabel"]))
+            g_desc = {u: d for u, d in zip(g_uris, g["description"])
+                      if isinstance(d, str)}
+            g_docs = build_documents(g_uris, g_pref, g_alt, g_desc, VARIANT)
+            g_index = DenseIndex(MODELS[DENSE], model=self.dense.model,
+                                 device=device).build(g_uris, g_docs, lang,
+                                                      "skill_groups")
+            self.uris = np.concatenate([self.uris, np.asarray(g_uris)])
+            self.dense.uris = self.uris
+            self.dense.embeddings = np.vstack([self.dense.embeddings,
+                                               g_index.embeddings])
+            docs = docs + g_docs
+            self.label.update(g_pref)
+            self.description.update(g_desc)
+            self.skill_type.update({u: "skill group" for u in g_uris})
+            self.candidate.update({u: truncate(f"{g_pref[u]}. {g_desc[u]}"
+                                               if u in g_desc else g_pref[u])
+                                   for u in g_uris})
+        self.bm25 = BM25Index(list(self.uris), docs, get_stemmer(lang),
+                              get_stopwords(lang))
+        self.weight = fusion_weight(lang) if bm25_weight is None else bm25_weight
+        self.lines = lines
+
+        self.name_weight = name_weight
+        if name_weight:
+            if self.weight + name_weight > 1.0 + 1e-9:
+                raise ValueError("bm25_weight + name_weight must not exceed 1")
+            n = labels[(labels["language"] == lang)
+                       & labels["conceptUri"].isin(set(skills["conceptUri"]))]
+            n = n.sort_values(["conceptUri", "labelType", "label"])
+            self.names = DenseIndex(MODELS[DENSE], model=self.dense.model,
+                                    device=device).build(
+                n["conceptUri"].tolist(), n["label"].tolist(), lang, "names")
+            pos = {u: i for i, u in enumerate(self.uris)}
+            self.name_owner = np.array([pos[u] for u in n["conceptUri"]])
+
+        self.cross = None
+        self.cross_depth = cross_depth
+        if cross_rerank:
+            from src.retrieval.rerank import (RERANKERS, build_reranker,
+                                              resolve_device)
+            self.cross = build_reranker(RERANKERS[cross_rerank],
+                                        device=resolve_device(device),
+                                        progress=False)
+            # Experiment 14's reranker text: label and full description.
+            self.cross_text = {u: f"{self.label[u]}. {self.description[u]}"
+                               if self.description.get(u) else self.label[u]
+                               for u in self.uris}
 
         self.reranker = None
         if rerank:
@@ -166,15 +277,34 @@ class SkillLinker:
                                RUN_DEPTH)} if tokens else {})
         qvec = self.dense.encode_queries([text])[0]
         dense = {"q": top_n(self.dense.scores_for(qvec), self.uris, RUN_DEPTH)}
-        return weighted_score_fusion([lexical, dense],
-                                     [self.weight, 1.0 - self.weight])["q"]
+        if not self.name_weight:
+            return weighted_score_fusion([lexical, dense],
+                                         [self.weight, 1.0 - self.weight])["q"]
+        best = np.full(len(self.uris), -np.inf)
+        np.maximum.at(best, self.name_owner, self.names.scores_for(qvec))
+        names = {"q": top_n(best, self.uris, RUN_DEPTH)}
+        return weighted_score_fusion(
+            [lexical, dense, names],
+            [self.weight, 1.0 - self.weight - self.name_weight,
+             self.name_weight])["q"]
 
     def link(self, text: str, k: int = 10) -> tuple[list[str], dict]:
         text = clean(text)
+        if self.lines:
+            text = clean_line(text)
         info: dict = {}
         t0 = time.perf_counter()
         ranked = [u for u, _ in self.first_stage(text)]
         info["retrieval_s"] = time.perf_counter() - t0
+
+        if self.cross is not None:
+            cands = ranked[:self.cross_depth]
+            t0 = time.perf_counter()
+            scores = self.cross.score_pairs([(text, self.cross_text[c])
+                                             for c in cands])
+            info["cross_s"] = time.perf_counter() - t0
+            ranked = rerank_at_depth(ranked, dict(zip(cands, scores)),
+                                     self.cross_depth)
 
         if self.reranker is not None:
             cands = ranked[:RERANK_DEPTH]
@@ -219,6 +349,9 @@ def main() -> None:
                     help="language of the learning outcome")
     ap.add_argument("--rerank", choices=list(LLMS), default=None,
                     help="rerank the top 20 with an LLM")
+    ap.add_argument("--profile", choices=list(PROFILES), default=None,
+                    help="a configuration selected for single course lines "
+                         "(experiment 18; English only)")
     ap.add_argument("-k", type=int, default=10, help="how many skills to show")
     ap.add_argument("--device", default=None)
     args = ap.parse_args()
@@ -226,7 +359,7 @@ def main() -> None:
     t0 = time.perf_counter()
     print(f"loading {args.lang} indexes"
           + (f" and {args.rerank}" if args.rerank else "") + "...")
-    linker = SkillLinker(args.lang, args.rerank, args.device)
+    linker = SkillLinker(args.lang, args.rerank, args.device, profile=args.profile)
     print(f"ready in {time.perf_counter() - t0:.1f} s "
           f"(BM25 weight {linker.weight:.1f})")
 

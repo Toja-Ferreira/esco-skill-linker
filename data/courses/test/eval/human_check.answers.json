@@ -1,0 +1,422 @@
+{
+ "h00": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 14,
+  "skill_id": "http://data.europa.eu/esco/skill/4ac715f8-7c4e-4e78-a96d-2398b8bdc49d",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h01": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h02": {
+  "course": "energia-nos-edificios",
+  "line": 20,
+  "skill_id": "http://data.europa.eu/esco/skill/829d1376-41bf-4c41-9bc3-62dce647677c",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h03": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 24,
+  "skill_id": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h04": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/2b22f3b1-5de4-43f9-b6d1-b20f65871268",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h05": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 27,
+  "skill_id": "http://data.europa.eu/esco/skill/8f394713-08f9-4c2d-bb91-f5cbed29ba62",
+  "category": "random",
+  "side": ""
+ },
+ "h06": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 22,
+  "skill_id": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h07": {
+  "course": "fundamentos-do-design",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h08": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h09": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 18,
+  "skill_id": "http://data.europa.eu/esco/skill/b9127c16-955c-4aa3-9786-2c784ae378f9",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h10": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 11,
+  "skill_id": "http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h11": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/1b9899a4-5b50-44b0-a21a-e2f86c51ac5a",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h12": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 3,
+  "skill_id": "http://data.europa.eu/esco/skill/379ec127-c158-4ce3-90dc-9996678bf05c",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h13": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/d51ca82a-1a70-449d-91b3-9465f7ba905c",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h14": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/b3a4924a-f793-485c-8dc1-54e12198d95d",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h15": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/cc9b4fbb-65f1-4c92-9229-1392d03b6e20",
+  "category": "claude-wrong",
+  "side": "4B"
+ },
+ "h16": {
+  "course": "energia-nos-edificios",
+  "line": 16,
+  "skill_id": "http://data.europa.eu/esco/skill/7f4d1dee-bc5a-495a-926b-17b383b8d8fd",
+  "category": "random",
+  "side": ""
+ },
+ "h17": {
+  "course": "energia-nos-edificios",
+  "line": 9,
+  "skill_id": "http://data.europa.eu/esco/skill/5d3798b0-d3a3-45ef-9df2-8b8756d4d79c",
+  "category": "random",
+  "side": ""
+ },
+ "h18": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/608a5d9d-0007-4797-bd51-361e3aa51a48",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h19": {
+  "course": "energia-nos-edificios",
+  "line": 2,
+  "skill_id": "http://data.europa.eu/esco/skill/4cc2ede9-6ad7-44fa-9709-3ec4d3116e48",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h20": {
+  "course": "fundamentos-do-design",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/77931759-69af-4637-8b26-c8376f9240e2",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h21": {
+  "course": "energia-nos-edificios",
+  "line": 20,
+  "skill_id": "http://data.europa.eu/esco/skill/e9e57db9-a6ef-4e44-a33c-a022d7c4a17f",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h22": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/10ff3d22-1f29-48bc-98e4-63fc61c78034",
+  "category": "random",
+  "side": ""
+ },
+ "h23": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/9fa06999-9ba9-4d74-9b15-edfc788b55f7",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h24": {
+  "course": "fundamentos-do-design",
+  "line": 2,
+  "skill_id": "http://data.europa.eu/esco/skill/8bbf9c69-ba9d-4e6d-a50a-ba4f666e0d25",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h25": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/24603607-640c-41a9-93a1-d2420399d55c",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h26": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 0,
+  "skill_id": "http://data.europa.eu/esco/skill/db9463b7-5c24-46d2-8419-002e03bae1dc",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h27": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/43438fd0-3af5-48f9-8984-495dfc447b0f",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h28": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h29": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/6c6f0d6e-1f31-4413-b2ee-dabe135b29a7",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h30": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h31": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 10,
+  "skill_id": "http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+  "category": "claude-wrong",
+  "side": "4B"
+ },
+ "h32": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 15,
+  "skill_id": "http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h33": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/37f621a7-8346-472a-b6fd-a226751a27d8",
+  "category": "random",
+  "side": ""
+ },
+ "h34": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 11,
+  "skill_id": "http://data.europa.eu/esco/skill/f1e1a05d-49a6-492f-ae99-88533ef26d13",
+  "category": "claude-wrong",
+  "side": "4B"
+ },
+ "h35": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 6,
+  "skill_id": "http://data.europa.eu/esco/skill/c9026b8f-7c5c-44b4-9e59-ae1e72fb29c0",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h36": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/6e8f6e7d-0194-4adf-a2d1-5ec95dfe6035",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h37": {
+  "course": "energia-nos-edificios",
+  "line": 0,
+  "skill_id": "http://data.europa.eu/esco/skill/cc0a45a7-4883-4122-af11-7ca6c45a37c2",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h38": {
+  "course": "fundamentos-do-design",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/d56e2c2f-3e01-4b76-a7bb-ecb6d430172f",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h39": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/34406889-f522-47a7-b60d-8545b36d73bb",
+  "category": "random",
+  "side": ""
+ },
+ "h40": {
+  "course": "fundamentos-do-design",
+  "line": 2,
+  "skill_id": "http://data.europa.eu/esco/skill/6c6f0d6e-1f31-4413-b2ee-dabe135b29a7",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h41": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h42": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/01d269d9-b058-4d6c-82a0-3779af9a124b",
+  "category": "random",
+  "side": ""
+ },
+ "h43": {
+  "course": "energia-nos-edificios",
+  "line": 24,
+  "skill_id": "http://data.europa.eu/esco/skill/44d5340c-45df-4478-9e55-2363342a7324",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h44": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 8,
+  "skill_id": "http://data.europa.eu/esco/skill/cde9911c-f92e-4de1-811f-336e177ac4ce",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h45": {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "line": 9,
+  "skill_id": "http://data.europa.eu/esco/skill/f2c49982-7fe7-444e-9df7-dff5f8fd8113",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h46": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/d39022ab-d102-4720-b689-540d6f056b17",
+  "category": "random",
+  "side": ""
+ },
+ "h47": {
+  "course": "quimica-de-materiais-agro-florestais",
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/dc2a04ca-61b6-4e37-a8b1-ff9f6f208c49",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h48": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 6,
+  "skill_id": "http://data.europa.eu/esco/skill/cc5c0498-ddbb-4f21-9cdc-1eb06efce075",
+  "category": "claude-wrong",
+  "side": "4B"
+ },
+ "h49": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h50": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 6,
+  "skill_id": "http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h51": {
+  "course": "fundamentos-do-design",
+  "line": 2,
+  "skill_id": "http://data.europa.eu/esco/skill/7fa93d7f-8ff9-4878-9ad0-1968d75476aa",
+  "category": "claude-wrong",
+  "side": "4B"
+ },
+ "h52": {
+  "course": "fundamentos-do-design",
+  "line": 7,
+  "skill_id": "http://data.europa.eu/esco/skill/ac802765-4098-4466-ac1e-4791f192c667",
+  "category": "disagreement",
+  "side": "4B"
+ },
+ "h53": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 4,
+  "skill_id": "http://data.europa.eu/esco/skill/f509c7cb-ec40-49b8-a2eb-c3bc35934bbc",
+  "category": "claude-wrong",
+  "side": "tool"
+ },
+ "h54": {
+  "course": "legislacao-e-administracao-urbanistica",
+  "line": 12,
+  "skill_id": "http://data.europa.eu/esco/skill/4c598891-db23-4b7c-9b39-233ba8eaf848",
+  "category": "random",
+  "side": ""
+ },
+ "h55": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 5,
+  "skill_id": "http://data.europa.eu/esco/skill/245dc946-2c07-419f-a387-6a215305f8c1",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h56": {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "line": 1,
+  "skill_id": "http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519",
+  "category": "random",
+  "side": ""
+ },
+ "h57": {
+  "course": "fundamentos-do-design",
+  "line": 6,
+  "skill_id": "http://data.europa.eu/esco/skill/fd4386c5-96f0-4c6e-970c-c08729ae0cc6",
+  "category": "disagreement",
+  "side": "tool"
+ },
+ "h58": {
+  "course": "energia-nos-edificios",
+  "line": 13,
+  "skill_id": "http://data.europa.eu/esco/skill/dfff95c6-9758-4c04-a228-7eaa88dec6cd",
+  "category": "4B rank 1",
+  "side": "4B"
+ },
+ "h59": {
+  "course": "energia-nos-edificios",
+  "line": 23,
+  "skill_id": "http://data.europa.eu/esco/skill/c214d86e-fbb8-45c0-87d4-f2cefc954057",
+  "category": "4B rank 1",
+  "side": "4B"
+ }
+}

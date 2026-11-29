@@ -1,0 +1,162 @@
+01:36:33  pool start
+01:37:01  pass groups=False: 48 first-stage variants x 123 lines
+01:37:34    4/48 variants, 32 s
+01:38:07    8/48 variants, 62 s
+01:38:38    12/48 variants, 91 s
+01:39:10    16/48 variants, 121 s
+01:39:43    20/48 variants, 152 s
+01:40:19    24/48 variants, 185 s
+01:40:53    28/48 variants, 217 s
+01:41:24    32/48 variants, 247 s
+01:41:56    36/48 variants, 276 s
+01:42:29    40/48 variants, 307 s
+01:43:02    44/48 variants, 338 s
+01:43:36    48/48 variants, 370 s
+01:43:51    prompt check done
+01:43:51  saved first_groups0.json
+01:43:52  GPU: 0.03 GiB allocated by this process
+01:44:04  pass groups=True: 48 first-stage variants x 123 lines
+01:44:41    4/48 variants, 35 s
+01:45:21    8/48 variants, 71 s
+01:45:58    12/48 variants, 106 s
+01:46:36    16/48 variants, 142 s
+01:47:12    20/48 variants, 176 s
+01:47:53    24/48 variants, 215 s
+01:48:29    28/48 variants, 249 s
+01:49:03    32/48 variants, 281 s
+01:49:41    36/48 variants, 316 s
+01:50:19    40/48 variants, 352 s
+01:50:56    44/48 variants, 387 s
+01:51:33    48/48 variants, 422 s
+01:51:33  saved first_groups1.json
+01:51:34  GPU: 0.03 GiB allocated by this process
+01:51:34  qwen3-0.6b: 14518 pairs; GPU 0.03 GiB allocated + weights 1.11 GiB
+01:51:39    loaded: 1.14 GiB allocated
+01:51:46    1451/14518 pairs (10%), 7 s
+01:51:53    2902/14518 pairs (20%), 14 s
+01:52:00    4353/14518 pairs (30%), 21 s
+01:52:08    5804/14518 pairs (40%), 30 s
+01:52:18    7255/14518 pairs (50%), 37 s
+01:52:25    8706/14518 pairs (60%), 44 s
+01:52:32    10157/14518 pairs (70%), 51 s
+01:52:40    11608/14518 pairs (80%), 59 s
+01:52:51    13059/14518 pairs (90%), 68 s
+01:52:59    14510/14518 pairs (100%), 75 s
+01:52:59    14518/14518 pairs (100%), 76 s
+01:52:59  saved cross_qwen3-0.6b.json
+01:52:59  qwen3-4b: 14518 pairs; GPU 0.03 GiB allocated + weights 7.49 GiB
+01:53:11    loaded: 7.58 GiB allocated
+01:53:59    1451/14518 pairs (10%), 44 s
+01:54:42    2902/14518 pairs (20%), 84 s
+01:55:25    4353/14518 pairs (30%), 125 s
+01:56:18    5804/14518 pairs (40%), 174 s
+01:57:32    7255/14518 pairs (50%), 243 s
+01:58:25    8706/14518 pairs (60%), 294 s
+01:59:17    10157/14518 pairs (70%), 343 s
+02:00:08    11608/14518 pairs (80%), 391 s
+02:01:01    13059/14518 pairs (90%), 441 s
+02:01:57    14510/14518 pairs (100%), 495 s
+02:01:58    14518/14518 pairs (100%), 495 s
+02:02:01  saved cross_qwen3-4b.json
+02:02:01  GPU: 0.03 GiB allocated by this process
+02:02:02  pool done: 140 variants, 1721 (line, concept) rows, 605 already labelled, 1116 new -> /home/toja/esco-skill-linker/data/courses/labels/2026-11-26_course_lines_new.csv
+02:02:49  pool start
+02:02:49  skip first_groups0.json: exists
+02:02:50  GPU: 0.00 GiB allocated by this process
+02:02:50  skip first_groups1.json: exists
+02:02:50  GPU: 0.00 GiB allocated by this process
+02:02:50  skip cross_qwen3-0.6b.json: exists
+02:02:50  skip cross_qwen3-4b.json: exists
+02:02:50  GPU: 0.00 GiB allocated by this process
+02:02:51  pool done: 140 variants, 1713 (line, concept) rows, 608 already labelled, 1105 new -> /home/toja/esco-skill-linker/data/courses/labels/2026-11-26_course_lines_new.csv
+02:03:00  label-prep: 1105 new rows needed, 1105 in 12 batches; 140/140 variants fully covered
+02:03:12  label-prep: 1105 new rows needed, 1105 in 12 batches; 140/140 variants fully covered
+02:03:42  gemini-prep: 1105 rows in 6 chunks -> /home/toja/esco-skill-linker/data/courses/eval/gemini_web
+02:03:43  GPU: 0.00 GiB allocated by this process
+02:04:56  bench current: 84 ms per description
+02:05:26  merge: 2026-11-26_course_lines_eval.csv: 1713 rows; new labels claude 1105, gemini 0; original 608 rows unchanged (sha256 fa981aac9deb)
+02:05:52  score (claude): 140 variants fully labelled, 0 not; cpu winner bm25 0.1, names 0.4, overall bm25 0.1, qwen3-4b
+02:06:39  bench current: cached
+02:06:40  GPU: 0.00 GiB allocated by this process
+02:06:42  human-check: 40 rows -> /home/toja/esco-skill-linker/data/courses/eval/human_check.csv (answers in human_check.answers.json; don't open before labelling)
+02:06:48  human-check: 40 rows -> /home/toja/esco-skill-linker/data/courses/eval/human_check.csv (answers in human_check.answers.json; don't open before labelling)
+02:08:00  bench bm25 0.2: 97 ms per description
+02:08:59  bench bm25 0.2, clean: 93 ms per description
+02:08:59  GPU: 0.03 GiB allocated by this process
+02:10:14  bench bm25 0.1, names 0.4: 94 ms per description
+02:10:14  GPU: 0.03 GiB allocated by this process
+02:14:46  bench bm25 0.0, qwen3-0.6b: 402 ms per description
+02:14:48  GPU: 0.03 GiB allocated by this process
+02:40:50  bench bm25 0.1, qwen3-4b: 2389 ms per description
+02:41:20  bench current: cached
+02:41:20  bench bm25 0.2: cached
+02:41:20  bench bm25 0.2, clean: cached
+02:41:20  bench bm25 0.1, names 0.4: cached
+02:41:20  bench bm25 0.0, qwen3-0.6b: cached
+02:41:20  bench bm25 0.1, qwen3-4b: cached
+02:41:21  GPU: 0.00 GiB allocated by this process
+02:42:36  bench bm25 0.3: 89 ms per description
+02:42:36  GPU: 0.03 GiB allocated by this process
+02:43:52  bench bm25 0.3, names 0.2: 98 ms per description
+02:44:55  bench bm25 0.2, names 0.2: 97 ms per description
+02:45:07  bench current: cached
+02:45:07  bench bm25 0.2: cached
+02:45:07  bench bm25 0.2, clean: cached
+02:45:07  bench bm25 0.1, names 0.4: cached
+02:45:07  bench bm25 0.0, qwen3-0.6b: cached
+02:45:07  bench bm25 0.1, qwen3-4b: cached
+02:45:07  bench bm25 0.3: cached
+02:45:07  bench bm25 0.3, names 0.2: cached
+02:45:07  bench bm25 0.2, names 0.2: cached
+02:45:08  GPU: 0.00 GiB allocated by this process
+02:46:24  bench bm25 0.1, names 0.2: 89 ms per description
+10:22:49  gemini-prep: 1165 rows (1105 new + 60 drift-check rows from the original Gemini sheet, shuffled) in 6 chunks -> /home/toja/esco-skill-linker/data/courses/eval/gemini_web
+10:23:35  human-check: 50 rows -> /home/toja/esco-skill-linker/data/courses/eval/human_check.csv ({'disagreement': 30, 'random': 10, '4B rank 1': 10}; answers in human_check.answers.json: don't open before labelling)
+10:25:02  human-check: 60 rows -> /home/toja/esco-skill-linker/data/courses/eval/human_check.csv ({'disagreement': 30, 'claude-wrong': 10, 'random': 10, '4B rank 1': 10}; answers in human_check.answers.json: don't open before labelling)
+14:43:37  merge: 2026-11-26_course_lines_eval.csv: 1713 rows; uniform labels claude 0, gemini 0; original 608 rows unchanged (sha256 fa981aac9deb)
+14:43:53  uniform-prep: 1713 rows -> 18 Claude batches in claude_uniform/ (6 subagents), 9 Gemini chunks in gemini_web/
+14:45:15  score (claude-mixed): 140 variants fully labelled, 0 not; cpu winner bm25 0.1, names 0.4, overall bm25 0.1, qwen3-4b
+14:46:06  merge: 2026-11-26_course_lines_eval.csv: 1713 rows; uniform labels claude 1713, gemini 0; original 608 rows unchanged (sha256 fa981aac9deb)
+14:46:26  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.1, names 0.4, overall bm25 0.1, qwen3-4b
+14:57:52  teach-prep: 25 rows -> /home/toja/esco-skill-linker/data/courses/eval/claude_uniform/teach_01.csv
+14:58:32  merge: 2026-11-26_course_lines_eval.csv: 1713 rows; uniform labels claude 1713, gemini 0; original 608 rows unchanged (sha256 fa981aac9deb)
+14:58:42  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
+14:58:56  bench current: cached
+14:58:56  bench bm25 0.2: cached
+14:58:56  bench bm25 0.2, clean: cached
+14:58:56  bench bm25 0.3: cached
+14:58:56  bench bm25 0.1, names 0.4: cached
+14:58:56  bench bm25 0.1, names 0.2: cached
+14:58:56  bench bm25 0.2, names 0.2: cached
+14:58:56  bench bm25 0.3, names 0.2: cached
+14:58:58  GPU: 0.00 GiB allocated by this process
+15:00:15  bench bm25 0.2, names 0.4: 93 ms per description
+15:00:15  bench bm25 0.0, qwen3-0.6b: cached
+15:00:15  bench bm25 0.1, qwen3-4b: cached
+17:02:20  merge: 2026-11-26_course_lines_eval.csv: 1713 rows; uniform labels claude 1713, gemini 1713; original 608 rows unchanged (sha256 fa981aac9deb)
+17:02:42  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
+17:03:03  score (gemini-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.2, qwen3-4b
+17:03:04  bench current: cached
+17:03:04  bench bm25 0.1, qwen3-4b: cached
+17:03:04  bench bm25 0.2: cached
+17:03:04  bench bm25 0.2, names 0.4: cached
+17:03:05  GPU: 0.00 GiB allocated by this process
+17:29:39  bench bm25 0.2, qwen3-4b: 2486 ms per description
+17:29:40  GPU: 0.03 GiB allocated by this process
+17:30:52  bench bm25 0.3, clean: 94 ms per description
+17:31:30  bench current: cached
+17:31:30  bench bm25 0.1, qwen3-4b: cached
+17:31:30  bench bm25 0.2: cached
+17:31:30  bench bm25 0.2, names 0.4: cached
+17:31:30  bench bm25 0.2, qwen3-4b: cached
+17:31:30  bench bm25 0.3, clean: cached
+17:53:11  score (claude-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.1, qwen3-4b
+17:53:30  score (gemini-uniform): 140 variants fully labelled, 0 not; cpu winner bm25 0.2, names 0.4, overall bm25 0.2, qwen3-4b
+17:53:31  bench current: cached
+17:53:31  bench bm25 0.1, qwen3-4b: cached
+17:53:31  bench bm25 0.2: cached
+17:53:31  bench bm25 0.2, names 0.4: cached
+17:53:31  bench bm25 0.2, qwen3-4b: cached
+17:53:31  bench bm25 0.3, clean: cached
+17:53:32  GPU: 0.00 GiB allocated by this process
+17:54:48  bench prompt title: 91 ms per description

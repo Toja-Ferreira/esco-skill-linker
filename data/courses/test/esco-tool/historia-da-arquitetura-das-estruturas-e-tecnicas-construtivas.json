@@ -1,0 +1,321 @@
+{
+ "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+ "tool": "ESCO Open Access Mapping 1.3.1",
+ "url": "https://ec.europa.eu/esco/open-access-mapping/en/linking-tool",
+ "settings": {
+  "language": "en",
+  "top_k": 15,
+  "split": "tool default",
+  "noise": "tool default"
+ },
+ "kept": "top 5 per line (of 15)",
+ "run": "2026-11-27",
+ "lines": [
+  {
+   "line": "Learning outcomes",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "Provide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "architectural preservation",
+     "type": "knowledge"
+    },
+    {
+     "label": "historic architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "supervise conservation of heritage buildings projects",
+     "type": "skill/competence"
+    },
+    {
+     "label": "the study of architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• Understand the relationship between history and the culture of the materials (from vernacular to industry)",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "cultural history",
+     "type": "knowledge"
+    },
+    {
+     "label": "history",
+     "type": "knowledge"
+    },
+    {
+     "label": "historical approaches",
+     "type": "knowledge"
+    },
+    {
+     "label": "advise on historical context",
+     "type": "skill/competence"
+    },
+    {
+     "label": "study culture",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "• To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "architectural history",
+     "type": "knowledge"
+    },
+    {
+     "label": "the study of architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architectural preservation",
+     "type": "knowledge"
+    },
+    {
+     "label": "architectural project",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Identify the moments of the introduction of materials and technologies, for their approximate dating, in support of surveys or sampling for laboratory analysis",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "the study of rock dating",
+     "type": "knowledge"
+    },
+    {
+     "label": "historical processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "study the past in recorded sources",
+     "type": "skill/competence"
+    },
+    {
+     "label": "determining historic climate change",
+     "type": "skill/competence"
+    },
+    {
+     "label": "archeology",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Register and analyse buildings, compile information for the systematization of archival information and technical visits to database",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "museum databases functionality and architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "managing construction archives",
+     "type": "skill/competence"
+    },
+    {
+     "label": "maintaining museum records",
+     "type": "skill/competence"
+    },
+    {
+     "label": "carry out management of records",
+     "type": "skill/competence"
+    },
+    {
+     "label": "Building Information Modelling",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "• Identify cultural and patrimonial values of old buildings or structures, as a basis for decision of levels of intrusiveness and maintenance of integrity and authenticity in the intervention",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "historic architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "oversee projects for the conservation of heritage buildings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "outline measures to preserve cultural heritage",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architectural preservation",
+     "type": "knowledge"
+    },
+    {
+     "label": "appraising historical documents",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Contents\nCHAP I",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "- Forms of registration, codification and standardization of design and information for the database for the construction of old buildings",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "museum databases functionality and architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "create database blueprint",
+     "type": "skill/competence"
+    },
+    {
+     "label": "develop database scheme",
+     "type": "skill/competence"
+    },
+    {
+     "label": "Building Information Modelling",
+     "type": "knowledge"
+    },
+    {
+     "label": "define database physical structure",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "CHAP II",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "- The evolution of the supporting structures and the Vernacular and Author Architecture",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "architecture history",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture theory",
+     "type": "knowledge"
+    },
+    {
+     "label": "harmonious architecture",
+     "type": "skill/competence"
+    },
+    {
+     "label": "typology",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "CHAP III",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "- The Evolution of Non-Supporting Structures and Architecture",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "architecture theory",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and construction",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architecture history",
+     "type": "knowledge"
+    },
+    {
+     "label": "harmonious architectural constructions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "building construction theories",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "CHAP IV - The evolution of the application of coating materials and its value in the characterization by time of Architecture",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "coating materials",
+     "type": "knowledge"
+    },
+    {
+     "label": "appyling textured or masonry coatings",
+     "type": "skill/competence"
+    },
+    {
+     "label": "pattern coatings application",
+     "type": "skill/competence"
+    },
+    {
+     "label": "metal coating technologies",
+     "type": "knowledge"
+    },
+    {
+     "label": "view coating specifications",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "CHAP V - Constructive details of built heritage (on-site and archival-based)",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "historic architecture",
+     "type": "knowledge"
+    },
+    {
+     "label": "supervise conservation of heritage buildings projects",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architectural preservation",
+     "type": "knowledge"
+    },
+    {
+     "label": "design methods to safeguard cultural heritage",
+     "type": "skill/competence"
+    },
+    {
+     "label": "history and archaeology",
+     "type": "skill/competence"
+    }
+   ]
+  }
+ ]
+}

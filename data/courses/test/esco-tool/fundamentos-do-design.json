@@ -1,0 +1,259 @@
+{
+ "course": "fundamentos-do-design",
+ "tool": "ESCO Open Access Mapping 1.3.1",
+ "url": "https://ec.europa.eu/esco/open-access-mapping/en/linking-tool",
+ "settings": {
+  "language": "en",
+  "top_k": 15,
+  "split": "tool default",
+  "noise": "tool default"
+ },
+ "kept": "top 5 per line (of 15)",
+ "run": "2026-11-26",
+ "lines": [
+  {
+   "line": "Learning outcomes",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "integrated design methodology",
+     "type": "knowledge"
+    },
+    {
+     "label": "design process",
+     "type": "skill/competence"
+    },
+    {
+     "label": "design principles",
+     "type": "knowledge"
+    },
+    {
+     "label": "research design methods",
+     "type": "knowledge"
+    },
+    {
+     "label": "apply methodologies for user centered design",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "The student should also have an appreciation of the overall and global impact of products on a contemporary sustainability perspective.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "develop sustainable products",
+     "type": "skill/competence"
+    },
+    {
+     "label": "promote sustainability",
+     "type": "skill/competence"
+    },
+    {
+     "label": "promote sustainability",
+     "type": "skill/competence"
+    },
+    {
+     "label": "corporate sustainability",
+     "type": "knowledge"
+    },
+    {
+     "label": "worldwide sustainability aims",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "It must to demonstrate understanding and knowledge about the different styles / movements that have occurred in the history of design in articulation with the respective contexts.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "history of speech",
+     "type": "knowledge"
+    },
+    {
+     "label": "artistic trends throughout centuries",
+     "type": "knowledge"
+    },
+    {
+     "label": "analyze the original actor's way of speaking",
+     "type": "skill/competence"
+    },
+    {
+     "label": "invent choreographic expressions",
+     "type": "skill/competence"
+    },
+    {
+     "label": "study of speech sounds",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Contents",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "1. Context historical product concept",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "product knowledge",
+     "type": "knowledge"
+    },
+    {
+     "label": "historical approaches",
+     "type": "knowledge"
+    },
+    {
+     "label": "historical meaning studies",
+     "type": "knowledge"
+    },
+    {
+     "label": "advise on historical context",
+     "type": "skill/competence"
+    },
+    {
+     "label": "historical value",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "2. Methods for the product design",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "establish product design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "design process",
+     "type": "skill/competence"
+    },
+    {
+     "label": "design principles",
+     "type": "knowledge"
+    },
+    {
+     "label": "integrated design methodology",
+     "type": "knowledge"
+    },
+    {
+     "label": "industrial product design",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "3. The movements and currents of design in the XX century",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "conducting research on trends in design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "develop up-to-date to design industry trends",
+     "type": "skill/competence"
+    },
+    {
+     "label": "fashion, interior and industrial design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "keep watch on developments in technology used for design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "range of design principles",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "4. Functions of products and design configuration elements",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "establish product design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "designing systems and products",
+     "type": "skill/competence"
+    },
+    {
+     "label": "aspects of products",
+     "type": "knowledge"
+    },
+    {
+     "label": "product requirements",
+     "type": "knowledge"
+    },
+    {
+     "label": "industrial product design",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "5. Design and Globalization: emerging concepts, facts and figures",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "worldwide development",
+     "type": "knowledge"
+    },
+    {
+     "label": "international business",
+     "type": "knowledge"
+    },
+    {
+     "label": "foreign strategies",
+     "type": "knowledge"
+    },
+    {
+     "label": "large-scale regional strategic framework",
+     "type": "knowledge"
+    },
+    {
+     "label": "global trade",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "6. Contemporary design trends",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "conducting research on trends in design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "keep up-to-date with design industry trends",
+     "type": "skill/competence"
+    },
+    {
+     "label": "monitor developments in design technology",
+     "type": "skill/competence"
+    },
+    {
+     "label": "fashion, interior and industrial design",
+     "type": "skill/competence"
+    },
+    {
+     "label": "keep updated on trends in interior design",
+     "type": "skill/competence"
+    }
+   ]
+  }
+ ]
+}

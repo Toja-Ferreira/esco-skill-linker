@@ -19,3 +19,8 @@ data/runs/
 
 # scratch
 section.txt
+
+# experiment 18: regenerable pool parts and raw process output
+data/courses/eval/parts/
+data/courses/eval/*.stdout
+data/courses/eval/*.stderr

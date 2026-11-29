@@ -25,6 +25,7 @@ Usage:
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -135,6 +136,7 @@ REPORTS = {
     "fusion_rrf_tuned": "fusion_rrf_tuned.md", "fusion": "fusion.md",
     "gold_size_slice": "gold_size_slice.md",
     "hidden_labels": "hidden_labels.md",
+    "course_lines": "../docs/experiments/18_course_lines.md",
     "idf_band_overlap": "idf_band_overlap.md", "lexical_overlap": "lexical_overlap.md",
     "llm_compare": "llm_compare.md", "residual_gap": "residual_gap.md",
     "score_distribution": "score_distribution.md", "weighted_overlap": "weighted_overlap.md",
@@ -844,6 +846,169 @@ computed("hidden.probe.uri_overlap", f"{PROBE_SRC}: (sentence, URI) pairs in bot
          lambda: _probe_agreement()[2], ())
 constant("hidden.harm_floor", -0.005, "`HARM_FLOOR` in `experiments/17_hidden_labels.py`, rule 1")
 constant("hidden.probe_margin", 3, "`PROBE_MARGIN` in `experiments/17_hidden_labels.py`, rule 2")
+
+# ------------------------------------------------------- 18: course lines
+
+# Lenient P@3 on the 123 dev course lines, skill groups excluded; the CPU and
+# 4B variants are the `course_lines` and `course_lines_rerank` profiles.
+CL_VARIANTS = {"current": "bm25 0.4", "tool": "tool", "cpu": "bm25 0.2, names 0.4",
+               "rerank": "bm25 0.1, qwen3-4b"}
+CL_SCORES = {"claude": ("course_lines_scores.csv", "claude-uniform"),
+             "gemini": ("course_lines_scores_gemini-uniform.csv", "gemini-uniform")}
+
+
+def _ci(file: str, column: str, side: int, **where) -> float:
+    """One end of an interval stored as "[lo, hi]" in a CSV cell."""
+    d = read_csv(file)
+    for k, v in where.items():
+        d = d[d[k] == v]
+    if len(d) != 1:
+        raise LookupError(f"{file} {where} {column}: {len(d)} rows match")
+    return float(re.findall(r"-?\d+(?:\.\d+)?", d[column].iloc[0])[side])
+
+
+for rkey, (f, rater) in CL_SCORES.items():
+    for vkey, v in CL_VARIANTS.items():
+        lookup(f"lines.{rkey}.{vkey}.p3", f, "P@3", variant=v, rater=rater, rule="lenient")
+    for vkey, ref in (("cpu", "current"), ("cpu", "tool"), ("rerank", "current"), ("rerank", "tool")):
+        col = f"P@3 - {ref}"
+        where = dict(variant=CL_VARIANTS[vkey], rater=rater, rule="lenient")
+        lookup(f"lines.{rkey}.{vkey}_{ref}", f, col, **where)
+        for side, end in ((0, "lo"), (1, "hi")):
+            computed(f"lines.{rkey}.{vkey}_{ref}.{end}",
+                     f"`{f}` [variant={CL_VARIANTS[vkey]}, rater={rater}, rule=lenient] `{col} ci`, {end}",
+                     lambda f=f, col=col, side=side, where=where: _ci(f, f"{col} ci", side, **where))
+for vkey in ("cpu", "rerank"):
+    v = CL_VARIANTS[vkey]
+    lookup(f"lines.bench.{vkey}.ndcg10", "course_lines_bench_test.csv", "ndcg@10 - current", variant=v)
+    for side, end in ((0, "lo"), (1, "hi")):
+        computed(f"lines.bench.{vkey}.ndcg10.{end}",
+                 f"`course_lines_bench_test.csv` [variant={v}] `ndcg@10 - current ci`, {end}",
+                 lambda v=v, side=side: _ci("course_lines_bench_test.csv", "ndcg@10 - current ci", side, variant=v))
+
+# Costs were measured once and are recorded in the experiment's log and report,
+# not in results/.
+CL_LOG = REPO_ROOT / "data" / "courses" / "eval" / "NIGHT_LOG.md"
+CL_REPORT = REPO_ROOT / "data" / "courses" / "eval" / "REPORT.md"
+
+
+def _grep(path: Path, pattern: str) -> float:
+    m = re.search(pattern, path.read_text(encoding="utf-8"))
+    if not m:
+        raise LookupError(f"{path.name}: no match for {pattern!r}")
+    return float(m.group(1).replace(",", ""))
+
+
+TIMING = r"GPU current (\d+) ms, course_lines (\d+) ms, course_lines_rerank ([\d.]+) s; CPU current (\d+) ms, course_lines (\d+) ms"
+for i, (name, what) in enumerate((("lines.ms.gpu.default", "GPU, default, ms per line"),
+                                  ("lines.ms.gpu.cpu_profile", "GPU, course_lines, ms per line"),
+                                  ("lines.s.gpu.rerank", "GPU, course_lines_rerank, s per line"),
+                                  ("lines.ms.cpu.default", "CPU, default, ms per line"),
+                                  ("lines.ms.cpu.cpu_profile", "CPU, course_lines, ms per line")), 1):
+    computed(name, f"`data/courses/eval/NIGHT_LOG.md`, 10:05 timing on all 123 lines: {what} "
+             "(measured with names 0.2; not reproducible from results/)",
+             lambda i=i: float(re.search(TIMING, CL_LOG.read_text(encoding="utf-8")).group(i)), ())
+computed("lines.gib.rerank", "`data/courses/eval/NIGHT_LOG.md`, 02:02: GiB allocated with Qwen3-Reranker-4B "
+         "(not reproducible from results/)", lambda: _grep(CL_LOG, r"([\d.]+) GiB allocated, no spill"), ())
+computed("lines.mb.names", "`data/courses/eval/REPORT.md`, Costs: RAM for the name-level index "
+         "(not reproducible from results/)", lambda: _grep(CL_REPORT, r"\+ (\d+) MB in RAM"), ())
+
+# Final test (docs/experiments/18_final_test_plan.md): the frozen systems on 108
+# lines of 6 new course units. `lines.test.<rater>.<variant>` is lenient P@3,
+# groups excluded (the primary metric); `.groups` and `.strict` are reported only.
+CLT = "course_lines_test_scores.csv"
+CLT_SETS = {
+    "": ("lenient", CL_VARIANTS),
+    "groups.": ("lenient", {"current": "bm25 0.4, groups", "tool": "tool, groups",
+                            "cpu": "bm25 0.2, names 0.4, groups", "rerank": "bm25 0.1, groups, qwen3-4b"}),
+    "strict.": ("strict", CL_VARIANTS),
+}
+for prefix, (rule, variants) in CLT_SETS.items():
+    for rkey, (_, rater) in CL_SCORES.items():
+        for vkey, v in variants.items():
+            name = f"lines.test.{prefix}{rkey}.{vkey}"
+            where = dict(variant=v, rater=rater, rule=rule)
+            lookup(f"{name}.p3", CLT, "P@3", **where)
+            if not prefix:
+                lookup(f"{name}.p1", CLT, "P@1", **where)
+            for ref in ("current", "tool"):
+                if ref == vkey:
+                    continue
+                col = f"P@3 - {ref}"
+                lookup(f"{name}_{ref}", CLT, col, **where)
+                lookup(f"{name}_{ref}.won", CLT, f"P@3 courses beating {ref}", **where)
+                for side, end in ((0, "lo"), (1, "hi")):
+                    computed(f"{name}_{ref}.{end}", f"`{CLT}` [variant={v}, rater={rater}, rule={rule}] `{col} ci`, {end}",
+                             lambda col=col, side=side, where=where: _ci(CLT, f"{col} ci", side, **where))
+
+
+def _per_course(v: str, rater: str) -> dict[str, float]:
+    d = read_csv(CLT)
+    cell_ = d[(d.variant == v) & (d.rater == rater) & (d.rule == "lenient")]["P@3 per course"].iloc[0]
+    return {c: float(x) for c, x in re.findall(r"'([\w-]+)': (?:np\.float64\()?([\d.]+)", cell_)}
+
+
+CLT_COURSES = sorted(_per_course("tool", "claude-uniform"))
+computed("lines.test.courses", f"`{CLT}`: courses in `P@3 per course`", lambda: float(len(CLT_COURSES)))
+for rkey, (_, rater) in CL_SCORES.items():
+    for vkey, v in CL_VARIANTS.items():
+        for c in CLT_COURSES:
+            computed(f"lines.test.{rkey}.{vkey}.course.{c}",
+                     f"`{CLT}` [variant={v}, rater={rater}, rule=lenient] `P@3 per course`, {c}",
+                     lambda v=v, rater=rater, c=c: _per_course(v, rater)[c])
+formula("lines.test.shrink", "{lines.test.claude.rerank_tool} - {lines.claude.rerank_tool}")
+
+# Counts, costs and the human check of the final test live under
+# data/courses/test/, not in results/.
+CLT_DIR = REPO_ROOT / "data" / "courses" / "test"
+CLT_META = CLT_DIR / "eval" / "run_meta.json"
+CLT_AGREE = CLT_DIR / "eval" / "human_agree.out"
+CLT_TOOL_LOG = CLT_DIR / "esco-tool" / "LOG.md"
+computed("lines.test.lines", "`data/courses/test/eval/run_meta.json` `lines`: non-noise lines scored",
+         lambda: float(json.loads(CLT_META.read_text())["lines"]), ())
+for vkey in ("cpu", "rerank", "current"):
+    computed(f"lines.test.s.{vkey}", f"`data/courses/test/eval/run_meta.json` `s_per_line` [{CL_VARIANTS[vkey]}]: "
+             "seconds per line, the frozen run, on the 12 GB laptop GPU (device inferred, not recorded)", lambda v=CL_VARIANTS[vkey]: float(json.loads(
+                 CLT_META.read_text())["s_per_line"][v]), ())
+computed("lines.test.rows", "`data/courses/test/eval/test_eval.csv`: pooled (line, skill) rows labelled",
+         lambda: float(len(pd.read_csv(CLT_DIR / "eval" / "test_eval.csv"))), ())
+computed("lines.test.tool_check.same", "`data/courses/test/esco-tool/LOG.md`, optional check: dev lines on "
+         "v1.3.1 with the v1.3.0 top 3", lambda: _grep(CLT_TOOL_LOG, r"\*\*(\d+) \(1\.000\)\*\*"), ())
+computed("lines.test.tool_check.lines", "`data/courses/test/esco-tool/LOG.md`, optional check: non-noise dev "
+         "lines compared", lambda: _grep(CLT_TOOL_LOG, r"\| \*\*total\*\* \| 125 / 125 \| 123 \| 123 \| (\d+) \|"), ())
+
+
+def _agree(rater: str, cat: str, part: int) -> float:
+    """human_agree.out: (n, three-verdict agreement, kappa, lenient agreement, kappa) of `cat`."""
+    block = CLT_AGREE.read_text(encoding="utf-8").split(f"you vs {rater}")[1]
+    m = re.search(rf"^  {re.escape(cat)}\s+n=\s*(\d+)\s+three verdicts: agreement ([\d.]+), kappa ([\d.na]+)"
+                  rf"\s+\|\s+lenient: agreement ([\d.]+), kappa ([\d.na]+)", block, re.M)
+    return float(m.group(part))
+
+
+AGREE_SRC = "`data/courses/test/eval/human_agree.out`"
+for rkey, (_, rater) in CL_SCORES.items():
+    for cat, ckey in (("all", "all"), ("disagreement", "disagreement"), ("4B rank 1", "rank1"),
+                      ("claude-wrong", "claude_wrong"), ("random", "random")):
+        for part, what in ((1, "n"), (2, "agree3"), (3, "kappa3"), (4, "agree"), (5, "kappa")):
+            computed(f"lines.test.human.{rkey}.{ckey}.{what}", f"{AGREE_SRC}, you vs {rater}, {cat}: {what}",
+                     lambda rater=rater, cat=cat, part=part: _agree(rater, cat, part), ())
+GAP_BLOCK = r"primary: claude-uniform[\s\S]*?"
+for name, pat, what in (
+        ("gap", r"gap with claude-uniform labels\s+([+-][\d.]+)", "gap with Claude labels"),
+        ("gap_scaled", r"its good one-sided items scaled by your rates\s+([+-][\d.]+)", "good items scaled"),
+        ("gap_rescued", r"\.\.\. plus its wrong ones you would call good\s+([+-][\d.]+)", "plus rescued wrong items"),
+        ("confirm.4b", r"you confirm: 4B ([\d.]+)", "confirm rate, 4B"),
+        ("confirm.4b.n", r"you confirm: 4B [\d.]+ \(n=(\d+)\)", "n"),
+        ("confirm.tool", r"you confirm: .*tool ([\d.]+)", "confirm rate, tool"),
+        ("confirm.tool.n", r"you confirm: .*tool [\d.]+ \(n=(\d+)\)", "n"),
+        ("rescue.4b", r"call right/borderline: 4B ([\d.]+)", "rescue rate, 4B"),
+        ("rescue.4b.n", r"call right/borderline: 4B [\d.]+ \(n=(\d+)\)", "n"),
+        ("rescue.tool", r"call right/borderline: .*tool ([\d.]+)", "rescue rate, tool"),
+        ("rescue.tool.n", r"call right/borderline: .*tool [\d.]+ \(n=(\d+)\)", "n")):
+    computed(f"lines.test.human.{name}", f"{AGREE_SRC}, 4B vs tool, primary: {what}",
+             lambda pat=pat: _grep(CLT_AGREE, GAP_BLOCK + pat), ())
+
 
 # ------------------------------------------------- external and setup facts
 

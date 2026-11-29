@@ -1,0 +1,106 @@
+{
+ "rater": "claude-uniform",
+ "unlabelled_variants": [],
+ "variants_scored": 140,
+ "cpu": {
+  "winner": "bm25 0.2, names 0.4",
+  "P@3": 0.5311653116531165,
+  "gain_vs_current": 0.05962059620596205,
+  "vs_tool": -0.054200542005420016,
+  "courses_won": 5,
+  "loco": [
+   {
+    "held_out": "industrial-electronics",
+    "picked": "bm25 0.2, names 0.4",
+    "gain_vs_current": 0.06944444444444442,
+    "vs_tool": 0.06944444444444442
+   },
+   {
+    "held_out": "maths-and-statistics",
+    "picked": "bm25 0.2, names 0.4",
+    "gain_vs_current": -0.015873015873015872,
+    "vs_tool": -0.19047619047619047
+   },
+   {
+    "held_out": "molecular-cell-biology-labs",
+    "picked": "bm25 0.1, names 0.2",
+    "gain_vs_current": -0.09259259259259262,
+    "vs_tool": -0.1296296296296296
+   },
+   {
+    "held_out": "plurilingual-intercultural-education",
+    "picked": "bm25 0.2, names 0.4",
+    "gain_vs_current": 0.0888888888888889,
+    "vs_tool": -0.06666666666666665
+   },
+   {
+    "held_out": "programming-fundamentals",
+    "picked": "bm25 0.2, names 0.4",
+    "gain_vs_current": 0.1333333333333333,
+    "vs_tool": 0.0
+   },
+   {
+    "held_out": "tourism-economics",
+    "picked": "bm25 0.2, names 0.4",
+    "gain_vs_current": 0.04999999999999999,
+    "vs_tool": -0.15000000000000002
+   }
+  ],
+  "loco_mean_gain_vs_current": 0.038866843033509686,
+  "loco_mean_vs_tool": -0.07788800705467372
+ },
+ "overall": {
+  "winner": "bm25 0.1, qwen3-4b",
+  "P@3": 0.7262872628726287,
+  "gain_vs_current": 0.2547425474254742,
+  "vs_tool": 0.14092140921409213,
+  "courses_won": 6,
+  "loco": [
+   {
+    "held_out": "industrial-electronics",
+    "picked": "bm25 0.1, qwen3-4b",
+    "gain_vs_current": 0.18055555555555558,
+    "vs_tool": 0.18055555555555558
+   },
+   {
+    "held_out": "maths-and-statistics",
+    "picked": "bm25 0.0, clean, qwen3-4b",
+    "gain_vs_current": 0.4126984126984127,
+    "vs_tool": 0.23809523809523808
+   },
+   {
+    "held_out": "molecular-cell-biology-labs",
+    "picked": "bm25 0.1, qwen3-4b",
+    "gain_vs_current": 0.31481481481481477,
+    "vs_tool": 0.2777777777777778
+   },
+   {
+    "held_out": "plurilingual-intercultural-education",
+    "picked": "bm25 0.1, qwen3-4b",
+    "gain_vs_current": 0.0888888888888889,
+    "vs_tool": -0.06666666666666665
+   },
+   {
+    "held_out": "programming-fundamentals",
+    "picked": "bm25 0.0, clean, qwen3-4b",
+    "gain_vs_current": 0.29333333333333333,
+    "vs_tool": 0.16000000000000003
+   },
+   {
+    "held_out": "tourism-economics",
+    "picked": "bm25 0.1, qwen3-4b",
+    "gain_vs_current": 0.15000000000000002,
+    "vs_tool": -0.04999999999999999
+   }
+  ],
+  "loco_mean_gain_vs_current": 0.2400485008818342,
+  "loco_mean_vs_tool": 0.1232936507936508
+ },
+ "best_per_family": {
+  "b: BM25 weight": "bm25 0.2",
+  "e: name-level fusion": "bm25 0.2, names 0.4",
+  "c: line cleaning": "bm25 0.2, clean",
+  "d: query prompt": "prompt title",
+  "f: reranker": "bm25 0.0, clean, qwen3-4b"
+ }
+}

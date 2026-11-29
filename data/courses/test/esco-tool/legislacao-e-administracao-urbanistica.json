@@ -1,0 +1,441 @@
+{
+ "course": "legislacao-e-administracao-urbanistica",
+ "tool": "ESCO Open Access Mapping 1.3.1",
+ "url": "https://ec.europa.eu/esco/open-access-mapping/en/linking-tool",
+ "settings": {
+  "language": "en",
+  "top_k": 15,
+  "split": "tool default",
+  "noise": "tool default"
+ },
+ "kept": "top 5 per line (of 15)",
+ "run": "2026-11-27",
+ "lines": [
+  {
+   "line": "Learning outcomes",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "Achieve the targets mentioned in the objectives.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "meet targets",
+     "type": "skill/competence"
+    },
+    {
+     "label": "set goals",
+     "type": "skill/competence"
+    },
+    {
+     "label": "complete productivity targets",
+     "type": "skill/competence"
+    },
+    {
+     "label": "implementing short term objectives",
+     "type": "skill/competence"
+    },
+    {
+     "label": "determine medium to long term objectives",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Contents",
+   "noise": true,
+   "candidates": []
+  },
+  {
+   "line": "Territory’s urbanization and edification:",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "applying territorial planning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "architecture and town planning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "urban planning legislation",
+     "type": "knowledge"
+    },
+    {
+     "label": "geographical properties and descriptions of a local area",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "agents and processes;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "applications processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "chemical agents management",
+     "type": "skill/competence"
+    },
+    {
+     "label": "operations processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "management processes",
+     "type": "knowledge"
+    },
+    {
+     "label": "regulate processes",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "property rights and landed revenue;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "property legislation",
+     "type": "knowledge"
+    },
+    {
+     "label": "monitor property rights",
+     "type": "skill/competence"
+    },
+    {
+     "label": "real estate taxes",
+     "type": "knowledge"
+    },
+    {
+     "label": "security of holdings laws",
+     "type": "knowledge"
+    },
+    {
+     "label": "assessing land or real estate",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "typology and costs of public infra-structure",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "road infrastructure in metropolitan areas",
+     "type": "knowledge"
+    },
+    {
+     "label": "manage infrastructure",
+     "type": "skill/competence"
+    },
+    {
+     "label": "public road network at national level",
+     "type": "knowledge"
+    },
+    {
+     "label": "public utility arrangement",
+     "type": "knowledge"
+    },
+    {
+     "label": "foster innovative infrastructure design",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Urbanistic tools (overview with reference to several countries):",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban plan",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning standards",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban sustainability",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "handling geo-spatial technologies",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "normative referential;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "assemble reference materials",
+     "type": "skill/competence"
+    },
+    {
+     "label": "regulatory framework of documents accessibility",
+     "type": "knowledge"
+    },
+    {
+     "label": "write reference documents for performance",
+     "type": "skill/competence"
+    },
+    {
+     "label": "settle information standards",
+     "type": "skill/competence"
+    },
+    {
+     "label": "comply documentation with standards",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "real estate taxation policy;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "real estate taxes",
+     "type": "knowledge"
+    },
+    {
+     "label": "real estate law",
+     "type": "knowledge"
+    },
+    {
+     "label": "tax legislation",
+     "type": "knowledge"
+    },
+    {
+     "label": "property market",
+     "type": "knowledge"
+    },
+    {
+     "label": "value-added taxation laws",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "urbanistic licensing and promoters’ duties;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning legality",
+     "type": "knowledge"
+    },
+    {
+     "label": "zoning regulations",
+     "type": "knowledge"
+    },
+    {
+     "label": "collaborate with city authorities to secure public space permits",
+     "type": "skill/competence"
+    },
+    {
+     "label": "process of licence regulation",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban plan",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "public urbanistic executions;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning legislation",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and town planning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "collaborate with city authorities to secure public space permits",
+     "type": "skill/competence"
+    },
+    {
+     "label": "city planning",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "urbanistic executions in partnerships.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning legality",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and town planning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "joint ventures",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban sustainability planning",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Portuguese urbanistic legislation.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning legislation",
+     "type": "knowledge"
+    },
+    {
+     "label": "Portuguese language",
+     "type": "knowledge"
+    },
+    {
+     "label": "write Portuguese",
+     "type": "skill/competence"
+    },
+    {
+     "label": "speak Portuguese",
+     "type": "skill/competence"
+    },
+    {
+     "label": "understand Portuguese writing",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "Practical endeavours in urbanistic execution:",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning norms",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and town planning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "spatial planning principles",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "contact with real estate markets;",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "real estate market",
+     "type": "knowledge"
+    },
+    {
+     "label": "perform estate market research",
+     "type": "skill/competence"
+    },
+    {
+     "label": "real estate endorsement",
+     "type": "knowledge"
+    },
+    {
+     "label": "monitor real estate",
+     "type": "skill/competence"
+    },
+    {
+     "label": "liaise with property owners",
+     "type": "skill/competence"
+    }
+   ]
+  },
+  {
+   "line": "formulating executory and equal distribution guidelines, in articulation with urban design.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning norms",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban plans",
+     "type": "knowledge"
+    },
+    {
+     "label": "architecture and town planning",
+     "type": "skill/competence"
+    },
+    {
+     "label": "spatial planning principles",
+     "type": "knowledge"
+    },
+    {
+     "label": "zoning standards",
+     "type": "knowledge"
+    }
+   ]
+  },
+  {
+   "line": "Thoeretical essays on how to use urbanistic instruments for solving existing problems in Portuguese cities.",
+   "noise": false,
+   "candidates": [
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning norms",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban planning",
+     "type": "knowledge"
+    },
+    {
+     "label": "urban sustainability",
+     "type": "knowledge"
+    },
+    {
+     "label": "Portuguese language",
+     "type": "knowledge"
+    }
+   ]
+  }
+ ]
+}
