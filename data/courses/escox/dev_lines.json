@@ -1,0 +1,617 @@
+[
+ {
+  "course": "industrial-electronics",
+  "line": 0,
+  "text": "Using instrumentation and measurement equipment."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 1,
+  "text": "Recognize the basic principles of electronics."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 2,
+  "text": "Perform accurate measurements with appropriate laboratory instruments."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 3,
+  "text": "Learn the fundamental concepts of electronics."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 4,
+  "text": "Know the passive and active components for electronic circuits."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 5,
+  "text": "Building electronic circuits."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 6,
+  "text": "Acquire skills to design electronic circuits."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 7,
+  "text": "Undertake analysis and testing of electronic circuits."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 8,
+  "text": "1 - Basic concepts of electronics;"
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 9,
+  "text": "2 - Ohm's Law;"
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 10,
+  "text": "Association of resistors in series and parallel;"
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 11,
+  "text": "3 - The power voltage and current, voltmeter, ammeter and ohmmeter."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 12,
+  "text": "4 - Node and mesh laws."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 13,
+  "text": "5 - Voltage divider, current divider."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 14,
+  "text": "6 - Concept of Power and Energy, Joule's Law."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 15,
+  "text": "7 - nodal analysis, mesh analysis."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 16,
+  "text": "8 - Introduction to alternate current, frequency and period;"
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 17,
+  "text": "9 - The function generator and the oscilloscope."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 18,
+  "text": "10 - The condenser and coil;"
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 19,
+  "text": "Its association in series and parallel."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 20,
+  "text": "12 - Semiconductors;"
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 21,
+  "text": "diode and the transistor."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 22,
+  "text": "14 - Introduction to power supplies."
+ },
+ {
+  "course": "industrial-electronics",
+  "line": 23,
+  "text": "15 - Operational Amplifiers."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 0,
+  "text": "The curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 1,
+  "text": "Mathematically formulate simple problems arising from the performance of multiple functions in the management area."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 2,
+  "text": "Solve simple problems using such arithmetic and geometric progressions."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 3,
+  "text": "Graphically interpret real functions of real variable."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 4,
+  "text": "Apply the functions in modeling real hypotheses."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 5,
+  "text": "Collect, organize and define a set of data through exploratory data analysis techniques."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 6,
+  "text": "Determine punctual and interval indicators of population parameters."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 7,
+  "text": "Use software as a tool for data analysis."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 8,
+  "text": "Application in the resolution of financial problems."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 9,
+  "text": "2. Successions of Real Numbers."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 10,
+  "text": "Properties and arithmetic and geometric progressions."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 11,
+  "text": "3. Functions of Real Variable."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 12,
+  "text": "Polynomial and rational functions."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 13,
+  "text": "Logarithmic and exponential functions."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 14,
+  "text": "4. Organization and Description of Data. / Types of variables and scales of measures"
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 15,
+  "text": "5. Variables and Probability Distributions."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 16,
+  "text": "Distribution and parameters of a random variable."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 17,
+  "text": "The central limit theorem."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 18,
+  "text": "6. Point and Interval Estimation."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 19,
+  "text": "The confidence intervals and level of confidence."
+ },
+ {
+  "course": "maths-and-statistics",
+  "line": 20,
+  "text": "Interval estimates for the mean, variance and proportions."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 0,
+  "text": "01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 1,
+  "text": "02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 2,
+  "text": "03. Identify, prevent and discuss sources of error in experimental procedures."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 3,
+  "text": "04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 4,
+  "text": "06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 5,
+  "text": "05. Organise a clear, complete and traceable laboratory notebook."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 6,
+  "text": "O7. Produce a structured scientific report for the dissemination of experimental results."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 7,
+  "text": "C1. Review of basic concepts in cell and molecular biology (O1)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 8,
+  "text": "C2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 9,
+  "text": "C3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 10,
+  "text": "C4. Extraction of proteins from biological material (O2, O3, O4)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 11,
+  "text": "C5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 12,
+  "text": "C6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 13,
+  "text": "C7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 14,
+  "text": "C8. Conventional PCR and RT-PCR:"
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 15,
+  "text": "experimental design, execution and interpretation;"
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 16,
+  "text": "genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4)."
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "line": 17,
+  "text": "C9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 0,
+  "text": "- Understand linguistic and cultural diversity of today's world and the importance of preserving it;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 1,
+  "text": "- Be aware of the role of languages and language learning in personal and social development;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 2,
+  "text": "- Learn about different approaches to language education;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 3,
+  "text": "- Mobilise strategies for developing plurilingual and intercultural competence;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 4,
+  "text": "- Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 5,
+  "text": "- Discuss the educational implications of different types of language policies;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 6,
+  "text": "- Create and develop a taste for other languages and cultures as forms of communication and expression;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 7,
+  "text": "- Debate different issues related to plurilingual and intercultural education;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 8,
+  "text": "- Demonstrate the ability to work autonomously and as part of a team;"
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 9,
+  "text": "- Recognise the importance of languages and cultures in the lifelong learning process."
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 10,
+  "text": "The speaker and his/her languages: linguistic biographies and tools for recording experiences of contact with other languages and cultures."
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 11,
+  "text": "The world of languages and the languages of the world."
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 12,
+  "text": "Linguistic vitality and education for sustainable development."
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 13,
+  "text": "Language policies and the aims of plurilingual and intercultural education."
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "line": 14,
+  "text": "Plural approaches and language teaching in the first years of school."
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 0,
+  "text": "• Autonomously analyzes and processes programming concepts, models and techniques;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 1,
+  "text": "• Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 2,
+  "text": "• Knows the syntax, lexicon and semantics of the JAVA programming language;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 3,
+  "text": "• Differentiates data types as well as their specific uses;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 4,
+  "text": "• Knows and uses selection and repetition structures, adapting them to specific programming situations;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 5,
+  "text": "• Works in group, articulating tasks whenever necessary;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 6,
+  "text": "• Knows and knows how to use web page markup language HTML;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 7,
+  "text": "• Identifies the current languages and technologies appropriate for web application development;"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 8,
+  "text": "• Recognizes and knows how to use the style language CSS, client language JavaScript, server lanaguages PHP and ASP.NET"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 9,
+  "text": "• Is able to develop a responsive web application of medium complexity"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 10,
+  "text": "1. Introduction to Algorithm"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 11,
+  "text": "1.2. Data Structures Representation"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 12,
+  "text": "1.3. Sequential, conditional, and cyclic instructions"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 13,
+  "text": "1.4. How to code an algorithm"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 14,
+  "text": "2. World Wide Web"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 15,
+  "text": "2.1. W3C Browsers and Standards"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 16,
+  "text": "3. Introduction to Web Programming"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 17,
+  "text": "3.1. HyperText Markup Language (HTML)"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 18,
+  "text": "3.2. Cascading Style Sheets (CSS)"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 19,
+  "text": "3.3. Web programming languages"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 20,
+  "text": "3.4. Responsive web application development frameworks"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 21,
+  "text": "4. Web Application Development"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 22,
+  "text": "4.1. Front-End Development"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 23,
+  "text": "4.2. Back-Office Development"
+ },
+ {
+  "course": "programming-fundamentals",
+  "line": 24,
+  "text": "4.3. Storage layer"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 0,
+  "text": "Introdução à Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism. More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 1,
+  "text": "It is intended to provide students with basic competences that makes them more qualified to deal professionally with the new challenges and demands that tourism sector faces."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 2,
+  "text": "• Understand various concepts relevant in the context of tourism."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 3,
+  "text": "• Apply the key concepts and techniques of economics to the analysis of the tourism market."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 4,
+  "text": "• Identifify and interpret a set of indicators related to tourism economics."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 5,
+  "text": "• Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 6,
+  "text": "• Understand how tourism can contribute to the Sustainable Development Goals."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 7,
+  "text": "• Recognize the importance of innovation in tourism."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 8,
+  "text": "1. Basic principles of economic analysis"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 9,
+  "text": "2. Theoretical framework and conceptualization of tourism."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 10,
+  "text": "3. Evolution of tourism in Portugal and at international level."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 11,
+  "text": "4. Tourist motivations"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 12,
+  "text": "5. The tourism market"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 13,
+  "text": "5.1 Economic analysis of tourism demand and supply"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 14,
+  "text": "5.2 The price mechanism"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 15,
+  "text": "5.3 Market structures"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 16,
+  "text": "5.4 Governmental interventation"
+ },
+ {
+  "course": "tourism-economics",
+  "line": 17,
+  "text": "6. Tourism Satellite Account."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 18,
+  "text": "7. The economic impact of tourism."
+ },
+ {
+  "course": "tourism-economics",
+  "line": 19,
+  "text": "8. Other topics of tourism economics- sustainability and innovation in tourism."
+ }
+]

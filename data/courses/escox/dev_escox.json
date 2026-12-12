@@ -1,0 +1,2978 @@
+{
+ "meta": {
+  "package": "esco-skill-extractor",
+  "version": "0.1.18",
+  "model": "all-MiniLM-L6-v2",
+  "default_threshold": 0.6,
+  "thresholds_run": [
+   0.6,
+   0.8
+  ],
+  "skills": 13939,
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "sentence_transformers": "6.3.0",
+  "lines": 123
+ },
+ "lines": {
+  "industrial-electronics|0": {
+   "fragments": [
+    "Using instrumentation ",
+    " measurement equipment"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5d71a91f-cc72-4b66-b6e3-d75ecc05e235",
+     0.648115
+    ],
+    [
+     "http://data.europa.eu/esco/skill/940d02e8-0199-4b5b-bba4-19547aa9b498",
+     0.644741
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5e127fef-cc93-4e34-a924-680a18035fc5",
+     0.637469
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/5d71a91f-cc72-4b66-b6e3-d75ecc05e235",
+    "http://data.europa.eu/esco/skill/940d02e8-0199-4b5b-bba4-19547aa9b498"
+   ],
+   "native_0.8": []
+  },
+  "industrial-electronics|1": {
+   "fragments": [
+    "Recognize the basic principles of electronics"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+     0.740811
+    ],
+    [
+     "http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08",
+     0.624247
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+     0.595873
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627"
+   ],
+   "native_0.8": []
+  },
+  "industrial-electronics|2": {
+   "fragments": [
+    "Perf",
+    "m accurate measurements with appropriate lab",
+    "at",
+    "y instruments"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74",
+     0.473731
+    ],
+    [
+     "http://data.europa.eu/esco/skill/29d4aaba-99f9-4733-bd74-ad558f2ae3a7",
+     0.462702
+    ],
+    [
+     "http://data.europa.eu/esco/skill/abcbe25b-a900-4eae-aac8-503d91f262c7",
+     0.461239
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|3": {
+   "fragments": [
+    "Learn the fundamental concepts of electronics"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+     0.674081
+    ],
+    [
+     "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+     0.657137
+    ],
+    [
+     "http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08",
+     0.594095
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4"
+   ],
+   "native_0.8": []
+  },
+  "industrial-electronics|4": {
+   "fragments": [
+    "Know the passive ",
+    " active components f",
+    " electronic circuits"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+     0.603647
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c",
+     0.566491
+    ],
+    [
+     "http://data.europa.eu/esco/skill/90d7dc07-3d66-4364-b6ff-c40a1fe1b849",
+     0.559954
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627"
+   ],
+   "native_0.8": []
+  },
+  "industrial-electronics|5": {
+   "fragments": [
+    "Building electronic circuits"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f9b52e2d-56a7-48ca-b04d-2fc6436fcd4f",
+     0.578954
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c",
+     0.56943
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6d12ac9b-5ec0-49b9-bd70-5a19352585cb",
+     0.560508
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|6": {
+   "fragments": [
+    "Acquire skills to design electronic circuits"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6d12ac9b-5ec0-49b9-bd70-5a19352585cb",
+     0.587579
+    ],
+    [
+     "http://data.europa.eu/esco/skill/77bf865e-6360-424f-9d77-ce03918c7dcf",
+     0.582248
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f9b52e2d-56a7-48ca-b04d-2fc6436fcd4f",
+     0.559473
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|7": {
+   "fragments": [
+    "Undertake analysis ",
+    " testing of electronic circuits"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0e9e3a56-3b26-4fa5-91df-6d9bfbea4259",
+     0.727953
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d2adf974-7868-4ede-bc48-9f88824ab250",
+     0.697598
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2847f2cd-36e2-42f2-91bc-ede7aacdfaaf",
+     0.69
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/0e9e3a56-3b26-4fa5-91df-6d9bfbea4259"
+   ],
+   "native_0.8": []
+  },
+  "industrial-electronics|8": {
+   "fragments": [
+    "1 - Basic concepts of electronics"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08",
+     0.640014
+    ],
+    [
+     "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+     0.636274
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+     0.551272
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08"
+   ],
+   "native_0.8": []
+  },
+  "industrial-electronics|9": {
+   "fragments": [
+    "2 - Ohm's Law"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+     0.488649
+    ],
+    [
+     "http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+     0.278926
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ee1417ac-4e9a-4102-b89a-528ab4ffba13",
+     0.24098
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|10": {
+   "fragments": [
+    "Association of resist",
+    "s in series ",
+    " parallel"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e73708c4-3a14-4ba6-a570-bbe8e0d00093",
+     0.493885
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+     0.475784
+    ],
+    [
+     "http://data.europa.eu/esco/skill/25b291b5-8245-4d9d-b391-86a8a31d7109",
+     0.474081
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|11": {
+   "fragments": [
+    "3 - The power voltage ",
+    " current",
+    " voltmeter",
+    " ammeter ",
+    " ohmmeter"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+     0.489229
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a9b68e58-766a-403d-b5fe-955b57bdad1b",
+     0.486028
+    ],
+    [
+     "http://data.europa.eu/esco/skill/270de514-3206-4cf9-b122-0f148ab06fa1",
+     0.432596
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|12": {
+   "fragments": [
+    "4 - Node ",
+    " mesh laws"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a429bbd6-2952-4bad-b1b7-5a7a89abbed6",
+     0.488247
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3325729c-96db-4217-a9ca-4564cc1f909b",
+     0.465191
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b3f22ab4-b553-439d-80a2-5b8ae6d11e0d",
+     0.38073
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|13": {
+   "fragments": [
+    "5 - Voltage divider",
+    " current divider"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+     0.352911
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9a25b5b8-8b41-4dcd-8bd7-0034542836a2",
+     0.343458
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a448126c-69a1-45a2-bd76-a8eafd86f9c5",
+     0.28956
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|14": {
+   "fragments": [
+    "6 - Concept of Power ",
+    " Energy",
+    " Joule's Law"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1e38f5be-bb7d-42c5-8301-c16cf400f8ee",
+     0.518952
+    ],
+    [
+     "http://data.europa.eu/esco/skill/83fc0b2b-6cd2-46af-b1ff-d3fc83604c26",
+     0.490233
+    ],
+    [
+     "http://data.europa.eu/esco/skill/106b9659-4b9a-4ce2-8d16-80add5bf81b0",
+     0.475048
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|15": {
+   "fragments": [
+    "7 - nodal analysis",
+    " mesh analysis"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/3325729c-96db-4217-a9ca-4564cc1f909b",
+     0.474068
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a429bbd6-2952-4bad-b1b7-5a7a89abbed6",
+     0.436123
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4ce06d6b-f3df-40b6-b950-570be5008032",
+     0.402655
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|16": {
+   "fragments": [
+    "8 - Introduction to alternate current",
+    " frequency ",
+    " period"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d17b127e-5483-4e39-89f1-f5d914880467",
+     0.471627
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c500f5d0-42d4-4341-904e-cd4ef2ff3181",
+     0.4577
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3501ac95-4574-4420-92b7-67331e649462",
+     0.454436
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|17": {
+   "fragments": [
+    "9 - The function generat",
+    " ",
+    " the oscilloscope"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/9436db78-4331-495b-a97d-223fd246de2f",
+     0.45458
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f8bd915e-8424-469f-bab8-e64fc2e4c2dd",
+     0.434239
+    ],
+    [
+     "http://data.europa.eu/esco/skill/45290231-bc6c-461e-b05c-aab9bad212c4",
+     0.431419
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|18": {
+   "fragments": [
+    "10 - The condenser ",
+    " coil"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8687dc15-34f7-48cc-8c76-2e7b45fccfc9",
+     0.43129
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c7993a51-7fd5-46e4-83c7-51f107588af2",
+     0.41361
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d16e50d7-9b18-4941-adc7-e9ab041cfc1b",
+     0.404105
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|19": {
+   "fragments": [
+    "Its association in series ",
+    " parallel"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e73708c4-3a14-4ba6-a570-bbe8e0d00093",
+     0.493885
+    ],
+    [
+     "http://data.europa.eu/esco/skill/25b291b5-8245-4d9d-b391-86a8a31d7109",
+     0.474081
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a0b91437-6b10-4668-ac09-47e3981b3dc7",
+     0.464452
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|20": {
+   "fragments": [
+    "12 - Semiconduct",
+    "s"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d2adf974-7868-4ede-bc48-9f88824ab250",
+     0.295367
+    ],
+    [
+     "http://data.europa.eu/esco/skill/234250a1-7e93-49b2-b17c-c93d635bb231",
+     0.289267
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fef5a450-6230-4a34-b3e3-764252dbdcec",
+     0.287203
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|21": {
+   "fragments": [
+    "diode ",
+    " the transist"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fa2ea1d0-0d7e-4834-a70f-a35011509c2e",
+     0.431706
+    ],
+    [
+     "http://data.europa.eu/esco/skill/80d8e893-44ef-442a-a796-f1660acd570e",
+     0.371874
+    ],
+    [
+     "http://data.europa.eu/esco/skill/03cf7836-708c-4d43-94ed-3d8beb170655",
+     0.36638
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|22": {
+   "fragments": [
+    "14 - Introduction to power supplies"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0e667579-d045-4c6a-b0f3-230a61edd014",
+     0.411195
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1177a1e9-213a-477b-b57c-364368c68b95",
+     0.390868
+    ],
+    [
+     "http://data.europa.eu/esco/skill/86ff9a65-66eb-4c8f-93d8-22e0a467fc08",
+     0.380437
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "industrial-electronics|23": {
+   "fragments": [
+    "15 - Operational Amplifiers"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f0ff6f10-cbb4-44c0-acd5-ed17046b1396",
+     0.322795
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ee1417ac-4e9a-4102-b89a-528ab4ffba13",
+     0.281975
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c",
+     0.264253
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|0": {
+   "fragments": [
+    "The curricular unit aims to w",
+    "k on basic concepts in specific areas of mathematics",
+    " namely Calculus ",
+    " Probability ",
+    " Statistics"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+     0.578271
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+     0.563351
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a261c61a-29b8-4b6a-a283-e5a7d5077352",
+     0.544695
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|1": {
+   "fragments": [
+    "Mathematically f",
+    "mulate simple problems arising from the perf",
+    "mance of multiple functions in the management area"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6",
+     0.609649
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fa6acfc3-0a4f-4192-b77d-80e94d0faf2a",
+     0.575238
+    ],
+    [
+     "http://data.europa.eu/esco/skill/754de174-292f-4ddc-ae08-24b8fb8cff2e",
+     0.532667
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6"
+   ],
+   "native_0.8": []
+  },
+  "maths-and-statistics|2": {
+   "fragments": [
+    "Solve simple problems using such arithmetic ",
+    " geometric progressions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186",
+     0.491191
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1c8cf387-396b-4311-af1f-87f404bb1aa1",
+     0.422138
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4339176e-3acd-4f7f-a5d9-445bee3d23f2",
+     0.387641
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|3": {
+   "fragments": [
+    "Graphically interpret real functions of real variable"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1",
+     0.325087
+    ],
+    [
+     "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+     0.324959
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f058bf62-70d1-4f5e-be2a-8b26fac24a96",
+     0.317116
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|4": {
+   "fragments": [
+    "Apply the functions in modeling real hypotheses"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22",
+     0.369936
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cb304338-3a44-4b6f-802b-dfc6c64de109",
+     0.368697
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8",
+     0.36663
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|5": {
+   "fragments": [
+    "Collect",
+    " ",
+    "ganize ",
+    " define a set of data through expl",
+    "at",
+    "y data analysis techniques"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/3fc4af68-4d22-4be0-82d7-fa7267577612",
+     0.518691
+    ],
+    [
+     "http://data.europa.eu/esco/skill/382c11ed-20d5-4ae7-b60e-15fec527fa6c",
+     0.513567
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+     0.491104
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|6": {
+   "fragments": [
+    "Determine punctual ",
+    " interval indicat",
+    "s of population parameters"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a06907da-7037-45ef-846c-4b684c9b6f91",
+     0.431556
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4a193795-fa63-414e-9f2e-bfdb3924571e",
+     0.421842
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c94dd931-f568-48e2-9a1c-922f1ce21f67",
+     0.399124
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|7": {
+   "fragments": [
+    "Use software as a tool f",
+    " data analysis"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     0.573771
+    ],
+    [
+     "http://data.europa.eu/esco/skill/97bd1c21-66b2-4b7e-ad0f-e3cda590e378",
+     0.573743
+    ],
+    [
+     "http://data.europa.eu/esco/skill/36ff57b0-637d-4a83-a0e8-d14f86f9f078",
+     0.569963
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|8": {
+   "fragments": [
+    "Application in the resolution of financial problems"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/72c02483-714c-47de-a3ff-870c5eb634d0",
+     0.578558
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6bf6b5bd-6658-4338-b0ee-dc143e68e6d3",
+     0.519983
+    ],
+    [
+     "http://data.europa.eu/esco/skill/99571e68-801f-49af-a897-5f75996642e1",
+     0.518426
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|9": {
+   "fragments": [
+    "2",
+    " Successions of Real Numbers"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+     0.304725
+    ],
+    [
+     "http://data.europa.eu/esco/skill/648782e0-b5e5-4e59-bed0-627aa8ac29f0",
+     0.285592
+    ],
+    [
+     "http://data.europa.eu/esco/skill/68b51538-b056-4cb3-bb15-ab8c3e576cc9",
+     0.276684
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|10": {
+   "fragments": [
+    "Properties ",
+    " arithmetic ",
+    " geometric progressions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/b1a1149a-9bc5-468d-9d09-f6d171cfd619",
+     0.528913
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d11fd23b-ad01-4f12-85f4-e0d2ed16d5af",
+     0.498699
+    ],
+    [
+     "http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186",
+     0.483957
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|11": {
+   "fragments": [
+    "3",
+    " Functions of Real Variable"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/949ee0a9-d22b-4a56-bc7a-7ed35bf0b839",
+     0.334883
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+     0.316355
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d31fab87-2a7d-485c-b699-2901ca294b15",
+     0.310275
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|12": {
+   "fragments": [
+    "Polynomial ",
+    " rational functions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/367165b1-fb00-4e55-a8ba-99b2510718b6",
+     0.255848
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d31fab87-2a7d-485c-b699-2901ca294b15",
+     0.244637
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+     0.228015
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|13": {
+   "fragments": [
+    "Logarithmic ",
+    " exponential functions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/16594fea-3004-4730-838f-e35a432b49da",
+     0.418274
+    ],
+    [
+     "http://data.europa.eu/esco/skill/64203dfa-05f8-410c-a86f-8481dbb1f83d",
+     0.335169
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d31fab87-2a7d-485c-b699-2901ca294b15",
+     0.331948
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|14": {
+   "fragments": [
+    "4",
+    " Organization ",
+    " Description of Data",
+    " / Types of variables ",
+    " scales of measures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+     0.644377
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+     0.600218
+    ],
+    [
+     "http://data.europa.eu/esco/skill/01755f08-4df4-4cf0-8d22-08f94cad68b5",
+     0.587036
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+   ],
+   "native_0.8": []
+  },
+  "maths-and-statistics|15": {
+   "fragments": [
+    "5",
+    " Variables ",
+    " Probability Distributions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+     0.450814
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5d5f0963-a8b7-4a4f-a8f5-05b3142752b9",
+     0.393181
+    ],
+    [
+     "http://data.europa.eu/esco/skill/978657cb-f84f-4ddd-a1c0-36bf7b3b8682",
+     0.364946
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|16": {
+   "fragments": [
+    "Distribution ",
+    " parameters of a r",
+    "om variable"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/51586df8-1c46-4b47-8583-773cb63bf00b",
+     0.434378
+    ],
+    [
+     "http://data.europa.eu/esco/skill/978657cb-f84f-4ddd-a1c0-36bf7b3b8682",
+     0.422446
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9b9dc550-351e-4dde-ac2b-7bd411e80e23",
+     0.4208
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|17": {
+   "fragments": [
+    "The central limit the",
+    "em"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fef5a450-6230-4a34-b3e3-764252dbdcec",
+     0.264912
+    ],
+    [
+     "http://data.europa.eu/esco/skill/28c5e844-72a3-49d7-af0e-810b645e947a",
+     0.258165
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4e4a6aea-f790-4705-91e0-8f7b38ea7117",
+     0.246443
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|18": {
+   "fragments": [
+    "6",
+    " Point ",
+    " Interval Estimation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e207163b-7963-4c3e-9494-7a4bb000211b",
+     0.440672
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7036f99c-7a1d-4bf6-b3c1-9778b6c657f9",
+     0.321222
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8ce60e03-6513-4530-84c4-feeacefcae85",
+     0.321174
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|19": {
+   "fragments": [
+    "The confidence intervals ",
+    " level of confidence"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/669b75d8-671c-4a1c-8e0b-6466c513c27d",
+     0.525034
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a0cad388-3c4c-4786-b238-fc39f8c495af",
+     0.496783
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1afb3c58-41a5-484b-b627-363ede418757",
+     0.395453
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "maths-and-statistics|20": {
+   "fragments": [
+    "Interval estimates f",
+    " the mean",
+    " variance ",
+    " prop",
+    "tions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2de02cd6-3803-4561-b9d7-2b87a769f7ac",
+     0.518048
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c4885c4e-f979-4966-8fc7-6c4350eaa86a",
+     0.486027
+    ],
+    [
+     "http://data.europa.eu/esco/skill/62cfb721-dd58-44d3-894f-512721d3d2c4",
+     0.469509
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|0": {
+   "fragments": [
+    "01",
+    " Underst",
+    " the fundamentals of cell ",
+    " molecular biology lab",
+    "at",
+    "y techniques ",
+    " their operating principles"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/66b1758e-0999-44f9-87ab-bf22c8b92b37",
+     0.499139
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1d4b74b0-1a48-48ec-a3cd-26cca0c212a3",
+     0.492608
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+     0.490448
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|1": {
+   "fragments": [
+    "02",
+    " Plan ",
+    " execute",
+    " with rigour ",
+    " safety",
+    " techniques f",
+    " the extraction",
+    " quantification ",
+    " analysis of proteins ",
+    " nucleic acids"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50",
+     0.603371
+    ],
+    [
+     "http://data.europa.eu/esco/skill/68aefa78-9a8c-4d5f-879a-abcfe1cd464f",
+     0.583766
+    ],
+    [
+     "http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6",
+     0.568346
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50"
+   ],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|2": {
+   "fragments": [
+    "03",
+    " Identify",
+    " prevent ",
+    " discuss sources of err",
+    " in experimental procedures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+     0.528712
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cc1ee268-8928-4344-86a1-592de0e983df",
+     0.511372
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d512d178-37a6-4eab-a660-412d2bb0824a",
+     0.509956
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|3": {
+   "fragments": [
+    "04",
+    " Analyse",
+    " synthesise ",
+    " discuss experimental results",
+    " communicating them in writing in a scientific ",
+    " structured manner"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ff64e9fc-36dd-4035-872a-83aa41dc1ad9",
+     0.653107
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3c6cd54b-e206-47a4-90c8-d19ff4523f34",
+     0.62474
+    ],
+    [
+     "http://data.europa.eu/esco/skill/81a2db2c-7e55-44d0-9cd9-74c25147d7cd",
+     0.588801
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/ff64e9fc-36dd-4035-872a-83aa41dc1ad9"
+   ],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|4": {
+   "fragments": [
+    "06",
+    " Search f",
+    " select ",
+    " integrate relevant bibliographic inf",
+    "mation to contextualise ",
+    " interpret lab",
+    "at",
+    "y protocols ",
+    " results"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+     0.588265
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d59d023b-8f28-4e67-9a41-aa36320e6c69",
+     0.517359
+    ],
+    [
+     "http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9",
+     0.51351
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|5": {
+   "fragments": [
+    "05",
+    " Organise a clear",
+    " complete ",
+    " traceable lab",
+    "at",
+    "y notebook"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/bce2a9d6-0795-4ab7-8232-cad65dddd6e6",
+     0.493056
+    ],
+    [
+     "http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9",
+     0.476774
+    ],
+    [
+     "http://data.europa.eu/esco/skill/94193295-26de-42e5-a8e9-2ef7597e59f5",
+     0.439524
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|6": {
+   "fragments": [
+    "O7",
+    " Produce a structured scientific rep",
+    "t f",
+    " the dissemination of experimental results"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2b1e2927-3542-48da-9063-02925e7562c1",
+     0.567017
+    ],
+    [
+     "http://data.europa.eu/esco/skill/89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+     0.565378
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ff64e9fc-36dd-4035-872a-83aa41dc1ad9",
+     0.54023
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|7": {
+   "fragments": [
+    "C1",
+    " Review of basic concepts in cell ",
+    " molecular biology (O1)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/66b1758e-0999-44f9-87ab-bf22c8b92b37",
+     0.586279
+    ],
+    [
+     "http://data.europa.eu/esco/skill/41ef4b15-1c8c-488e-9abc-6731d8011312",
+     0.477569
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b5207591-6db2-4ace-af66-c79ad5176fe0",
+     0.451851
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|8": {
+   "fragments": [
+    "C2",
+    " Preparation of the lab",
+    "at",
+    "y notebook in Biosciences: rec",
+    "ding",
+    " traceability ",
+    " good practices (O4",
+    " O5",
+    " O6)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/94193295-26de-42e5-a8e9-2ef7597e59f5",
+     0.625975
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f81ff65a-f235-41ea-af47-620e535c51e0",
+     0.584424
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0295b2a4-fb86-495f-9547-d479532fc4c2",
+     0.505087
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/94193295-26de-42e5-a8e9-2ef7597e59f5"
+   ],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|9": {
+   "fragments": [
+    "C3",
+    " Organisation of scientific rep",
+    "ts: structure",
+    " critical analysis ",
+    " discussion of results (O3",
+    " O4",
+    " O5",
+    " O7)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6c7e5e01-a372-4674-aa7c-589eb9e9448a",
+     0.544978
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cc61f9e5-d4fc-470e-8606-1ce865ff8386",
+     0.533213
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b9f16465-56a9-426b-a047-0f9f1f95ec92",
+     0.494394
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|10": {
+   "fragments": [
+    "C4",
+    " Extraction of proteins from biological material (O2",
+    " O3",
+    " O4)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/09cb71d5-08e2-4d71-b05e-a5310c4b118a",
+     0.469132
+    ],
+    [
+     "http://data.europa.eu/esco/skill/435b5eca-32b3-42c4-8826-a52c74e39a4d",
+     0.432743
+    ],
+    [
+     "http://data.europa.eu/esco/skill/eccf1659-e252-4971-8176-474fea83d6db",
+     0.387559
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|11": {
+   "fragments": [
+    "C5",
+    " Extraction of nucleic acids (DNA ",
+    " RNA) from biological samples (O2",
+    " O3",
+    " O4)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/66466b34-2353-4589-a697-8154f5d9aef8",
+     0.392708
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d7cab350-7eba-41cf-9c35-827b74541ce8",
+     0.353347
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1f6579b0-11e6-4eb2-82d0-5f2d27cc11d6",
+     0.339249
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|12": {
+   "fragments": [
+    "C6",
+    " Spectrophotometric ",
+    " col",
+    "imetric methods f",
+    " biomolecule quantification (O2",
+    " O3",
+    " O4)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6c7e5e01-a372-4674-aa7c-589eb9e9448a",
+     0.543157
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9ce18534-9fa6-49af-9521-42c1e10fe07c",
+     0.497525
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1d4b74b0-1a48-48ec-a3cd-26cca0c212a3",
+     0.429992
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|13": {
+   "fragments": [
+    "C7",
+    " Agarose gel electroph",
+    "esis ",
+    " SDS-PAGE (O2",
+    " O3",
+    " O4)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f36fb0bd-21d5-4347-b484-69c735f4e700",
+     0.38948
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a10b4a9e-e42b-4151-829a-657b7d0f5f7b",
+     0.382975
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ecf2deca-8e91-4dd3-8315-a8b69d621492",
+     0.361475
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|14": {
+   "fragments": [
+    "C8",
+    " Conventional PCR ",
+    " RT-PCR:"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/3be9e2fe-d793-4f35-91ed-61fbc55ae7db",
+     0.52508
+    ],
+    [
+     "http://data.europa.eu/esco/skill/97bdd757-29d4-4126-92a6-07608825aa3b",
+     0.360238
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3e75d405-c3d1-4a66-9963-05a9397d68fb",
+     0.350207
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|15": {
+   "fragments": [
+    "experimental design",
+    " execution ",
+    " interpretation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/bf449d96-2ce7-4095-8d14-84bfa4c0fa19",
+     0.508044
+    ],
+    [
+     "http://data.europa.eu/esco/skill/12d1d724-b832-4193-823f-c6ff0deedec1",
+     0.490364
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8c050ec1-49a1-42cf-94e6-737968c0a940",
+     0.471876
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|16": {
+   "fragments": [
+    "genotypic typing by PCR-RFLP \u2014 principles",
+    " enzymatic digestion ",
+    " fragment pattern analysis (O2",
+    " O3",
+    " O4)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/46d64d3c-22d6-4186-b2a7-9765e6585eae",
+     0.547081
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7976294b-215b-4310-a53f-5b0b5ee23d16",
+     0.444126
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f8113322-8f1d-43bd-8087-b2b6d0813b7a",
+     0.408723
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "molecular-cell-biology-labs|17": {
+   "fragments": [
+    "C9",
+    " Extraction ",
+    " functional characterisation of mitochondria: isolation by differential centrifugation ",
+    " assessment of respirat",
+    "y activity as an introduction to the study of ",
+    "ganelles in cell biology (O1",
+    " O2",
+    " O3",
+    " O4)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4da883cc-056d-4661-8970-da4bbcc1f9e0",
+     0.51578
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b157439a-3b5f-4024-8b58-5b3b0182fb0e",
+     0.514356
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8794f8b6-8217-4e1e-91c8-ae1345bb4f7e",
+     0.510005
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|0": {
+   "fragments": [
+    "- Underst",
+    " linguistic ",
+    " cultural diversity of today's w",
+    "ld ",
+    " the imp",
+    "tance of preserving it"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     0.61516
+    ],
+    [
+     "http://data.europa.eu/esco/skill/66ac954c-d656-4eb3-88f6-a4ee55602753",
+     0.600173
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7af90d6c-6f13-41f3-aca2-ef7d3e137f7c",
+     0.557916
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|1": {
+   "fragments": [
+    "- Be aware of the role of languages ",
+    " language learning in personal ",
+    " social development"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4e3db6d7-88b8-492d-89e5-a93d01c3e369",
+     0.736716
+    ],
+    [
+     "http://data.europa.eu/esco/skill/28ca596e-5e2f-4149-a28d-42d2c4c20227",
+     0.606244
+    ],
+    [
+     "http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+     0.605153
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+    "http://data.europa.eu/esco/skill/4e3db6d7-88b8-492d-89e5-a93d01c3e369"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|2": {
+   "fragments": [
+    "- Learn about different approaches to language education"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+     0.67531
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+     0.621309
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3f8669a4-402d-4479-8772-98e4c0a79919",
+     0.603864
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|3": {
+   "fragments": [
+    "- Mobilise strategies f",
+    " developing plurilingual ",
+    " intercultural competence"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+     0.720924
+    ],
+    [
+     "http://data.europa.eu/esco/skill/83723a7f-e905-4d6c-82ba-f40ab873883d",
+     0.65458
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7d23c508-c007-4221-bb84-0c9a479b8ea6",
+     0.607617
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|4": {
+   "fragments": [
+    "- Design ",
+    " develop teaching strategies f",
+    " plurilingual ",
+    " intercultural education acc",
+    "ding different educational contexts"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/59eb177a-2f30-4943-8b30-5f87dd51a80d",
+     0.714078
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6db79530-d479-4cd8-b1e1-d71d386421fd",
+     0.615672
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2b87f4e6-c4cf-4b4c-8157-e2794d136617",
+     0.599591
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/59eb177a-2f30-4943-8b30-5f87dd51a80d"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|5": {
+   "fragments": [
+    "- Discuss the educational implications of different types of language policies"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+     0.492275
+    ],
+    [
+     "http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+     0.484859
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3f8669a4-402d-4479-8772-98e4c0a79919",
+     0.475715
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|6": {
+   "fragments": [
+    "- Create ",
+    " develop a taste f",
+    " other languages ",
+    " cultures as f",
+    "ms of communication ",
+    " expression"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7",
+     0.565778
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b17f4305-741a-4a1c-8fe8-6f11cb3d5c0a",
+     0.563097
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac",
+     0.541349
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|7": {
+   "fragments": [
+    "- Debate different issues related to plurilingual ",
+    " intercultural education"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+     0.62666
+    ],
+    [
+     "http://data.europa.eu/esco/skill/77786157-8482-4c8c-82c6-999b85073c4d",
+     0.604206
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+     0.555596
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|8": {
+   "fragments": [
+    "- Demonstrate the ability to w",
+    "k autonomously ",
+    " as part of a team"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/19a64e91-bfe3-4c48-9225-3bb1229b12f0",
+     0.483349
+    ],
+    [
+     "http://data.europa.eu/esco/skill/20bed8fd-8e9f-429b-95e3-4dca5c1c2ea0",
+     0.475109
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8c8da904-cdb3-47d9-bfbf-15ade747d9ec",
+     0.474761
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|9": {
+   "fragments": [
+    "- Recognise the imp",
+    "tance of languages ",
+    " cultures in the lifelong learning process"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/9bf266a6-188b-4d17-a22f-2f266d76832b",
+     0.492709
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+     0.491724
+    ],
+    [
+     "http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519",
+     0.490248
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|10": {
+   "fragments": [
+    "The speaker ",
+    " his/her languages: linguistic biographies ",
+    " tools f",
+    " rec",
+    "ding experiences of contact with other languages ",
+    " cultures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519",
+     0.628271
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7d594881-a9b4-4d4c-8a8b-75082c136b78",
+     0.539142
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5609c548-8581-4a28-8afc-5f744868e9c7",
+     0.512042
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|11": {
+   "fragments": [
+    "The w",
+    "ld of languages ",
+    " the languages of the w",
+    "ld"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a57a54b6-2f2e-43e4-9621-b52f4a63cb08",
+     0.491345
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1d0de98f-c5a6-4607-aea9-d432794f144b",
+     0.482274
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     0.455677
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|12": {
+   "fragments": [
+    "Linguistic vitality ",
+    " education f",
+    " sustainable development"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.626888
+    ],
+    [
+     "http://data.europa.eu/esco/skill/dda745dd-b8d6-45d8-8c74-e05495ce90f5",
+     0.603947
+    ],
+    [
+     "http://data.europa.eu/esco/skill/97725325-5287-4ebb-9f83-1ba2c38f465c",
+     0.586016
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|13": {
+   "fragments": [
+    "Language policies ",
+    " the aims of plurilingual ",
+    " intercultural education"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+     0.62666
+    ],
+    [
+     "http://data.europa.eu/esco/skill/77786157-8482-4c8c-82c6-999b85073c4d",
+     0.604206
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+     0.555596
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f"
+   ],
+   "native_0.8": []
+  },
+  "plurilingual-intercultural-education|14": {
+   "fragments": [
+    "Plural approaches ",
+    " language teaching in the first years of school"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+     0.569963
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+     0.569602
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3f8669a4-402d-4479-8772-98e4c0a79919",
+     0.538073
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|0": {
+   "fragments": [
+    "\u2022 Autonomously analyzes ",
+    " processes programming concepts",
+    " models ",
+    " techniques"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d5a59ca8-2e91-472e-8571-d12ce4478679",
+     0.601655
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e2887d71-8ff4-4188-9926-22bdaefa7713",
+     0.568869
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9e84a506-df06-4be3-874a-fa01293e3dd5",
+     0.563473
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/d5a59ca8-2e91-472e-8571-d12ce4478679"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|1": {
+   "fragments": [
+    "\u2022 Designs alg",
+    "ithms based on real situations of simple to moderate complexity",
+    " applying appropriate programming methodologies"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8ff015a0-98ea-4d80-a23e-1f68110a919e",
+     0.484085
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b87f6102-5bab-4e99-a5d8-11b6be1b99c2",
+     0.479348
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7364cc39-b9c0-449f-9416-57723e2fd9c4",
+     0.479108
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|2": {
+   "fragments": [
+    "\u2022 Knows the syntax",
+    " lexicon ",
+    " semantics of the JAVA programming language"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/07022138-d9c9-48cb-81da-6a18cba5c3be",
+     0.673083
+    ],
+    [
+     "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
+     0.651909
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5d73a509-4c15-423a-8873-8ea84daa037c",
+     0.576774
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/07022138-d9c9-48cb-81da-6a18cba5c3be",
+    "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|3": {
+   "fragments": [
+    "\u2022 Differentiates data types as well as their specific uses"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+     0.527456
+    ],
+    [
+     "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+     0.495069
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4f5c1208-62fd-4e5a-a51e-306c06947e11",
+     0.487081
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|4": {
+   "fragments": [
+    "\u2022 Knows ",
+    " uses selection ",
+    " repetition structures",
+    " adapting them to specific programming situations"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     0.529343
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333",
+     0.505459
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     0.501958
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|5": {
+   "fragments": [
+    "\u2022 W",
+    "ks in group",
+    " articulating tasks whenever necessary"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+     0.522154
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0b144726-21c2-46ed-8d13-c03d27f61604",
+     0.505132
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e97733e8-5bf1-4c21-93c4-8bebbdabc394",
+     0.494906
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|6": {
+   "fragments": [
+    "\u2022 Knows ",
+    " knows how to use web page markup language HTML"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+     0.683378
+    ],
+    [
+     "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+     0.628978
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1de3942b-99d8-41e8-9ef0-fbc9e9f6307b",
+     0.459671
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|7": {
+   "fragments": [
+    "\u2022 Identifies the current languages ",
+    " technologies appropriate f",
+    " web application development"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5c66ce3a-658d-43b1-9d8d-0f39be6c0f2e",
+     0.53982
+    ],
+    [
+     "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+     0.534353
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3d957fb2-b8f4-4b4c-b955-23299c761ad5",
+     0.525823
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|8": {
+   "fragments": [
+    "\u2022 Recognizes ",
+    " knows how to use the style language CSS",
+    " client language JavaScript",
+    " server lanaguages PHP ",
+    " ASP",
+    "NET"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+     0.666469
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f",
+     0.579341
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+     0.572274
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|9": {
+   "fragments": [
+    "\u2022 Is able to develop a responsive web application of medium complexity"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6ad40ca3-dc34-4442-b23f-0b1b28936f56",
+     0.580172
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a4881e54-6055-4e61-855a-0a56ced7cfa3",
+     0.460346
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3d957fb2-b8f4-4b4c-b955-23299c761ad5",
+     0.43799
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|10": {
+   "fragments": [
+    "1",
+    " Introduction to Alg",
+    "ithm"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/eb0e5615-1575-4a86-a1a2-7d39595033c5",
+     0.439362
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f18b3dc3-fc4f-438c-9279-ebcaf2908b20",
+     0.364287
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ed6d03eb-a0a7-48dd-8248-e05e3b41d487",
+     0.35705
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|11": {
+   "fragments": [
+    "1",
+    "2",
+    " Data Structures Representation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+     0.760027
+    ],
+    [
+     "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+     0.647802
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cc9b4fbb-65f1-4c92-9229-1392d03b6e20",
+     0.515649
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|12": {
+   "fragments": [
+    "1",
+    "3",
+    " Sequential",
+    " conditional",
+    " ",
+    " cyclic instructions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+     0.456876
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1dea2f3a-857c-4fc3-b1f8-d5f2015c46a9",
+     0.372648
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e6a73b71-19a3-41f7-bf17-317a2bfde7f3",
+     0.3703
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|13": {
+   "fragments": [
+    "1",
+    "4",
+    " How to code an alg",
+    "ithm"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/eb0e5615-1575-4a86-a1a2-7d39595033c5",
+     0.464348
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     0.398546
+    ],
+    [
+     "http://data.europa.eu/esco/skill/16e995d4-4938-4424-b1e6-1e1d54f4dbc8",
+     0.389117
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|14": {
+   "fragments": [
+    "2",
+    " W",
+    "ld Wide Web"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a57a54b6-2f2e-43e4-9621-b52f4a63cb08",
+     0.520216
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b16bcbcb-1d3f-42b3-a6a5-b91348a72b70",
+     0.439112
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c1f29568-f2bb-49d2-b6c2-28748bd1629b",
+     0.415258
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|15": {
+   "fragments": [
+    "2",
+    "1",
+    " W3C Browsers ",
+    " St",
+    "ards"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e",
+     0.623288
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5c66ce3a-658d-43b1-9d8d-0f39be6c0f2e",
+     0.422602
+    ],
+    [
+     "http://data.europa.eu/esco/skill/abdc7ac8-151f-40c6-bc1a-1e9b4b073290",
+     0.39323
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|16": {
+   "fragments": [
+    "3",
+    " Introduction to Web Programming"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+     0.670232
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f",
+     0.540298
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3d957fb2-b8f4-4b4c-b955-23299c761ad5",
+     0.524527
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|17": {
+   "fragments": [
+    "3",
+    "1",
+    " HyperText Markup Language (HTML)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+     0.728314
+    ],
+    [
+     "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+     0.671213
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+     0.496634
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|18": {
+   "fragments": [
+    "3",
+    "2",
+    " Cascading Style Sheets (CSS)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+     0.735575
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+     0.679602
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5",
+     0.501418
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|19": {
+   "fragments": [
+    "3",
+    "3",
+    " Web programming languages"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+     0.695546
+    ],
+    [
+     "http://data.europa.eu/esco/skill/495ce586-09d7-4cec-83d7-2821be6590c4",
+     0.648975
+    ],
+    [
+     "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     0.635977
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|20": {
+   "fragments": [
+    "3",
+    "4",
+    " Responsive web application development framew",
+    "ks"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6ad40ca3-dc34-4442-b23f-0b1b28936f56",
+     0.590151
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067",
+     0.452782
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8c88d336-c249-4537-b26e-d679a85c4b9b",
+     0.426759
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|21": {
+   "fragments": [
+    "4",
+    " Web Application Development"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5c66ce3a-658d-43b1-9d8d-0f39be6c0f2e",
+     0.53982
+    ],
+    [
+     "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+     0.534353
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3d957fb2-b8f4-4b4c-b955-23299c761ad5",
+     0.525823
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|22": {
+   "fragments": [
+    "4",
+    "1",
+    " Front-End Development"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+     0.607323
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ed1d8bd4-cd2a-4c64-b665-56d70651026c",
+     0.482077
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8c88d336-c249-4537-b26e-d679a85c4b9b",
+     0.45029
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb"
+   ],
+   "native_0.8": []
+  },
+  "programming-fundamentals|23": {
+   "fragments": [
+    "4",
+    "2",
+    " Back-Office Development"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/58783f72-5098-4807-b1d1-954ec2ae94c4",
+     0.468475
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8fdf4273-d8ce-47a2-b461-45cb1282ef36",
+     0.417478
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c58050e1-0774-4097-93d2-07dd7ba6a27a",
+     0.403527
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "programming-fundamentals|24": {
+   "fragments": [
+    "4",
+    "3",
+    " St",
+    "age layer"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4ae00a8e-9f47-46da-b1c8-3641a29d9483",
+     0.365288
+    ],
+    [
+     "http://data.europa.eu/esco/skill/bbff1ad2-cdb9-4def-9c16-1d36af146a30",
+     0.352801
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9aa2a1cb-37a6-4f3b-9610-0dadee1ec8ed",
+     0.310893
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|0": {
+   "fragments": [
+    "Introdu\u00e7\u00e3o \u00e0 Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism",
+    " M",
+    "e specifically ",
+    " the purpose of this course is to apply basic microeconomics ",
+    " macroeconomics concepts to tourism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7cacd304-996d-47d1-88ef-4ddb9ce102bd",
+     0.671958
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.617645
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.601074
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+    "http://data.europa.eu/esco/skill/7cacd304-996d-47d1-88ef-4ddb9ce102bd"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|1": {
+   "fragments": [
+    "It is intended to provide students with basic competences that makes them m",
+    "e qualified to deal professionally with the new challenges ",
+    " dem",
+    "s that tourism sect",
+    " faces"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.486219
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3dcf0635-4060-4ad9-9864-6ae4241a3609",
+     0.478306
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a7c51c48-802c-44ee-a40e-79b18b1d4365",
+     0.474161
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|2": {
+   "fragments": [
+    "\u2022 Underst",
+    " various concepts relevant in the context of tourism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.688458
+    ],
+    [
+     "http://data.europa.eu/esco/skill/350c932d-f9b3-4adb-a5cc-cd5cff4a1912",
+     0.685813
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+     0.655857
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|3": {
+   "fragments": [
+    "\u2022 Apply the key concepts ",
+    " techniques of economics to the analysis of the tourism market"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.722771
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ceb175c2-fcf3-400e-833a-0a7b25131be7",
+     0.603754
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.578044
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|4": {
+   "fragments": [
+    "\u2022 Identifify ",
+    " interpret a set of indicat",
+    "s related to tourism economics"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.626564
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.587155
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.5515
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|5": {
+   "fragments": [
+    "\u2022 Recognize tourism as one of the key sect",
+    "s of development in all countries ",
+    " a maj",
+    " source of income",
+    " jobs ",
+    " wealth creation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/88c7c736-8f5f-4f39-a0ad-83e0b91cebe1",
+     0.60323
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.59454
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899e57b3-b1a6-44c6-95d8-faa058294366",
+     0.570584
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/88c7c736-8f5f-4f39-a0ad-83e0b91cebe1"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|6": {
+   "fragments": [
+    "\u2022 Underst",
+    " how tourism can contribute to the Sustainable Development Goals"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6c2182f9-9068-42e8-8855-31252d62fbb0",
+     0.707771
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8318ca1f-117e-4a21-a07a-5d7515a21035",
+     0.705972
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271",
+     0.702208
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/6c2182f9-9068-42e8-8855-31252d62fbb0"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|7": {
+   "fragments": [
+    "\u2022 Recognize the imp",
+    "tance of innovation in tourism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1",
+     0.555454
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6a8e9cfe-b337-406b-8549-7db7cdc93c96",
+     0.541766
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.533173
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|8": {
+   "fragments": [
+    "1",
+    " Basic principles of economic analysis"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2a0efd9a-4a60-4edc-8561-f2754d24eeb8",
+     0.628446
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fcb2b5f4-3a64-42f2-987a-073bea986104",
+     0.55948
+    ],
+    [
+     "http://data.europa.eu/esco/skill/88af9294-b697-4687-ae19-aefbb6234dfa",
+     0.546381
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/2a0efd9a-4a60-4edc-8561-f2754d24eeb8"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|9": {
+   "fragments": [
+    "2",
+    " The",
+    "etical framew",
+    "k ",
+    " conceptualization of tourism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.637391
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.621382
+    ],
+    [
+     "http://data.europa.eu/esco/skill/350c932d-f9b3-4adb-a5cc-cd5cff4a1912",
+     0.616299
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|10": {
+   "fragments": [
+    "3",
+    " Evolution of tourism in P",
+    "tugal ",
+    " at international level"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.614002
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.57091
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.567167
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|11": {
+   "fragments": [
+    "4",
+    " Tourist motivations"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.575352
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.570088
+    ],
+    [
+     "http://data.europa.eu/esco/skill/350c932d-f9b3-4adb-a5cc-cd5cff4a1912",
+     0.552771
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|12": {
+   "fragments": [
+    "5",
+    " The tourism market"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.772301
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.662996
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.651971
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|13": {
+   "fragments": [
+    "5",
+    "1 Economic analysis of tourism dem",
+    " ",
+    " supply"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271",
+     0.579406
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.579368
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+     0.568369
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|14": {
+   "fragments": [
+    "5",
+    "2 The price mechanism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1c460d2d-90c6-4fc9-ad49-febb6e15605a",
+     0.522012
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2fb2d647-05c1-4e6f-9d4f-62e813db2954",
+     0.515529
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7ee9fb56-91b1-4363-b51f-ea54ae1b5761",
+     0.499209
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|15": {
+   "fragments": [
+    "5",
+    "3 Market structures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e5635e02-2d34-4a8c-b8ca-556d45e9b20e",
+     0.507558
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f130eab9-64a5-47f8-a63e-e4788aa935ce",
+     0.500258
+    ],
+    [
+     "http://data.europa.eu/esco/skill/62bf2e21-2613-47f1-a624-fe0fc925e671",
+     0.499341
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|16": {
+   "fragments": [
+    "5",
+    "4 Governmental interventation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5c003e77-867f-4213-b7e9-0a4671362646",
+     0.459998
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0afb2715-a6ee-4ad9-ac8a-fb904dd99b61",
+     0.427863
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4a8d4671-65e7-4660-a990-28ce6d93ffda",
+     0.422317
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|17": {
+   "fragments": [
+    "6",
+    " Tourism Satellite Account"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4b406514-b3ed-4906-a347-7ebe6be52450",
+     0.495722
+    ],
+    [
+     "http://data.europa.eu/esco/skill/899286f4-327f-4e16-aa02-5256a9c7f678",
+     0.471305
+    ],
+    [
+     "http://data.europa.eu/esco/skill/350c932d-f9b3-4adb-a5cc-cd5cff4a1912",
+     0.460249
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "tourism-economics|18": {
+   "fragments": [
+    "7",
+    " The economic impact of tourism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+     0.724475
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+     0.620352
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271",
+     0.614675
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646"
+   ],
+   "native_0.8": []
+  },
+  "tourism-economics|19": {
+   "fragments": [
+    "8",
+    " Other topics of tourism economics- sustainability ",
+    " innovation in tourism"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271",
+     0.705788
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6c2182f9-9068-42e8-8855-31252d62fbb0",
+     0.639362
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+     0.626303
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1",
+    "http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271"
+   ],
+   "native_0.8": []
+  }
+ }
+}

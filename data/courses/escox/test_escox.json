@@ -1,0 +1,2537 @@
+{
+ "meta": {
+  "package": "esco-skill-extractor",
+  "version": "0.1.18",
+  "model": "all-MiniLM-L6-v2",
+  "default_threshold": 0.6,
+  "thresholds_run": [
+   0.6,
+   0.8
+  ],
+  "skills": 13939,
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "sentence_transformers": "6.3.0",
+  "lines": 108
+ },
+ "lines": {
+  "energia-nos-edificios|0": {
+   "fragments": [
+    "\u2022 Underst",
+    " a building as an energy system (with particular emphasis on the thermal component",
+    " i",
+    "e",
+    " climate control ",
+    " its applicable regulat",
+    "y constraints)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2307b2e5-433d-4168-b486-fddb2b5ce129",
+     0.651285
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+     0.598477
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2bc626f8-32ce-4131-9f65-c52929d55a95",
+     0.584564
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/2307b2e5-433d-4168-b486-fddb2b5ce129"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|1": {
+   "fragments": [
+    "\u2022 Use dynamic simulation tools of energy consumption of buildings in the design ",
+    " analysis of these systems"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.769233
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.616346
+    ],
+    [
+     "http://data.europa.eu/esco/skill/bf9a2403-850d-4dd3-b266-edaabebc8ab0",
+     0.604085
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|2": {
+   "fragments": [
+    "\u2022 relate current regulation (SCE) to the two objectives listed above"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/981616a1-2718-419c-b99f-53460cd873a8",
+     0.48978
+    ],
+    [
+     "http://data.europa.eu/esco/skill/13e3ad0e-7e5b-4499-885a-5f7dbfe3fc03",
+     0.466668
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3a5231a0-8c30-48ee-b671-08e2debd4441",
+     0.466251
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|3": {
+   "fragments": [
+    "1",
+    " Regulat",
+    "y Framew",
+    "k (Climatization)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d27ed742-4452-4670-8e4d-a6c81d8f7ef5",
+     0.321452
+    ],
+    [
+     "http://data.europa.eu/esco/skill/945b8655-5577-4c3a-946a-842d4527afa8",
+     0.309557
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3936cc7d-d045-4eb0-b951-b862a072c0a2",
+     0.297977
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|4": {
+   "fragments": [
+    "2",
+    " Dynamic Simulation of Building Energy Consumption"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.750793
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.525737
+    ],
+    [
+     "http://data.europa.eu/esco/skill/46454506-fb7c-4ad7-84e0-d4a6a5589ea1",
+     0.505763
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|5": {
+   "fragments": [
+    "\u2022 The",
+    "etical principles"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fe30a4b0-1a99-4fc7-afff-b162b8c834ba",
+     0.542453
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6db3ac8e-8636-4ced-965b-75e35c3193c3",
+     0.486385
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3586cb90-3fff-48ae-847b-e28a6680a87a",
+     0.448696
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|6": {
+   "fragments": [
+    "\u2022 Available Software"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9",
+     0.484751
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cf310cff-0d28-4dbc-9dbb-cc500a3196c2",
+     0.479576
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c31a222b-de0b-490c-82b8-472167cb0ba5",
+     0.479142
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|7": {
+   "fragments": [
+    "\u2022 Geometry definition",
+    " thermal zoning"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+     0.596228
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8a16add0-6faa-4387-896c-ee641568d89f",
+     0.555202
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ef010091-ddce-410d-9864-9276ef6fe390",
+     0.491744
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|8": {
+   "fragments": [
+    "3",
+    " Passive Building"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/27ad6528-0914-4049-87c0-2f05791d0e2e",
+     0.459067
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9c07b3e2-b919-4594-b6f2-e01df6e9390f",
+     0.448978
+    ],
+    [
+     "http://data.europa.eu/esco/skill/46454506-fb7c-4ad7-84e0-d4a6a5589ea1",
+     0.446805
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|9": {
+   "fragments": [
+    "Thermal Component"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0",
+     0.611328
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a7671dcb-40fa-40fc-a278-c6d068ee13e9",
+     0.591938
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e4f6279f-2ae3-49bd-b0ab-b8d6b86c38a1",
+     0.504117
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|10": {
+   "fragments": [
+    "\u2022 The Opaque ",
+    " Glazed Envelope"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7b91325d-0a21-4c3a-9bdd-59040e785ad2",
+     0.49812
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8417ca3f-dedc-4bc8-b86f-4e8009ce00f5",
+     0.485051
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0156865e-5010-4908-8e0f-ce3aebc2d136",
+     0.420856
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|11": {
+   "fragments": [
+    "\u2022 The inertia"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a",
+     0.345686
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7e234724-ac35-4a27-824d-90ce6d48cdcc",
+     0.342785
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e8c81e5f-bd2c-494a-9c71-b725c3a600e2",
+     0.318795
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|12": {
+   "fragments": [
+    "4",
+    " Active Building Thermal Component"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0",
+     0.603308
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2307b2e5-433d-4168-b486-fddb2b5ce129",
+     0.530828
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+     0.513497
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|13": {
+   "fragments": [
+    "\u2022 Centralized Solutions ",
+    " Decentralized Solutions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/251b5528-693c-4ef9-a7f6-9924bb8d7ef8",
+     0.546176
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0e5affa0-705e-4b19-94e8-19e902e0287d",
+     0.479768
+    ],
+    [
+     "http://data.europa.eu/esco/skill/770d4956-b5e0-4d44-bf42-3a766b232c5d",
+     0.438708
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|14": {
+   "fragments": [
+    "\u2022 Direct expansion systems ",
+    " hydronic systems"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fec07ca8-9421-4dfd-b1b4-d82f934ed3c1",
+     0.511697
+    ],
+    [
+     "http://data.europa.eu/esco/skill/67bdd7f8-761e-4cb5-a561-be8e268a4f0a",
+     0.510759
+    ],
+    [
+     "http://data.europa.eu/esco/skill/50e6eba0-4440-4ba5-bb58-3ee78a96e29b",
+     0.500634
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|15": {
+   "fragments": [
+    "All air systems ",
+    " indirect systems"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/cdd8b6b2-2fd9-453c-8d62-8a1dc6efcd49",
+     0.523859
+    ],
+    [
+     "http://data.europa.eu/esco/skill/539edd73-5c9b-4498-96f2-68a9cd2e6073",
+     0.504878
+    ],
+    [
+     "http://data.europa.eu/esco/skill/937ee7bd-3824-4581-97d5-e28dbee6f71c",
+     0.50283
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|16": {
+   "fragments": [
+    "Minimum Design Requirements (RECS)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5cede168-97f8-47a4-89fd-8f7188c55c5d",
+     0.524566
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f519caf2-a69f-4357-a8b7-d992e4bfdae3",
+     0.489256
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b5d7adfd-b8ad-4f12-88fa-e2d161c0b296",
+     0.452568
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|17": {
+   "fragments": [
+    "\u2022 Auxiliary systems: ventilation",
+    " pumping",
+    " filtration ",
+    " energy accumulation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/539edd73-5c9b-4498-96f2-68a9cd2e6073",
+     0.662268
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4c72749b-c2c8-47b6-8330-5ebb22862314",
+     0.555054
+    ],
+    [
+     "http://data.europa.eu/esco/skill/89f40647-69e8-427a-8671-8621024311fd",
+     0.549353
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/539edd73-5c9b-4498-96f2-68a9cd2e6073"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|18": {
+   "fragments": [
+    "\u2022 Sensitive ",
+    " Latent Thermal Loads"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0",
+     0.430678
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a7671dcb-40fa-40fc-a278-c6d068ee13e9",
+     0.43037
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fd85fb40-02d8-4f10-a287-6277126e16f5",
+     0.402377
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|19": {
+   "fragments": [
+    "\u2022 Natural ",
+    " artificial lighting"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+     0.77381
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd",
+     0.727437
+    ],
+    [
+     "http://data.europa.eu/esco/skill/829d1376-41bf-4c41-9bc3-62dce647677c",
+     0.639425
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|20": {
+   "fragments": [
+    "\u2022 Implications of lighting in climate control"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/909eef58-7961-4422-8116-a3af670e38b6",
+     0.531255
+    ],
+    [
+     "http://data.europa.eu/esco/skill/54ed4a0d-6bbe-4480-b594-80481f0d880b",
+     0.479427
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c39b8441-359e-4cf9-8a52-c5f6dd918813",
+     0.454695
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|21": {
+   "fragments": [
+    "6",
+    " Energy efficiency in buildings"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.66336
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.626678
+    ],
+    [
+     "http://data.europa.eu/esco/skill/885808f7-f42b-406e-95f2-28efcd45ddda",
+     0.606616
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|22": {
+   "fragments": [
+    "\u2022 Solar ",
+    "ientation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8570573a-937b-406a-b4b2-1def0387d0d1",
+     0.496803
+    ],
+    [
+     "http://data.europa.eu/esco/skill/05e5e14f-ffa6-4106-b311-c6335ccc2bd2",
+     0.461916
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c4867766-50f8-489e-98d7-262da5589c0a",
+     0.44819
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|23": {
+   "fragments": [
+    "\u2022 passive ",
+    " active solutions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a17286c5-238d-4f0b-bc24-29e9121345de",
+     0.404413
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ef7562b2-f176-4d7c-a0b2-27ae8cce0b7d",
+     0.365248
+    ],
+    [
+     "http://data.europa.eu/esco/skill/75d8e5d9-bef3-418b-9011-01bff9f27207",
+     0.336413
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|24": {
+   "fragments": [
+    "7",
+    " Existing Buildings"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d36178d1-07fa-44c5-8b19-0ca637256261",
+     0.550767
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ef2adfe8-d7a5-465d-bbe6-8f9e913ae7ed",
+     0.524689
+    ],
+    [
+     "http://data.europa.eu/esco/skill/34921476-4b44-4912-bc6b-bc7c47cf69d9",
+     0.519932
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|25": {
+   "fragments": [
+    "\u2022 Energy rehabilitation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/87669743-a291-4ea0-9a50-cac60d45649c",
+     0.517011
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2435cec5-38ed-4ec2-8cbe-57381ffcf353",
+     0.507496
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3fe9d11d-eae3-4e89-82ef-bf2187808b32",
+     0.485064
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|26": {
+   "fragments": [
+    "\u2022 Energy audit in buildings"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/885808f7-f42b-406e-95f2-28efcd45ddda",
+     0.691371
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0ad6d5e8-593f-4191-843c-439b23a468ca",
+     0.571155
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7d7221d4-4d64-49e8-94a6-a3b19b7c3455",
+     0.560732
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/885808f7-f42b-406e-95f2-28efcd45ddda"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|27": {
+   "fragments": [
+    "\u2022 The role of dynamic simulation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+     0.681693
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6b4f794c-062e-4e05-863a-ae1bad44f395",
+     0.502215
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a432ffcd-b58d-4417-836c-ea3282b626ca",
+     0.499689
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f"
+   ],
+   "native_0.8": []
+  },
+  "energia-nos-edificios|28": {
+   "fragments": [
+    "\u2022 Validation of dynamic building models"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/01895f13-1989-4756-80d6-9b9ee19ddb32",
+     0.578821
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.550089
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6c190890-d5ab-46ab-915b-04e995dc0d76",
+     0.520027
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|0": {
+   "fragments": [
+    "It is imp",
+    "tant that the student underst",
+    "s the process of the design methodology",
+    " the imp",
+    "tance of each one ",
+    " its active position (like a designer) in front of contexts ",
+    " design choices"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/33a0a2ea-025e-4107-8717-39ac45b3b78c",
+     0.664114
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7159e587-c7cb-4ec0-a662-03e1dee2cccb",
+     0.645371
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7364cc39-b9c0-449f-9416-57723e2fd9c4",
+     0.602327
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/33a0a2ea-025e-4107-8717-39ac45b3b78c"
+   ],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|1": {
+   "fragments": [
+    "The student should also have an appreciation of the overall ",
+    " global impact of products on a contemp",
+    "ary sustainability perspective"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4c3ab565-747c-4db3-8c47-79e8d6f98cf4",
+     0.492836
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6fe019dd-027f-45f3-b19c-d27f7ae00980",
+     0.464485
+    ],
+    [
+     "http://data.europa.eu/esco/skill/97725325-5287-4ebb-9f83-1ba2c38f465c",
+     0.462915
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|2": {
+   "fragments": [
+    "It must to demonstrate underst",
+    "ing ",
+    " knowledge about the different styles / movements that have occurred in the hist",
+    "y of design in articulation with the respective contexts"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/3812bbb9-4053-4685-aed5-af825d809501",
+     0.521915
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c0733631-0c5e-4b5c-a291-aad52ca493ce",
+     0.517757
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8",
+     0.504125
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|3": {
+   "fragments": [
+    "1",
+    " Context hist",
+    "ical product concept"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd",
+     0.34904
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1ea17ca5-3550-408c-8500-7d18dfffee93",
+     0.333891
+    ],
+    [
+     "http://data.europa.eu/esco/skill/373be061-01a2-421b-abf0-269ac36e847d",
+     0.329149
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|4": {
+   "fragments": [
+    "2",
+    " Methods f",
+    " the product design"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fd4386c5-96f0-4c6e-970c-c08729ae0cc6",
+     0.568147
+    ],
+    [
+     "http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176",
+     0.560842
+    ],
+    [
+     "http://data.europa.eu/esco/skill/03b9453e-d14d-46bc-baf5-f6a6fbaa3bb7",
+     0.55716
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|5": {
+   "fragments": [
+    "3",
+    " The movements ",
+    " currents of design in the XX century"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1",
+     0.586049
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a38ce4b3-dcd6-40a2-b33b-bbc63ec0e54f",
+     0.561976
+    ],
+    [
+     "http://data.europa.eu/esco/skill/214f5792-a3a2-4995-a6cf-0fa3a96fc23d",
+     0.535594
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|6": {
+   "fragments": [
+    "4",
+    " Functions of products ",
+    " design configuration elements"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9",
+     0.56729
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1019423b-3368-4f83-b24f-19e5fa23e816",
+     0.528466
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b87f6102-5bab-4e99-a5d8-11b6be1b99c2",
+     0.506814
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|7": {
+   "fragments": [
+    "5",
+    " Design ",
+    " Globalization: emerging concepts",
+    " facts ",
+    " figures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/88c7c736-8f5f-4f39-a0ad-83e0b91cebe1",
+     0.584387
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f058bf62-70d1-4f5e-be2a-8b26fac24a96",
+     0.562844
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7fb699d9-182a-430e-b7a0-6d8ed05c284b",
+     0.549559
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "fundamentos-do-design|8": {
+   "fragments": [
+    "6",
+    " Contemp",
+    "ary design trends"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1",
+     0.458354
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b0096dc5-2e2d-4bc1-8172-05bf486c3968",
+     0.440148
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0d90f823-6f6a-44df-8ab0-1771300d9660",
+     0.431424
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|0": {
+   "fragments": [
+    "Provide basic skills in the areas of evolution of Architecture ",
+    " Interaction with evolution of building structures",
+    " constructive systems ",
+    " the materials",
+    " which facilitate the levels of intrusiveness ",
+    " maintenance of the integrity of Built Heritage:"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd",
+     0.623912
+    ],
+    [
+     "http://data.europa.eu/esco/skill/3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907",
+     0.58091
+    ],
+    [
+     "http://data.europa.eu/esco/skill/79b40172-4439-4812-b6f6-67557a1bbf17",
+     0.567737
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd"
+   ],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|1": {
+   "fragments": [
+    "\u2022 Underst",
+    " the relationship between hist",
+    "y ",
+    " the culture of the materials (from vernacular to industry)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0590ae63-2218-4ef9-9753-4393487772b3",
+     0.455245
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5333761a-9a0e-4150-ac1d-6ff8111e37a8",
+     0.438985
+    ],
+    [
+     "http://data.europa.eu/esco/skill/07ebe761-763e-4bf8-8cb7-c16da0d66981",
+     0.430122
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|2": {
+   "fragments": [
+    "\u2022 To know the Hist",
+    "y of Architecture",
+    " the interaction with the evolution of the Structures ",
+    " the constructive systems",
+    " f",
+    " the analysis ",
+    " inspection"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     0.669855
+    ],
+    [
+     "http://data.europa.eu/esco/skill/50f2d23c-b3fb-48a5-967b-14fd0a6dd205",
+     0.628914
+    ],
+    [
+     "http://data.europa.eu/esco/skill/59a317ae-8b75-4ee3-9942-cceb10b39d4a",
+     0.622862
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/70159320-b7f9-4d3e-9f00-99e0adf3f77e"
+   ],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|3": {
+   "fragments": [
+    "\u2022 Identify the moments of the introduction of materials ",
+    " technologies",
+    " f",
+    " their approximate dating",
+    " in supp",
+    "t of surveys ",
+    " sampling f",
+    " lab",
+    "at",
+    "y analysis"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7fc4c18a-68f3-425a-aadf-f83633be47a1",
+     0.569024
+    ],
+    [
+     "http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9",
+     0.559414
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0c1bbbd7-7827-4594-9254-a4b91cb8163f",
+     0.558917
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|4": {
+   "fragments": [
+    "\u2022 Register ",
+    " analyse buildings",
+    " compile inf",
+    "mation f",
+    " the systematization of archival inf",
+    "mation ",
+    " technical visits to database"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/98119761-07b9-4e27-ae16-23586ab4becb",
+     0.688356
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c5afeb33-4291-44c9-a89a-373185d0bfef",
+     0.588403
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b554b1fd-cb47-4a59-8d22-85f9d074a473",
+     0.562608
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/98119761-07b9-4e27-ae16-23586ab4becb"
+   ],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|5": {
+   "fragments": [
+    "\u2022 Identify cultural ",
+    " patrimonial values of old buildings ",
+    " structures",
+    " as a basis f",
+    " decision of levels of intrusiveness ",
+    " maintenance of integrity ",
+    " authenticity in the intervention"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/98a999db-72d5-4657-a0b0-2f850afd4368",
+     0.545593
+    ],
+    [
+     "http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519",
+     0.526305
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a1a8e4ae-f1e3-44aa-9067-e587e69634cd",
+     0.523091
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|6": {
+   "fragments": [
+    "- F",
+    "ms of registration",
+    " codification ",
+    " st",
+    "ardization of design ",
+    " inf",
+    "mation f",
+    " the database f",
+    " the construction of old buildings"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/cc173f61-3386-44c5-a048-3889e1ec9114",
+     0.496843
+    ],
+    [
+     "http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6",
+     0.49555
+    ],
+    [
+     "http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54",
+     0.495368
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|7": {
+   "fragments": [
+    "- The evolution of the supp",
+    "ting structures ",
+    " the Vernacular ",
+    " Auth",
+    " Architecture"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/80c042de-bc1a-4d78-b266-35bc80ba3093",
+     0.587963
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9",
+     0.554353
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86",
+     0.552901
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|8": {
+   "fragments": [
+    "- The Evolution of Non-Supp",
+    "ting Structures ",
+    " Architecture"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/80c042de-bc1a-4d78-b266-35bc80ba3093",
+     0.587963
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9",
+     0.554352
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86",
+     0.552901
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|9": {
+   "fragments": [
+    "CHAP IV - The evolution of the application of coating materials ",
+    " its value in the characterization by time of Architecture"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a311f8ae-8244-45ef-9c3a-40e767940942",
+     0.489626
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9b5297a6-baa9-481d-b508-82287b0a6e5f",
+     0.488091
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86",
+     0.485508
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas|10": {
+   "fragments": [
+    "CHAP V - Constructive details of built heritage (on-site ",
+    " archival-based)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5119a6dd-64ca-48e5-a906-85b9ab84aefd",
+     0.570063
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6e3e5c17-0d46-4376-9928-8dbaaea27164",
+     0.563016
+    ],
+    [
+     "http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd",
+     0.542104
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|0": {
+   "fragments": [
+    "Achieve the targets mentioned in the objectives"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/c09bf6d4-f8a7-40f3-aead-ef01643f2352",
+     0.605495
+    ],
+    [
+     "http://data.europa.eu/esco/skill/db9463b7-5c24-46d2-8419-002e03bae1dc",
+     0.598456
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fc54bd7f-0c03-4fdd-af8c-5eb4021e716d",
+     0.573406
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/c09bf6d4-f8a7-40f3-aead-ef01643f2352"
+   ],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|1": {
+   "fragments": [
+    "Territ",
+    "y\u2019s urbanization ",
+    " edification:"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/17702c40-e963-4593-847e-a332b1c9357e",
+     0.383215
+    ],
+    [
+     "http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.364644
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.33363
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|2": {
+   "fragments": [
+    "agents ",
+    " processes"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/940a70fa-7c58-423b-8d03-34920b59f0f7",
+     0.572831
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0ba0717c-3a7a-45a3-834c-59c554e56c72",
+     0.559425
+    ],
+    [
+     "http://data.europa.eu/esco/skill/9e84a506-df06-4be3-874a-fa01293e3dd5",
+     0.555873
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|3": {
+   "fragments": [
+    "property rights ",
+    " l",
+    "ed revenue"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/b1a1149a-9bc5-468d-9d09-f6d171cfd619",
+     0.48986
+    ],
+    [
+     "http://data.europa.eu/esco/skill/379ec127-c158-4ce3-90dc-9996678bf05c",
+     0.480696
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f1621a21-ea45-4ee0-b738-5a5ca3882184",
+     0.478006
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|4": {
+   "fragments": [
+    "typology ",
+    " costs of public infra-structure"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+     0.585141
+    ],
+    [
+     "http://data.europa.eu/esco/skill/05e432cf-ac9d-4596-8b1b-2cea064e801e",
+     0.535849
+    ],
+    [
+     "http://data.europa.eu/esco/skill/080a3bf6-c8e8-481e-b97e-8fbc964ebab7",
+     0.459768
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|5": {
+   "fragments": [
+    "Urbanistic tools (overview with reference to several countries):"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.506604
+    ],
+    [
+     "http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.479777
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b4b28d82-0a26-4b1c-a932-38d4378c189e",
+     0.45108
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|6": {
+   "fragments": [
+    "n",
+    "mative referential"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d",
+     0.361518
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1b7c716e-af95-4cda-a42f-6479c8b139f5",
+     0.304494
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e23c32a2-eff1-4d77-b2b0-724a3a600a95",
+     0.299606
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|7": {
+   "fragments": [
+    "real estate taxation policy"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/77e1563f-84fb-48dd-98f2-59a4e33908ca",
+     0.647196
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ccbdd86c-852c-4e82-998f-4f31e5735845",
+     0.480602
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b5feaf25-3975-4e74-85fd-4470e344ba2e",
+     0.440494
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/77e1563f-84fb-48dd-98f2-59a4e33908ca"
+   ],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|8": {
+   "fragments": [
+    "urbanistic licensing ",
+    " promoters\u2019 duties"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/d3050294-0ab4-4377-a46f-80d894d72228",
+     0.499412
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4cf23ce3-e157-4261-aa5f-dd7b14148a60",
+     0.476724
+    ],
+    [
+     "http://data.europa.eu/esco/skill/81e812e6-cf9e-4166-9b3c-b0b8492fe354",
+     0.451041
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|9": {
+   "fragments": [
+    "public urbanistic executions"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/992b79df-dc2b-4c64-ab1c-c43e610e62f8",
+     0.432019
+    ],
+    [
+     "http://data.europa.eu/esco/skill/b1daf957-3424-40e6-870c-d00d4317a45e",
+     0.410161
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ef5ac37b-f46d-40fe-8fba-f47ee34a6779",
+     0.380625
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|10": {
+   "fragments": [
+    "urbanistic executions in partnerships"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8c1e6867-3404-4676-ab79-8ad6fa55d9a4",
+     0.377506
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ab1b190f-754c-4a7a-b70b-f6ef6bbdcb68",
+     0.373954
+    ],
+    [
+     "http://data.europa.eu/esco/skill/992b79df-dc2b-4c64-ab1c-c43e610e62f8",
+     0.366116
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|11": {
+   "fragments": [
+    "P",
+    "tuguese urbanistic legislation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+     0.463989
+    ],
+    [
+     "http://data.europa.eu/esco/skill/48c82c54-fc6d-48f3-91f5-c9adc2a70f4b",
+     0.409923
+    ],
+    [
+     "http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.409019
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|12": {
+   "fragments": [
+    "Practical endeavours in urbanistic execution:"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/992b79df-dc2b-4c64-ab1c-c43e610e62f8",
+     0.375393
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c2c8566a-ad52-4c28-b963-029d36a65111",
+     0.37154
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ef5ac37b-f46d-40fe-8fba-f47ee34a6779",
+     0.370027
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|13": {
+   "fragments": [
+    "contact with real estate markets"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6f6163dc-a801-416c-86e9-ce857d71c24d",
+     0.578194
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e77cbe19-1830-4c24-b43e-38767929e75a",
+     0.565953
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c1013d55-b503-428f-aa58-f45412350e28",
+     0.491192
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|14": {
+   "fragments": [
+    "f",
+    "mulating execut",
+    "y ",
+    " equal distribution guidelines",
+    " in articulation with urban design"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.474897
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c0733631-0c5e-4b5c-a291-aad52ca493ce",
+     0.455787
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5cede168-97f8-47a4-89fd-8f7188c55c5d",
+     0.441601
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "legislacao-e-administracao-urbanistica|15": {
+   "fragments": [
+    "Thoeretical essays on how to use urbanistic instruments f",
+    " solving existing problems in P",
+    "tuguese cities"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/03b9b491-fc9b-4868-914a-bf7cd47b5041",
+     0.481169
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a32e7fb1-af9e-4c09-8ea7-72b7442e9cda",
+     0.464263
+    ],
+    [
+     "http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869",
+     0.461029
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|0": {
+   "fragments": [
+    "The contents of this discipline focus on the knowledge of concepts ",
+    " principles relatively to a set of procedures of assessment in physical therapy"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/c983dbc8-8b2e-4f7e-aa66-f9042a898ea8",
+     0.542529
+    ],
+    [
+     "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.523711
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1b6a5461-942e-43a0-a521-c6ef1e3ef66d",
+     0.507252
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|1": {
+   "fragments": [
+    "The objectives go through the knowledge of these concepts ",
+    " principles",
+    " the clinical reasoning behind the decision-making ",
+    " its consequent practical implementation"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+     0.703946
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fe30a4b0-1a99-4fc7-afff-b162b8c834ba",
+     0.604842
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d5145a9a-602e-40bf-b3e1-f04cf9c3ef86",
+     0.602619
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+    "http://data.europa.eu/esco/skill/fe30a4b0-1a99-4fc7-afff-b162b8c834ba"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|2": {
+   "fragments": [
+    "Thus",
+    " it is believed that there is consistency between the objectives ",
+    " program content "
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/96a67da1-881f-4d09-927e-ac75fcff4d93",
+     0.613219
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9",
+     0.531916
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     0.519678
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/96a67da1-881f-4d09-927e-ac75fcff4d93"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|3": {
+   "fragments": [
+    "1",
+    " Assessment method"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.672712
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ca1844f3-933d-468f-9c2a-ae67c618ce88",
+     0.521773
+    ],
+    [
+     "http://data.europa.eu/esco/skill/cb65d537-9a5e-4e73-914f-f4ed2b67301c",
+     0.518291
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|4": {
+   "fragments": [
+    "Subjective assessment"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/a90fa5ff-5b4f-4152-8160-ad80a6d3d13e",
+     0.496405
+    ],
+    [
+     "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.490534
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7dd94ad3-13d6-43fe-8b94-51fcbf67ced9",
+     0.486087
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|5": {
+   "fragments": [
+    "Objective assessment"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/0b82924b-6741-4d58-b38d-16731cb14f53",
+     0.587932
+    ],
+    [
+     "http://data.europa.eu/esco/skill/aa2a10db-ba2d-4e2c-a6e0-14848c64c10b",
+     0.544587
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f1f5093b-0b26-4d59-984b-0531c6ccf205",
+     0.536932
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|6": {
+   "fragments": [
+    "2",
+    " Assessment of posture",
+    " pain ",
+    " gait analysis"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/96d04e79-b290-4275-8ca2-df5ff4845737",
+     0.574481
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f1e1a05d-49a6-492f-ae99-88533ef26d13",
+     0.570943
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6eae917f-7ff1-4ef5-9cdf-82a0d0d83593",
+     0.459453
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|7": {
+   "fragments": [
+    "Characterization/ differentiation of diverse types of pain"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ee4d0595-5b1e-490d-bd66-5fa3688ec323",
+     0.466813
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c0c08d3e-3215-4197-ac64-00a4f7371d80",
+     0.406527
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6a1092f5-e5f6-4f34-a5b4-64b350104987",
+     0.396231
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|8": {
+   "fragments": [
+    "Identification ",
+    " distinction of different types of postures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95",
+     0.538978
+    ],
+    [
+     "http://data.europa.eu/esco/skill/aa3b806d-1ea6-49f9-ae8b-b30bb66f3b36",
+     0.53769
+    ],
+    [
+     "http://data.europa.eu/esco/skill/96d04e79-b290-4275-8ca2-df5ff4845737",
+     0.517323
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|9": {
+   "fragments": [
+    "Posture deviations ",
+    " consequences"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/96d04e79-b290-4275-8ca2-df5ff4845737",
+     0.510912
+    ],
+    [
+     "http://data.europa.eu/esco/skill/95a2acfe-3399-447d-bce1-bbe7c1643703",
+     0.47596
+    ],
+    [
+     "http://data.europa.eu/esco/skill/e6b31fc5-97c4-45b3-bb5b-5c93e5711d5d",
+     0.461993
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|10": {
+   "fragments": [
+    "Assessment ",
+    " rec",
+    "ding"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.614974
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f",
+     0.540279
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d56a2182-14e0-4319-ab2f-0133aa67672b",
+     0.532828
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|11": {
+   "fragments": [
+    "Gait analysis"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f1e1a05d-49a6-492f-ae99-88533ef26d13",
+     0.570943
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b",
+     0.45376
+    ],
+    [
+     "http://data.europa.eu/esco/skill/d5a7a793-78d2-4a11-baa1-1c9376f5e508",
+     0.4335
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|12": {
+   "fragments": [
+    "3",
+    " Human movement assessment"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35",
+     0.535261
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95",
+     0.532604
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b",
+     0.498948
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|13": {
+   "fragments": [
+    "The",
+    "y of the assessment ",
+    " rec",
+    "ding"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ca1844f3-933d-468f-9c2a-ae67c618ce88",
+     0.465797
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f",
+     0.445593
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4238dbb8-2ada-43a6-b33b-f2eb98825b49",
+     0.444973
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|14": {
+   "fragments": [
+    "Human movement assessment of the upper limb"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35",
+     0.511259
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b",
+     0.481702
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95",
+     0.434866
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|15": {
+   "fragments": [
+    "Human movement assessment of the trunk"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b",
+     0.486993
+    ],
+    [
+     "http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35",
+     0.482931
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95",
+     0.430391
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|16": {
+   "fragments": [
+    "Human movement assessment of the lower limb"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35",
+     0.526294
+    ],
+    [
+     "http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b",
+     0.504634
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95",
+     0.452261
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|17": {
+   "fragments": [
+    "4",
+    " Muscle functional testing"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f464be1f-4bb2-4501-a7d2-3ff74daca3bd",
+     0.4948
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53",
+     0.470168
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7c228b9e-4989-4572-a9d1-f73963631361",
+     0.453104
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|18": {
+   "fragments": [
+    "The",
+    "y of the assessment ",
+    " rec",
+    "ding"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/ca1844f3-933d-468f-9c2a-ae67c618ce88",
+     0.465797
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f",
+     0.445593
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4238dbb8-2ada-43a6-b33b-f2eb98825b49",
+     0.444973
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|19": {
+   "fragments": [
+    "Upper limb muscle testing"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53",
+     0.439348
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3",
+     0.431283
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42",
+     0.424229
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|20": {
+   "fragments": [
+    "Trunk muscle testing"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53",
+     0.44117
+    ],
+    [
+     "http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3",
+     0.402261
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42",
+     0.393387
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|21": {
+   "fragments": [
+    "Lower limb muscle testing"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3",
+     0.423514
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42",
+     0.408255
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53",
+     0.40096
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|22": {
+   "fragments": [
+    "5",
+    " Massage"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+     0.62714
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+     0.610341
+    ],
+    [
+     "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+     0.558164
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|23": {
+   "fragments": [
+    "Hist",
+    "y of massage techniques"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+     0.680135
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+     0.614025
+    ],
+    [
+     "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+     0.60125
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|24": {
+   "fragments": [
+    "Physiological effects of massaging"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f99965f2-63ef-45ad-9060-1377fb9627f8",
+     0.514851
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+     0.48075
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+     0.453707
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|25": {
+   "fragments": [
+    "Identification ",
+    " palpation of body structures"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/9ec4252d-cbe8-4134-88fa-549dee1883f3",
+     0.468612
+    ],
+    [
+     "http://data.europa.eu/esco/skill/5ca788c2-dca7-44d3-bb54-7a706ae3e837",
+     0.376691
+    ],
+    [
+     "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+     0.359809
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|26": {
+   "fragments": [
+    "Massage techniques",
+    " characterization ",
+    " application"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+     0.685836
+    ],
+    [
+     "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+     0.638213
+    ],
+    [
+     "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+     0.621141
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44"
+   ],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|27": {
+   "fragments": [
+    "Indications ",
+    " the contra-indications"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4",
+     0.483733
+    ],
+    [
+     "http://data.europa.eu/esco/skill/30281a0e-a82a-4d13-bd74-4b0fd9964e02",
+     0.430129
+    ],
+    [
+     "http://data.europa.eu/esco/skill/24513b22-fed9-4f28-9c37-8b4d198b42b6",
+     0.41507
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "metodologias-de-avaliacao-em-fisioterapia|28": {
+   "fragments": [
+    "Most used massage techniques"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+     0.618717
+    ],
+    [
+     "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+     0.586696
+    ],
+    [
+     "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+     0.57724
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44"
+   ],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|0": {
+   "fragments": [
+    "-to provide students the basic knowledge on the chemistry ",
+    " structure of wood ",
+    " its components"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/297259c4-7f91-455b-bf24-1ce7f9d4cc63",
+     0.63105
+    ],
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.623945
+    ],
+    [
+     "http://data.europa.eu/esco/skill/44e2906f-48f2-48ee-88f8-351ecdb53f18",
+     0.561605
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+    "http://data.europa.eu/esco/skill/297259c4-7f91-455b-bf24-1ce7f9d4cc63"
+   ],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|1": {
+   "fragments": [
+    "with the knowledge gained in this course",
+    " students should",
+    " based on the establishment of structure"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4f6e68b2-85c8-446e-a96d-b306ec7e0091",
+     0.532931
+    ],
+    [
+     "http://data.europa.eu/esco/skill/650f4fed-b22f-4b39-b2df-c7064fb26085",
+     0.513359
+    ],
+    [
+     "http://data.europa.eu/esco/skill/72731261-d7b0-4e6d-bbde-5c76c85934d0",
+     0.503743
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|2": {
+   "fragments": [
+    "-property relationships",
+    " underst",
+    " ",
+    " explain the physical ",
+    " chemical properties of wood as well as phenomena ",
+    " chemical reactions involved in its processing"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.746799
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1536a96f-9dab-4386-85e7-29f2a2edef9e",
+     0.609255
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6044d62b-7499-4c5d-81ae-2fea443013b2",
+     0.58393
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691"
+   ],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|3": {
+   "fragments": [
+    "- sensitize students to the potential offered by biomass as a renewable source of precurs",
+    "s f",
+    " new materials",
+    " chemicals ",
+    " energy"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/63e21f22-0aa9-4337-87e4-46e8008f1524",
+     0.610487
+    ],
+    [
+     "http://data.europa.eu/esco/skill/a886afe5-6a20-40ac-b660-562d46f94d9e",
+     0.584006
+    ],
+    [
+     "http://data.europa.eu/esco/skill/929a997b-d56c-4383-b36d-6de9fa0e1721",
+     0.563786
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/63e21f22-0aa9-4337-87e4-46e8008f1524"
+   ],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|4": {
+   "fragments": [
+    "-know the fundamentals of chemistry ",
+    " structure of wood ",
+    " its components",
+    " as well as the chemical processes of transf",
+    "mation of wood into pulp ",
+    " paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/5f5e9350-1d13-4391-b9e1-07f6b2047fc5",
+     0.697393
+    ],
+    [
+     "http://data.europa.eu/esco/skill/8a6394d1-f44f-4b0d-81d5-7201fc025ba8",
+     0.659032
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6c80d53c-d8c9-41fe-998f-091fca208834",
+     0.649418
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+    "http://data.europa.eu/esco/skill/5f5e9350-1d13-4391-b9e1-07f6b2047fc5"
+   ],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|5": {
+   "fragments": [
+    "1",
+    " Wood Chemistry"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.775114
+    ],
+    [
+     "http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403",
+     0.64159
+    ],
+    [
+     "http://data.europa.eu/esco/skill/6044d62b-7499-4c5d-81ae-2fea443013b2",
+     0.567418
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691"
+   ],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|6": {
+   "fragments": [
+    "1",
+    "1",
+    " Structure",
+    " M",
+    "phology ",
+    " Chemical Composition of Wood"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.838497
+    ],
+    [
+     "http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403",
+     0.568822
+    ],
+    [
+     "http://data.europa.eu/esco/skill/1536a96f-9dab-4386-85e7-29f2a2edef9e",
+     0.526502
+    ]
+   ],
+   "native_0.6": [
+    "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691"
+   ],
+   "native_0.8": [
+    "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691"
+   ]
+  },
+  "quimica-de-materiais-agro-florestais|7": {
+   "fragments": [
+    "1",
+    "2",
+    " Wood polysaccharides"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/6044d62b-7499-4c5d-81ae-2fea443013b2",
+     0.492312
+    ],
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.486462
+    ],
+    [
+     "http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403",
+     0.465829
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|8": {
+   "fragments": [
+    "1",
+    "3",
+    " Structure ",
+    " chemistry of lignin"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.543529
+    ],
+    [
+     "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+     0.519935
+    ],
+    [
+     "http://data.europa.eu/esco/skill/72731261-d7b0-4e6d-bbde-5c76c85934d0",
+     0.505502
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|9": {
+   "fragments": [
+    "2",
+    " Pulping chemistry"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095",
+     0.52217
+    ],
+    [
+     "http://data.europa.eu/esco/skill/56b27c76-c9b6-4e4e-9927-3f6931834c0b",
+     0.507917
+    ],
+    [
+     "http://data.europa.eu/esco/skill/254951ed-59f2-4d04-8236-eed23110187c",
+     0.506558
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|10": {
+   "fragments": [
+    "2",
+    "1",
+    " Processos de produ\u00e7\u00e3o de pasta"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/561a6713-1a87-4a60-8de8-9818eb16f453",
+     0.499029
+    ],
+    [
+     "http://data.europa.eu/esco/skill/7976294b-215b-4310-a53f-5b0b5ee23d16",
+     0.483595
+    ],
+    [
+     "http://data.europa.eu/esco/skill/f3c3e51d-f4dc-49a8-8725-2a2d3160446e",
+     0.46118
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|11": {
+   "fragments": [
+    "2",
+    "2",
+    " Chemistry of kraft pulping"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095",
+     0.50471
+    ],
+    [
+     "http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691",
+     0.448869
+    ],
+    [
+     "http://data.europa.eu/esco/skill/92f73327-7606-4046-8aa8-4b447e35f142",
+     0.434326
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|12": {
+   "fragments": [
+    "2",
+    "3",
+    " Chemistry of sulphite pulping"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/24603607-640c-41a9-93a1-d2420399d55c",
+     0.5115
+    ],
+    [
+     "http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095",
+     0.495559
+    ],
+    [
+     "http://data.europa.eu/esco/skill/ca484f72-3ae0-4670-97d8-5aa2d456155a",
+     0.479486
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  },
+  "quimica-de-materiais-agro-florestais|13": {
+   "fragments": [
+    "2",
+    "4",
+    " Bleaching chemistry"
+   ],
+   "top3": [
+    [
+     "http://data.europa.eu/esco/skill/f7f139ba-c5c2-43ac-8d0f-78aadad910f6",
+     0.584956
+    ],
+    [
+     "http://data.europa.eu/esco/skill/27fea4a5-b07e-4fd0-a46a-45cd45e154fe",
+     0.535579
+    ],
+    [
+     "http://data.europa.eu/esco/skill/dbc20527-0852-4dde-a2e9-d25d8356115f",
+     0.529245
+    ]
+   ],
+   "native_0.6": [],
+   "native_0.8": []
+  }
+ }
+}
