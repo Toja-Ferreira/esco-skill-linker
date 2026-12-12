@@ -121,3 +121,10 @@ the comparison with the earlier round). Per-course P@3 and courses won.
   scores, fragments, native outputs at 0.6 and 0.8) per set.
 - `tests/test_19_escox.py`: the URI matching, the ranking rule and the paired scoring.
 - Outputs under `data/courses/escox/`, scores in `results/escox_scores_{set}.csv`.
+
+## Deviations
+
+**12 Dec 2026, before any labelling or scoring.** ESCOX's default skill threshold is **0.6** (`skills_threshold=0.6`
+in `esco_skill_extractor/__init__.py`, version 0.1.18), not 0.8 as first assumed. Section 1 already records this. The
+native output was run at both 0.6 (the default) and 0.8 (the value first assumed), and both are reported. The primary
+metric is unaffected, because it uses ESCOX's top 3 by its own model's score, with no threshold (section 3).
