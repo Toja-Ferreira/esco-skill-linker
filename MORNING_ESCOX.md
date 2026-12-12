@@ -1,34 +1,39 @@
-# ESCOX baseline: overnight status (12 Dec 2026)
+# ESCOX baseline: status (12 Dec 2026)
 
-**Stopped early: the session's usage limit was reached.** Nothing is labelled or scored yet, so there are
-no headline numbers.
+Done end to end on test (primary) and dev (secondary). Full write-up: `docs/experiments/19_escox_results.md`.
 
-## Done (branch `escox-baseline`, from `e90409f`, the head of `course-lines`)
-- `5baf4b4`: plan, `docs/experiments/19_escox_plan.md`, committed and pushed before any scored run.
-- Next commit: `experiments/19_escox.py` (lines, prep, check, merge, score, agree), `experiments/19_escox_run.py`
-  (runs in the ESCOX venv), the input lines and ESCOX's raw outputs for test (108 lines) and dev (123 lines):
-  `data/courses/escox/{test,dev}_lines.json` and `{test,dev}_escox.json` (top 3 with scores, fragments,
-  native output at 0.6 and 0.8).
-- ESCOX: PyPI `esco-skill-extractor` 0.1.18, MIT, model all-MiniLM-L6-v2 (revision 1110a243), in its own venv
-  at `~/.venvs/escox`. Its 13,939 skill URIs are exactly the linker's ESCO v1.2.1 skills, so no URI is unmatched.
-- **Correction to the brief:** the package's default threshold is **0.6**, not 0.8. Both are run (plan, section 3).
+## Headline (test, 6 courses, 108 lines; one blind Claude round)
+| | lenient P@3 [95% CI] | strict P@3 |
+|---|---|---|
+| rerank (ours) | 0.574 [0.515, 0.667] | 0.235 |
+| EC tool | 0.491 [0.418, 0.569] | 0.185 |
+| ESCOX top 3, no threshold | 0.330 [0.260, 0.381] | 0.120 |
+| rerank − ESCOX (paired) | +0.244 [0.189, 0.343], 6 of 6 courses | +0.114 [0.064, 0.202] |
+| EC − ESCOX (paired) | +0.160 [0.083, 0.280], 5 of 6 courses | +0.065 [0.022, 0.121] |
 
-## Left to do, in order
-1. `.venv/bin/python -m experiments.19_escox prep test`: builds the blind pool, batches, key and prompt.
-2. Blind Claude subagents label `data/courses/escox/test/claude/batch_NN.csv`, 3 batches each, using
-   `data/courses/escox/test/PROMPT_claude.md`. Then run `check`, `merge`, `score` and `agree` for test.
-3. Repeat for dev if wanted. Then write `tests/test_19_escox.py` (not written yet) and
-   `docs/experiments/19_escox_results.md`.
-4. This repo has no GitHub Actions, so "CI" means running `python -m unittest` locally.
+Sources:
+- the table: `results/escox_scores_test.csv`;
+- dev, the same ordering: `results/escox_scores_dev.csv`;
+- ESCOX as shipped, at its default 0.6, returns no skill on 78 of 108 test lines; at 0.8, none on 107 of 108: `results/escox_native_test.json`;
+- this round agrees with the earlier one at kappa 0.847 on test (0.828 on dev), and its rerank and EC P@3 figures are within 0.04 of the earlier ones: `results/escox_agreement_test.json`.
 
-## BibTeX (from the repository's citation; the article page itself couldn't be read)
-@article{kavargyris2025escox,
-  author  = {Kavargyris, Dimitrios Christos and Georgiou, Konstantinos and Papaioannou, Eleanna and
-             Petrakis, Konstantinos and Mittas, Nikolaos and Angelis, Lefteris},
-  title   = {{ESCOX}: A tool for skill and occupation extraction using {LLMs} from unstructured text},
-  journal = {Software Impacts},
-  year    = {2025},
-  pages   = {100772},
-  doi     = {10.1016/j.simpa.2025.100772}
-}
-The volume is unknown, and whether the paper cites this exact repository and version isn't verified.
+## Commits (branch `escox-baseline`, from `e90409f`, the head of `course-lines`; all pushed)
+- `5baf4b4`: the plan, committed before any scored run.
+- `b4cbcb8`: the run code and ESCOX's raw outputs.
+- `7a2e45e`: the plan's Deviations section (the threshold is 0.6, not 0.8).
+- `11f4c95`: the tests (`docs/experiments/19_escox_tests.txt`: 14 OK) and the BibTeX.
+- `2e7b961`: the test pool; `24184f0`: the test labels; `9aa846b`: the test results.
+- `6ce12c9`: the dev pool; `ad26355`: the dev labels.
+- The dev results, the results doc and this note are in the last commit (`git log -1`).
+
+## BibTeX
+Verified on Crossref: volume 25, July 2025, article 100772. Entry: `docs/experiments/escox.bib` (key `kavargyris2025escox`).
+
+## Problems and decisions for you
+- **The threshold.** The brief said ESCOX's default was 0.8; the code says 0.6. Both thresholds were run, and the deviation is recorded.
+- **No CI.** The repository has no GitHub Actions, so the tests were run locally only.
+- **One rater.** Gemini and human checks were not run; this is stated as a limitation.
+- **Dev blinding.** On dev, one subagent listed its folder and saw the other slices' label-file names. It says it opened none. Test was clean.
+- **Not computed:** our linker's P@1 on the 30 test lines where ESCOX returns a skill at 0.6. That would be the fairer native comparison, if you want it.
+- **Pushing.** Pushing over SSH failed for this repository; https with gh's credentials worked.
+- **Your call:** whether this goes into the paper, and whether to merge `escox-baseline`. No PR was opened.
