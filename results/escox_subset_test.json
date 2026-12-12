@@ -1,0 +1,60 @@
+{
+ "threshold 0.6": {
+  "lines": 30,
+  "courses": [
+   "energia-nos-edificios",
+   "fundamentos-do-design",
+   "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+   "legislacao-e-administracao-urbanistica",
+   "metodologias-de-avaliacao-em-fisioterapia",
+   "quimica-de-materiais-agro-florestais"
+  ],
+  "lines per course": {
+   "energia-nos-edificios": 10,
+   "metodologias-de-avaliacao-em-fisioterapia": 8,
+   "quimica-de-materiais-agro-florestais": 6,
+   "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 3,
+   "legislacao-e-administracao-urbanistica": 2,
+   "fundamentos-do-design": 1
+  },
+  "top-1 labels missing": [],
+  "top-1 verdicts": {
+   "rerank": {
+    "right": 13,
+    "borderline": 9,
+    "wrong": 8
+   },
+   "tool": {
+    "right": 13,
+    "wrong": 9,
+    "borderline": 8
+   },
+   "escox": {
+    "right": 13,
+    "borderline": 9,
+    "wrong": 8
+   }
+  }
+ },
+ "threshold 0.8": {
+  "lines": 1,
+  "courses": [
+   "quimica-de-materiais-agro-florestais"
+  ],
+  "lines per course": {
+   "quimica-de-materiais-agro-florestais": 1
+  },
+  "top-1 labels missing": [],
+  "top-1 verdicts": {
+   "rerank": {
+    "right": 1
+   },
+   "tool": {
+    "right": 1
+   },
+   "escox": {
+    "right": 1
+   }
+  }
+ }
+}

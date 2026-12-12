@@ -1,39 +1,35 @@
-# python -m unittest tests.test_19_escox tests.test_label -v  (2026-12-12 11:27 UTC, branch escox-baseline)
-test_a_missing_label_is_refused (tests.test_19_escox.Pool.test_a_missing_label_is_refused) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpmb_9xgg5/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
+# python -m unittest tests.test_19_escox -v  (2026-12-12 11:37 UTC, branch escox-baseline)
+test_a_missing_label_is_refused (tests.test_19_escox.Pool.test_a_missing_label_is_refused) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfdug549p/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
   rows = [r for s in sheets for r in csv.DictReader(open(s, encoding="utf-8"))]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_each_line_and_skill_once_with_no_system_rank_or_score_and_the_key_apart (tests.test_19_escox.Pool.test_each_line_and_skill_once_with_no_system_rank_or_score_and_the_key_apart) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpq7y87k4g/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
+test_each_line_and_skill_once_with_no_system_rank_or_score_and_the_key_apart (tests.test_19_escox.Pool.test_each_line_and_skill_once_with_no_system_rank_or_score_and_the_key_apart) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp2gh1mi0j/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
   rows = [r for s in sheets for r in csv.DictReader(open(s, encoding="utf-8"))]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_labels_come_back_to_every_system_that_listed_the_row (tests.test_19_escox.Pool.test_labels_come_back_to_every_system_that_listed_the_row) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpmwjde1_p/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
+test_labels_come_back_to_every_system_that_listed_the_row (tests.test_19_escox.Pool.test_labels_come_back_to_every_system_that_listed_the_row) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpod41h0ge/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
   rows = [r for s in sheets for r in csv.DictReader(open(s, encoding="utf-8"))]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/toja/esco-skill-linker/tests/test_19_escox.py:94: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpmwjde1_p/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
+/home/toja/esco-skill-linker/tests/test_19_escox.py:94: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpod41h0ge/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
   for r in csv.DictReader(open(sheet, encoding="utf-8")):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_the_order_is_shuffled_but_the_same_every_time (tests.test_19_escox.Pool.test_the_order_is_shuffled_but_the_same_every_time) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpr0disr7m/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
+test_the_order_is_shuffled_but_the_same_every_time (tests.test_19_escox.Pool.test_the_order_is_shuffled_but_the_same_every_time) ... /home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfvhl_zms/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
   rows = [r for s in sheets for r in csv.DictReader(open(s, encoding="utf-8"))]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpr0disr7m/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
+/home/toja/esco-skill-linker/tests/test_19_escox.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfvhl_zms/dev/claude/batch_01.csv' mode='r' encoding='utf-8'>
   rows = [r for s in sheets for r in csv.DictReader(open(s, encoding="utf-8"))]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_an_unlabelled_row_stops_the_scoring (tests.test_19_escox.Precision.test_an_unlabelled_row_stops_the_scoring) ... ok
 test_known_answers (tests.test_19_escox.Precision.test_known_answers) ... ok
 test_the_draws_are_experiment_18s (tests.test_19_escox.Precision.test_the_draws_are_experiment_18s) ... ok
+test_the_subset_is_the_lines_where_escox_returns_a_skill (tests.test_19_escox.Precision.test_the_subset_is_the_lines_where_escox_returns_a_skill) ... ok
 test_a_skill_scores_its_best_fragment_and_ties_keep_the_skill_order (tests.test_19_escox.Ranking.test_a_skill_scores_its_best_fragment_and_ties_keep_the_skill_order) ... ok
 test_no_fragment_gives_no_skill (tests.test_19_escox.Ranking.test_no_fragment_gives_no_skill) ... ok
 test_known_uris_are_kept_and_others_marked (tests.test_19_escox.UriMatching.test_known_uris_are_kept_and_others_marked) ... ok
-test_check_answer (tests.test_label.GeminiCheck.test_check_answer) ... ok
-test_keys_back_relabel_resume (tests.test_label.Label.test_keys_back_relabel_resume) ... ok
-test_save_is_atomic (tests.test_label.Label.test_save_is_atomic) ... ok
-test_every_scored_variant_parses (tests.test_label.Variants.test_every_scored_variant_parses)
-rescore benchmarks winners and best-per-family picks, which can be ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.133s
+Ran 11 tests in 0.165s
 
 OK

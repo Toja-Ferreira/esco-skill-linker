@@ -10,6 +10,7 @@ from experiments/19_escox_run.py, run in ESCOX's own venv.
     python -m experiments.19_escox merge SET      # -> data/courses/escox/SET/labels.csv
     python -m experiments.19_escox score SET      # -> results/escox_scores_SET.csv, results/escox_native_SET.json
     python -m experiments.19_escox agree SET      # this round vs the earlier one -> results/escox_agreement_SET.json
+    python -m experiments.19_escox subset SET     # top 1s on the lines where ESCOX returns a skill -> results/escox_subset_SET.*
 
 SET is test (primary) or dev.
 """
@@ -272,16 +273,48 @@ def agree(a) -> None:
     print(f"agree {a.set}: {len(both)} shared rows -> {path}")
 
 
+def returned(raw: dict, t: float) -> list[str]:
+    """The lines ("course|line") where ESCOX's own output at threshold t holds a skill: a subset ESCOX selects."""
+    return [k for k, v in raw.items() if v[f"native_{t}"]]
+
+
+def subset(a) -> None:
+    """Each system's top 1 on the lines where ESCOX at 0.6 returns a skill, with experiment 18's paired
+    course bootstrap; at 0.8 only counts. Existing labels only: a missing one is reported, never labelled."""
+    lab = round_labels(a.set)
+    top = systems(a.set, known_concepts())
+    raw = json.loads((OUT / f"{a.set}_escox.json").read_text(encoding="utf-8"))["lines"]
+    out = {}
+    for t in (0.6, 0.8):
+        keys = returned(raw, t)
+        one = {s: {k: top[s][k][:1] for k in keys} for s in ORDER}
+        missing = [(s, k, u) for s in ORDER for k, us in one[s].items() for u in us
+                   if (k.split("|")[0], int(k.split("|")[1]), u) not in lab]
+        verdicts = {s: dict(pd.Series([lab[(k.split("|")[0], int(k.split("|")[1]), us[0])][RATER]
+                                       for k, us in one[s].items()]).value_counts()) for s in ORDER}
+        out[f"threshold {t}"] = {"lines": len(keys), "courses": sorted({k.split("|")[0] for k in keys}),
+                                 "lines per course": dict(pd.Series([k.split("|")[0] for k in keys]).value_counts()),
+                                 "top-1 labels missing": missing, "top-1 verdicts": verdicts}
+        if t == 0.6 and not missing:
+            rows = [r for r in table(one, lab, RATER) if r["metric"] == "P@1"]
+            pd.DataFrame(rows).to_csv(exp.REPO_ROOT / "results" / f"escox_subset_{a.set}.csv", index=False)
+    path = exp.REPO_ROOT / "results" / f"escox_subset_{a.set}.json"
+    path.write_text(json.dumps(json.loads(json.dumps(out, default=int)), indent=1), encoding="utf-8")
+    print(f"subset {a.set}: " + "; ".join(f"{k}: {v['lines']} lines, missing {len(v['top-1 labels missing'])}"
+                                         for k, v in out.items()))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("lines", "prep", "check", "merge", "score", "agree"):
+    for name in ("lines", "prep", "check", "merge", "score", "agree", "subset"):
         p = sub.add_parser(name)
         p.add_argument("set", choices=("test", "dev"))
         if name == "prep":
             p.add_argument("--escox-skills", default="", help="ESCOX's skills.csv, for unmatched URIs' text")
     a = ap.parse_args()
-    {"lines": lines, "prep": prep, "check": check, "merge": merge, "score": score, "agree": agree}[a.cmd](a)
+    {"lines": lines, "prep": prep, "check": check, "merge": merge, "score": score, "agree": agree,
+     "subset": subset}[a.cmd](a)
 
 
 if __name__ == "__main__":

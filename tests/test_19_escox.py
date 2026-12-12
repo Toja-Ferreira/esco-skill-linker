@@ -139,6 +139,17 @@ class Precision(unittest.TestCase):
         with self.assertRaises(SystemExit):
             ex.table(TOP, lab, ex.RATER)
 
+    def test_the_subset_is_the_lines_where_escox_returns_a_skill(self):
+        raw = {"c1|0": {"native_0.6": [U[0]], "native_0.8": []}, "c2|0": {"native_0.6": [], "native_0.8": []}}
+        self.assertEqual(ex.returned(raw, 0.6), ["c1|0"])
+        self.assertEqual(ex.returned(raw, 0.8), [])
+        lab = {k: {ex.RATER: v} for k, v in self.LAB.items()}
+        one = {s: {"c1|0": TOP[s]["c1|0"][:1]} for s in ex.ORDER}
+        rows = ex.table(one, lab, ex.RATER)
+        # top 1 on c1|0: rerank U0 right, tool U0 right, escox U4 wrong
+        self.assertAlmostEqual(self.value(rows, "strict", "P@1", "rerank - escox")["value"], 1.0)
+        self.assertAlmostEqual(self.value(rows, "lenient", "P@1", "tool")["value"], 1.0)
+
     def test_the_draws_are_experiment_18s(self):
         a, b = ex.draws(["a", "b", "c"]), ex.draws(["a", "b", "c"])
         self.assertEqual(len(a), 2000)

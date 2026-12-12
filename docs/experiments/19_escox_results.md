@@ -102,3 +102,51 @@ Dev shows the same ordering as test. Because our profiles were chosen on dev, th
 - On course lines, ESCOX's top 3 is clearly worse than both our linker and the EC tool: on test, lenient P@3 is 0.330, against 0.574 and 0.491.
 - As shipped, ESCOX at its default threshold of 0.6 returns no skill for 72% of the test lines.
 - No result in this experiment favours ESCOX, except that its few above-threshold picks score a high P@1 on that selected subset.
+
+## Added 12 Dec 2026: top 1 on the lines where ESCOX returns a skill
+
+**The subset is selected by ESCOX:** these are the 30 test lines where ESCOX's own output at its default threshold
+of 0.6 holds a skill. They come from all 6 test courses, but unevenly: 10, 8, 6, 3, 2 and 1 lines. On each line, the
+table scores each system's top 1 using this round's labels. All 90 top-1 skills were already in the labelled pool,
+so none is missing and nothing was relabelled. ESCOX's top 1 there is its best returned skill. The bootstrap is the
+same as in the main results (next section).
+
+Sources: `results/escox_subset_test.csv` (scores and CIs) and `results/escox_subset_test.json` (lines, courses and verdict counts). The command is `python -m experiments.19_escox subset test`.
+
+| top 1, 30 lines | lenient P@1 | strict P@1 |
+|---|---|---|
+| rerank | 0.733 [0.640, 0.870] | 0.433 [0.217, 0.556] |
+| EC | 0.700 [0.529, 0.784] | 0.433 [0.267, 0.714] |
+| ESCOX | 0.733 [0.474, 0.917] | 0.433 [0.333, 0.486] |
+| rerank − ESCOX | 0.000 [−0.192, 0.333] | 0.000 [−0.136, 0.097] |
+| EC − ESCOX | −0.033 [−0.200, 0.200] | 0.000 [−0.154, 0.278] |
+
+**Reading:**
+- On the lines where ESCOX is confident enough to answer, its top 1 is as good as ours and the EC tool's: all three
+  score 13 right of 30, and every difference's CI includes zero.
+- There is no clear difference on this subset. ESCOX's deficit in the main results comes from the lines it isn't confident on.
+- With 30 lines, the intervals are wide.
+
+**At 0.8:** ESCOX returns a skill on 1 test line, and all three systems' top 1 there is labelled right. This is reported as a count only.
+
+## How the bootstrap resamples
+
+Applies to all intervals in this document, including the subset above.
+- **Unit:** courses. Each draw resamples the courses with replacement. There is no line-level and no stratified
+  resampling.
+- **Draws and seed:** 2,000 draws, seed 42. The draws are `np.random.default_rng(42)`, then
+  `rng.choice(courses, len(courses))` 2,000 times over the sorted course names (`draws()` in `experiments/19_escox.py`).
+- **Statistic:** pooled over the lines of the drawn courses (hits over items listed). A course drawn twice counts
+  twice, and courses with more lines weigh more.
+- **Interval:** the 2.5th and 97.5th percentiles.
+- **Paired:** each difference is computed within the same draw.
+- **Same draws throughout:** the course list is the same 6 test courses in the main results and in the subset (all 6
+  courses have at least one subset line), so the draws are identical; on dev it is the 6 dev courses.
+
+**Match with experiment 18:**
+- It is the same method. `docs/experiments/18_final_test_plan.md` states a "95% percentile bootstrap over courses
+  (resample the test courses with replacement, 2,000 draws, seed 42), paired".
+- `score` in `experiments/18_course_lines.py` (lines 549–552, used by `experiments/18_final_test.py`) builds the
+  draws with the same two lines of code.
+- The only bootstrap in experiment 18 that differs is the benchmark's (lines 694–695). It resamples queries, not course
+  lines, and isn't used here.
