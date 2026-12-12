@@ -1,0 +1,36 @@
+{
+ "rows labelled in both rounds": 584,
+ "rows only in this round": 177,
+ "agreement, 3 verdicts": 0.9092465753424658,
+ "kappa, 3 verdicts": 0.8474647269573274,
+ "agreement, lenient": 0.9417808219178082,
+ "kappa, lenient": 0.8830059274797016,
+ "this round's verdicts on those rows": {
+  "wrong": 307,
+  "borderline": 184,
+  "right": 93
+ },
+ "earlier round's verdicts on those rows": {
+  "wrong": 319,
+  "borderline": 171,
+  "right": 94
+ },
+ "P@3 side by side": {
+  "rerank P@3 strict": {
+   "this round": 0.2345679012345679,
+   "earlier round": 0.2345679012345679
+  },
+  "tool P@3 strict": {
+   "this round": 0.18518518518518517,
+   "earlier round": 0.19135802469135801
+  },
+  "rerank P@3 lenient": {
+   "this round": 0.5740740740740741,
+   "earlier round": 0.5524691358024691
+  },
+  "tool P@3 lenient": {
+   "this round": 0.49074074074074076,
+   "earlier round": 0.4691358024691358
+  }
+ }
+}

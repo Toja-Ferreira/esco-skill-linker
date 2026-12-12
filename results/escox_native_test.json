@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "package": "esco-skill-extractor",
+  "version": "0.1.18",
+  "model": "all-MiniLM-L6-v2",
+  "default_threshold": 0.6,
+  "thresholds_run": [
+   0.6,
+   0.8
+  ],
+  "skills": 13939,
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "sentence_transformers": "6.3.0",
+  "lines": 108
+ },
+ "lines": 108,
+ "threshold 0.6": {
+  "lines with no skill": 78,
+  "share with no skill": 0.7222222222222222,
+  "skills per line, mean": 0.3055555555555556,
+  "skills per line, median": 0.0,
+  "skills per line, max": 2,
+  "lines with a skill": 30,
+  "P@1 lenient where it returns one": 0.7333333333333333,
+  "P@1 strict where it returns one": 0.43333333333333335
+ },
+ "threshold 0.8": {
+  "lines with no skill": 107,
+  "share with no skill": 0.9907407407407407,
+  "skills per line, mean": 0.009259259259259259,
+  "skills per line, median": 0.0,
+  "skills per line, max": 1,
+  "lines with a skill": 1,
+  "P@1 lenient where it returns one": 1.0,
+  "P@1 strict where it returns one": 1.0
+ },
+ "fragments per line": {
+  "mean": 2.712962962962963,
+  "max": 10,
+  "lines with no fragment": 0
+ },
+ "unmatched URIs": []
+}

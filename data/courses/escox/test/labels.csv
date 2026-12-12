@@ -1,0 +1,762 @@
+id,course,line,skill_id,skill,claude-escox
+x0042,energia-nos-edificios,0,http://data.europa.eu/esco/skill/2307b2e5-433d-4168-b486-fddb2b5ce129,assess heating and cooling systems,borderline
+x0485,energia-nos-edificios,0,http://data.europa.eu/esco/skill/2bc626f8-32ce-4131-9f65-c52929d55a95,electric heating systems,wrong
+x0686,energia-nos-edificios,0,http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc,energy performance of buildings,right
+x0019,energia-nos-edificios,0,http://data.europa.eu/esco/skill/555343c3-e580-4b3d-82dc-51af4e1b3b75,define energy profiles,borderline
+x0021,energia-nos-edificios,0,http://data.europa.eu/esco/skill/60032986-43ac-4c26-a830-c825f3fa205a,design district heating and cooling energy systems,wrong
+x0090,energia-nos-edificios,0,http://data.europa.eu/esco/skill/bf9a2403-850d-4dd3-b266-edaabebc8ab0,evaluate integrated design of buildings,borderline
+x0353,energia-nos-edificios,0,http://data.europa.eu/esco/skill/cc0a45a7-4883-4122-af11-7ca6c45a37c2,design building envelope systems,borderline
+x0699,energia-nos-edificios,0,http://data.europa.eu/esco/skill/d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2,design heating and cooling emission systems,borderline
+x0636,energia-nos-edificios,1,http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc,energy performance of buildings,right
+x0462,energia-nos-edificios,1,http://data.europa.eu/esco/skill/555343c3-e580-4b3d-82dc-51af4e1b3b75,define energy profiles,borderline
+x0283,energia-nos-edificios,1,http://data.europa.eu/esco/skill/bf9a2403-850d-4dd3-b266-edaabebc8ab0,evaluate integrated design of buildings,borderline
+x0468,energia-nos-edificios,1,http://data.europa.eu/esco/skill/cc0a45a7-4883-4122-af11-7ca6c45a37c2,design building envelope systems,borderline
+x0393,energia-nos-edificios,1,http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006,perform energy simulations,right
+x0375,energia-nos-edificios,2,http://data.europa.eu/esco/skill/13e3ad0e-7e5b-4499-885a-5f7dbfe3fc03,SA8000,wrong
+x0385,energia-nos-edificios,2,http://data.europa.eu/esco/skill/3a5231a0-8c30-48ee-b671-08e2debd4441,organisational policies,wrong
+x0247,energia-nos-edificios,2,http://data.europa.eu/esco/skill/415f816c-07ae-4ac1-9ddb-ecaa9957a249,law enforcement,wrong
+x0649,energia-nos-edificios,2,http://data.europa.eu/esco/skill/4cc2ede9-6ad7-44fa-9709-3ec4d3116e48,meet the requirements of legal bodies,borderline
+x0465,energia-nos-edificios,2,http://data.europa.eu/esco/skill/7c4bb41a-9b5a-472c-888a-9d58bb4e2a0d,ensure compliance with railway regulation,wrong
+x0015,energia-nos-edificios,2,http://data.europa.eu/esco/skill/981616a1-2718-419c-b99f-53460cd873a8,European Structural and Investment Funds regulations,wrong
+x0568,energia-nos-edificios,2,http://data.europa.eu/esco/skill/bfe7009d-4f93-4803-8b7d-9ee51b4860e6,keep up-to-date to current customs regulations,wrong
+x0009,energia-nos-edificios,2,http://data.europa.eu/esco/skill/f698f8df-b473-40aa-a5c9-033cd892467a,keep up-to-date with regulations,borderline
+x0105,energia-nos-edificios,3,http://data.europa.eu/esco/skill/3936cc7d-d045-4eb0-b951-b862a072c0a2,design indicators for food waste reduction,wrong
+x0139,energia-nos-edificios,3,http://data.europa.eu/esco/skill/3d3ee5c3-4286-457f-9f76-1704011f7e11,comply with legal regulations,borderline
+x0106,energia-nos-edificios,3,http://data.europa.eu/esco/skill/5641a2af-9eb2-4209-9fc6-856f78f2d2f2,pollution legislation,wrong
+x0449,energia-nos-edificios,3,http://data.europa.eu/esco/skill/6f5850ea-5785-4e2c-b062-743066fd5bdb,environmental legislation,borderline
+x0637,energia-nos-edificios,3,http://data.europa.eu/esco/skill/8a7252d1-7007-4f16-a56e-225d692cd5fe,operate climate control,wrong
+x0350,energia-nos-edificios,3,http://data.europa.eu/esco/skill/945b8655-5577-4c3a-946a-842d4527afa8,digital image processing,wrong
+x0599,energia-nos-edificios,3,http://data.europa.eu/esco/skill/cfccea88-0558-40d4-b896-56a1e7993e24,climatology,wrong
+x0074,energia-nos-edificios,3,http://data.europa.eu/esco/skill/d27ed742-4452-4670-8e4d-a6c81d8f7ef5,build picture frames,wrong
+x0012,energia-nos-edificios,4,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,computer simulation,right
+x0399,energia-nos-edificios,4,http://data.europa.eu/esco/skill/46454506-fb7c-4ad7-84e0-d4a6a5589ea1,zero-energy building design,wrong
+x0716,energia-nos-edificios,4,http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc,energy performance of buildings,right
+x0061,energia-nos-edificios,4,http://data.europa.eu/esco/skill/555343c3-e580-4b3d-82dc-51af4e1b3b75,define energy profiles,borderline
+x0162,energia-nos-edificios,4,http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006,perform energy simulations,right
+x0118,energia-nos-edificios,5,http://data.europa.eu/esco/skill/3586cb90-3fff-48ae-847b-e28a6680a87a,private law,wrong
+x0232,energia-nos-edificios,5,http://data.europa.eu/esco/skill/50ed4d18-60a8-4f14-a94c-73fd0d561c23,occupational therapy theories,wrong
+x0018,energia-nos-edificios,5,http://data.europa.eu/esco/skill/6db3ac8e-8636-4ced-965b-75e35c3193c3,aesthetics,wrong
+x0291,energia-nos-edificios,5,http://data.europa.eu/esco/skill/9630a367-09bb-46ca-93b9-76d48dd3d395,metaphysics,wrong
+x0563,energia-nos-edificios,5,http://data.europa.eu/esco/skill/967b60c2-4657-4ffc-bcaf-aab565793f97,philosophy,wrong
+x0456,energia-nos-edificios,5,http://data.europa.eu/esco/skill/bf42ab85-2b1d-46af-8117-834b2e0e71ec,philosophical schools of thought,wrong
+x0041,energia-nos-edificios,5,http://data.europa.eu/esco/skill/d11e4683-d2fe-45fd-bb1a-e995f7877851,musical theory,wrong
+x0430,energia-nos-edificios,5,http://data.europa.eu/esco/skill/d85a0e92-8b31-4d7e-9cae-9e62d44cc273,principles of paramedic practice,wrong
+x0181,energia-nos-edificios,5,http://data.europa.eu/esco/skill/fe30a4b0-1a99-4fc7-afff-b162b8c834ba,communication principles,wrong
+x0564,energia-nos-edificios,6,http://data.europa.eu/esco/skill/13bdd41a-2a18-441f-96db-41252c519413,Visual Basic,wrong
+x0670,energia-nos-edificios,6,http://data.europa.eu/esco/skill/4f7fa632-15a6-4739-930b-abbac8055a80,firmware,wrong
+x0034,energia-nos-edificios,6,http://data.europa.eu/esco/skill/5fd6c193-93c6-4f2d-bf9b-e0debb851f2d,collection management software,wrong
+x0363,energia-nos-edificios,6,http://data.europa.eu/esco/skill/772a9c72-abef-4333-9788-f4cb48ad8e08,identify software for warehouse management,wrong
+x0313,energia-nos-edificios,6,http://data.europa.eu/esco/skill/c31a222b-de0b-490c-82b8-472167cb0ba5,specialised astrology software,wrong
+x0653,energia-nos-edificios,6,http://data.europa.eu/esco/skill/c8de8023-ab8a-402b-a828-b2b57cd3b2f7,install software,wrong
+x0417,energia-nos-edificios,6,http://data.europa.eu/esco/skill/cf310cff-0d28-4dbc-9dbb-cc500a3196c2,office software,wrong
+x0005,energia-nos-edificios,6,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,authoring software,wrong
+x0032,energia-nos-edificios,7,http://data.europa.eu/esco/skill/21dfab2e-f954-49ab-8fb6-18cc98cf10bb,geometry,wrong
+x0016,energia-nos-edificios,7,http://data.europa.eu/esco/skill/5d3798b0-d3a3-45ef-9df2-8b8756d4d79c,use thermal analysis,borderline
+x0017,energia-nos-edificios,7,http://data.europa.eu/esco/skill/8a16add0-6faa-4387-896c-ee641568d89f,trigonometry,wrong
+x0423,energia-nos-edificios,7,http://data.europa.eu/esco/skill/ef010091-ddce-410d-9864-9276ef6fe390,district heating and cooling,wrong
+x0280,energia-nos-edificios,7,http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0,design thermal equipment,wrong
+x0687,energia-nos-edificios,7,http://data.europa.eu/esco/skill/f519caf2-a69f-4357-a8b7-d992e4bfdae3,design thermal requirements,wrong
+x0117,energia-nos-edificios,8,http://data.europa.eu/esco/skill/27ad6528-0914-4049-87c0-2f05791d0e2e,design a domotic system in buildings,wrong
+x0309,energia-nos-edificios,8,http://data.europa.eu/esco/skill/46454506-fb7c-4ad7-84e0-d4a6a5589ea1,zero-energy building design,borderline
+x0431,energia-nos-edificios,8,http://data.europa.eu/esco/skill/4efb00d2-e8b3-4d13-8ab7-70bc7a0a8af9,investigate microclimates for buildings,borderline
+x0587,energia-nos-edificios,8,http://data.europa.eu/esco/skill/6c190890-d5ab-46ab-915b-04e995dc0d76,building construction principles,wrong
+x0050,energia-nos-edificios,8,http://data.europa.eu/esco/skill/7c3cde53-9ff7-4e82-8396-13fdfadd3432,design buildings,borderline
+x0172,energia-nos-edificios,8,http://data.europa.eu/esco/skill/9c07b3e2-b919-4594-b6f2-e01df6e9390f,design microclimates in buildings,borderline
+x0525,energia-nos-edificios,8,http://data.europa.eu/esco/skill/c214d86e-fbb8-45c0-87d4-f2cefc954057,select sustainable technologies in design,borderline
+x0550,energia-nos-edificios,8,http://data.europa.eu/esco/skill/cc173f61-3386-44c5-a048-3889e1ec9114,construction methods,borderline
+x0707,energia-nos-edificios,8,http://data.europa.eu/esco/skill/ce689fb5-2c21-4f96-a4b0-d02d4af35923,design passive energy measures,borderline
+x0400,energia-nos-edificios,9,http://data.europa.eu/esco/skill/5d3798b0-d3a3-45ef-9df2-8b8756d4d79c,use thermal analysis,wrong
+x0330,energia-nos-edificios,9,http://data.europa.eu/esco/skill/a7671dcb-40fa-40fc-a278-c6d068ee13e9,thermal materials,wrong
+x0084,energia-nos-edificios,9,http://data.europa.eu/esco/skill/e4f6279f-2ae3-49bd-b0ab-b8d6b86c38a1,cool materials,wrong
+x0319,energia-nos-edificios,9,http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0,design thermal equipment,borderline
+x0618,energia-nos-edificios,9,http://data.europa.eu/esco/skill/f519caf2-a69f-4357-a8b7-d992e4bfdae3,design thermal requirements,wrong
+x0448,energia-nos-edificios,10,http://data.europa.eu/esco/skill/0156865e-5010-4908-8e0f-ce3aebc2d136,adjust envelope cutting settings,wrong
+x0149,energia-nos-edificios,10,http://data.europa.eu/esco/skill/63f9a5bc-f070-46a6-bea7-c6b9e9dbacc3,envelope systems for buildings,right
+x0051,energia-nos-edificios,10,http://data.europa.eu/esco/skill/7b91325d-0a21-4c3a-9bdd-59040e785ad2,apply opaque,wrong
+x0654,energia-nos-edificios,10,http://data.europa.eu/esco/skill/8417ca3f-dedc-4bc8-b86f-4e8009ce00f5,treat envelopes,wrong
+x0726,energia-nos-edificios,10,http://data.europa.eu/esco/skill/ec6bb2f9-7f46-43f3-a3ad-5233ae3986cd,types of glazing,borderline
+x0438,energia-nos-edificios,11,http://data.europa.eu/esco/skill/144318ce-d147-49fb-ae0b-3c5a9a677c14,control the performance of the vehicle,wrong
+x0122,energia-nos-edificios,11,http://data.europa.eu/esco/skill/1b7c716e-af95-4cda-a42f-6479c8b139f5,MDX,wrong
+x0229,energia-nos-edificios,11,http://data.europa.eu/esco/skill/2bc7884c-0d04-4ae9-a4e5-dccd77701ba3,teach physics,wrong
+x0352,energia-nos-edificios,11,http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a,kinetics,wrong
+x0424,energia-nos-edificios,11,http://data.europa.eu/esco/skill/63f0aa84-5e4c-4eb6-8e8c-876d9feedf1f,Outsourcing model,wrong
+x0739,energia-nos-edificios,11,http://data.europa.eu/esco/skill/7e234724-ac35-4a27-824d-90ce6d48cdcc,centrifugal force,wrong
+x0445,energia-nos-edificios,11,http://data.europa.eu/esco/skill/9e79b89d-0a9a-4bf9-880d-82e5a5848687,phenomenology,wrong
+x0622,energia-nos-edificios,11,http://data.europa.eu/esco/skill/e8c81e5f-bd2c-494a-9c71-b725c3a600e2,regulate the speed of ships in ports,wrong
+x0683,energia-nos-edificios,11,http://data.europa.eu/esco/skill/efa141df-f382-418f-9121-bd88fd735669,mechanics,wrong
+x0514,energia-nos-edificios,12,http://data.europa.eu/esco/skill/2307b2e5-433d-4168-b486-fddb2b5ce129,assess heating and cooling systems,borderline
+x0425,energia-nos-edificios,12,http://data.europa.eu/esco/skill/3b4f2a64-9884-4f3d-8020-44dc95919a7c,design the insulation concept,wrong
+x0178,energia-nos-edificios,12,http://data.europa.eu/esco/skill/a7671dcb-40fa-40fc-a278-c6d068ee13e9,thermal materials,wrong
+x0145,energia-nos-edificios,12,http://data.europa.eu/esco/skill/aba2e61d-ef78-45bd-a9bc-392a718d4877,"heating, ventilation, air conditioning and refrigeration parts",borderline
+x0052,energia-nos-edificios,12,http://data.europa.eu/esco/skill/c214d86e-fbb8-45c0-87d4-f2cefc954057,select sustainable technologies in design,borderline
+x0565,energia-nos-edificios,12,http://data.europa.eu/esco/skill/d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2,design heating and cooling emission systems,borderline
+x0345,energia-nos-edificios,12,http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0,design thermal equipment,borderline
+x0552,energia-nos-edificios,13,http://data.europa.eu/esco/skill/0e5affa0-705e-4b19-94e8-19e902e0287d,analyse decentralised applications,wrong
+x0379,energia-nos-edificios,13,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,solution deployment,wrong
+x0451,energia-nos-edificios,13,http://data.europa.eu/esco/skill/251b5528-693c-4ef9-a7f6-9924bb8d7ef8,decentralized application frameworks,wrong
+x0558,energia-nos-edificios,13,http://data.europa.eu/esco/skill/3cfa46e9-b7da-44ac-b09e-9596dffe0425,optimise choice of ICT solution,wrong
+x0273,energia-nos-edificios,13,http://data.europa.eu/esco/skill/770d4956-b5e0-4d44-bf42-3a766b232c5d,maintain a central project repository,wrong
+x0059,energia-nos-edificios,13,http://data.europa.eu/esco/skill/897b393f-e7e0-4248-a40d-d77119694e83,distributed computing,wrong
+x0633,energia-nos-edificios,13,http://data.europa.eu/esco/skill/dfff95c6-9758-4c04-a228-7eaa88dec6cd,design for organisational complexity,wrong
+x0580,energia-nos-edificios,14,http://data.europa.eu/esco/skill/50e6eba0-4440-4ba5-bb58-3ee78a96e29b,hydroelectricity,wrong
+x0480,energia-nos-edificios,14,http://data.europa.eu/esco/skill/67bdd7f8-761e-4cb5-a561-be8e268a4f0a,hydrology,wrong
+x0198,energia-nos-edificios,14,http://data.europa.eu/esco/skill/68e66ed6-a171-4350-8ec1-2cfc4cae50e4,hydraulics,wrong
+x0760,energia-nos-edificios,14,http://data.europa.eu/esco/skill/69bece91-c806-42ad-bde4-db28c7f8fc4b,mechanical systems,borderline
+x0442,energia-nos-edificios,14,http://data.europa.eu/esco/skill/753b1781-ea44-4eea-b84a-f8a76fbd6c4d,install hydraulic systems,wrong
+x0665,energia-nos-edificios,14,http://data.europa.eu/esco/skill/95013213-ee67-493b-86d0-e383e0f72482,domestic heating systems,borderline
+x0556,energia-nos-edificios,14,http://data.europa.eu/esco/skill/badfeca0-e839-44e0-9f76-dc78785b7f97,install refrigeration equipment,wrong
+x0466,energia-nos-edificios,14,http://data.europa.eu/esco/skill/debd4fe7-58c9-499e-8a7e-b42984afe728,distribution of heating cooling and hot water,right
+x0115,energia-nos-edificios,14,http://data.europa.eu/esco/skill/fec07ca8-9421-4dfd-b1b4-d82f934ed3c1,manage on-board water systems,wrong
+x0516,energia-nos-edificios,15,http://data.europa.eu/esco/skill/2672f6a9-1e70-43c5-859d-e6a0fc9ea0f1,aircraft flight control systems,wrong
+x0071,energia-nos-edificios,15,http://data.europa.eu/esco/skill/539edd73-5c9b-4498-96f2-68a9cd2e6073,ventilation systems,right
+x0509,energia-nos-edificios,15,http://data.europa.eu/esco/skill/937ee7bd-3824-4581-97d5-e28dbee6f71c,install bleed air systems,wrong
+x0193,energia-nos-edificios,15,http://data.europa.eu/esco/skill/a1728801-a4fd-47b5-862f-12e837f0933c,control air flow,wrong
+x0412,energia-nos-edificios,15,http://data.europa.eu/esco/skill/aba2e61d-ef78-45bd-a9bc-392a718d4877,"heating, ventilation, air conditioning and refrigeration parts",borderline
+x0308,energia-nos-edificios,15,http://data.europa.eu/esco/skill/cdd8b6b2-2fd9-453c-8d62-8a1dc6efcd49,systems theory,wrong
+x0069,energia-nos-edificios,16,http://data.europa.eu/esco/skill/5cede168-97f8-47a4-89fd-8f7188c55c5d,verify feasibility,wrong
+x0064,energia-nos-edificios,16,http://data.europa.eu/esco/skill/615cfc39-797f-4229-8e92-159fcf8f3030,building codes,right
+x0153,energia-nos-edificios,16,http://data.europa.eu/esco/skill/7f4d1dee-bc5a-495a-926b-17b383b8d8fd,green building standards,borderline
+x0421,energia-nos-edificios,16,http://data.europa.eu/esco/skill/88680a21-57f9-46b6-8268-7d8e42aef849,architecture regulations,borderline
+x0104,energia-nos-edificios,16,http://data.europa.eu/esco/skill/a8d41cca-3bc9-4d2a-ae09-436dabe86e21,draft design specifications,wrong
+x0528,energia-nos-edificios,16,http://data.europa.eu/esco/skill/acc74047-f59f-4935-afc0-45ec43b9b57a,define part requirements,wrong
+x0447,energia-nos-edificios,16,http://data.europa.eu/esco/skill/b5d7adfd-b8ad-4f12-88fa-e2d161c0b296,develop audio system designs,wrong
+x0623,energia-nos-edificios,16,http://data.europa.eu/esco/skill/bd2102ea-c8d9-40f6-8327-211450120e96,integrate building requirements in the architectural design,wrong
+x0047,energia-nos-edificios,16,http://data.europa.eu/esco/skill/f519caf2-a69f-4357-a8b7-d992e4bfdae3,design thermal requirements,wrong
+x0619,energia-nos-edificios,17,http://data.europa.eu/esco/skill/460135e3-9cf4-4ebd-95f7-01e9f3fb713e,manage recirculation systems,wrong
+x0169,energia-nos-edificios,17,http://data.europa.eu/esco/skill/4c72749b-c2c8-47b6-8330-5ebb22862314,percolation,wrong
+x0325,energia-nos-edificios,17,http://data.europa.eu/esco/skill/539edd73-5c9b-4498-96f2-68a9cd2e6073,ventilation systems,right
+x0658,energia-nos-edificios,17,http://data.europa.eu/esco/skill/89f40647-69e8-427a-8671-8621024311fd,examine ventilation system,borderline
+x0639,energia-nos-edificios,17,http://data.europa.eu/esco/skill/9a8043af-5b1c-4f16-9e00-39416b46f512,monitor nuclear power plant systems,wrong
+x0236,energia-nos-edificios,17,http://data.europa.eu/esco/skill/b7dce8db-f634-4a19-9ecd-83ed9a0ed15b,operate pumping systems,wrong
+x0467,energia-nos-edificios,18,http://data.europa.eu/esco/skill/36500a31-3204-45b2-bf75-5cfe06d9cea2,use thermal management,wrong
+x0735,energia-nos-edificios,18,http://data.europa.eu/esco/skill/5d3798b0-d3a3-45ef-9df2-8b8756d4d79c,use thermal analysis,wrong
+x0543,energia-nos-edificios,18,http://data.europa.eu/esco/skill/60032986-43ac-4c26-a830-c825f3fa205a,design district heating and cooling energy systems,wrong
+x0312,energia-nos-edificios,18,http://data.europa.eu/esco/skill/750c0a9d-248e-49f1-a270-1bfdcf980bbd,thermal treatment,wrong
+x0729,energia-nos-edificios,18,http://data.europa.eu/esco/skill/a7671dcb-40fa-40fc-a278-c6d068ee13e9,thermal materials,wrong
+x0428,energia-nos-edificios,18,http://data.europa.eu/esco/skill/f2071535-4da0-4253-a548-920d170b80e0,design thermal equipment,borderline
+x0650,energia-nos-edificios,18,http://data.europa.eu/esco/skill/f519caf2-a69f-4357-a8b7-d992e4bfdae3,design thermal requirements,wrong
+x0046,energia-nos-edificios,18,http://data.europa.eu/esco/skill/fd85fb40-02d8-4f10-a287-6277126e16f5,handle sensitive products,wrong
+x0664,energia-nos-edificios,18,http://data.europa.eu/esco/skill/feaefe50-fcbe-4c5f-acbd-580724bf6ba2,stand high temperatures,wrong
+x0208,energia-nos-edificios,19,http://data.europa.eu/esco/skill/829d1376-41bf-4c41-9bc3-62dce647677c,artificial lighting systems,right
+x0299,energia-nos-edificios,19,http://data.europa.eu/esco/skill/c39b8441-359e-4cf9-8a52-c5f6dd918813,lighting techniques,wrong
+x0228,energia-nos-edificios,19,http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd,create artificial light,wrong
+x0476,energia-nos-edificios,19,http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40,design an artificial lighting system,borderline
+x0453,energia-nos-edificios,20,http://data.europa.eu/esco/skill/54ed4a0d-6bbe-4480-b594-80481f0d880b,prevent technical problems with lighting equipment,wrong
+x0684,energia-nos-edificios,20,http://data.europa.eu/esco/skill/829d1376-41bf-4c41-9bc3-62dce647677c,artificial lighting systems,borderline
+x0386,energia-nos-edificios,20,http://data.europa.eu/esco/skill/8a7252d1-7007-4f16-a56e-225d692cd5fe,operate climate control,wrong
+x0578,energia-nos-edificios,20,http://data.europa.eu/esco/skill/909eef58-7961-4422-8116-a3af670e38b6,manage risk of lighting failure,wrong
+x0584,energia-nos-edificios,20,http://data.europa.eu/esco/skill/c39b8441-359e-4cf9-8a52-c5f6dd918813,lighting techniques,wrong
+x0278,energia-nos-edificios,20,http://data.europa.eu/esco/skill/cfccea88-0558-40d4-b896-56a1e7993e24,climatology,wrong
+x0124,energia-nos-edificios,20,http://data.europa.eu/esco/skill/e9e57db9-a6ef-4e44-a33c-a022d7c4a17f,environmental indoor quality,borderline
+x0354,energia-nos-edificios,21,http://data.europa.eu/esco/skill/0037c821-2898-4919-b96e-7ed1cd89554c,develop energy saving concepts,borderline
+x0728,energia-nos-edificios,21,http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc,energy performance of buildings,right
+x0725,energia-nos-edificios,21,http://data.europa.eu/esco/skill/7f4d1dee-bc5a-495a-926b-17b383b8d8fd,green building standards,borderline
+x0134,energia-nos-edificios,21,http://data.europa.eu/esco/skill/83fc0b2b-6cd2-46af-b1ff-d3fc83604c26,energy efficiency,right
+x0660,energia-nos-edificios,21,http://data.europa.eu/esco/skill/885808f7-f42b-406e-95f2-28efcd45ddda,carry out energy management of facilities,borderline
+x0114,energia-nos-edificios,21,http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006,perform energy simulations,wrong
+x0537,energia-nos-edificios,22,http://data.europa.eu/esco/skill/05e5e14f-ffa6-4106-b311-c6335ccc2bd2,solar energy,borderline
+x0407,energia-nos-edificios,22,http://data.europa.eu/esco/skill/50ac5186-bb18-4ffb-9f29-00636853c8ea,design solar energy systems,wrong
+x0702,energia-nos-edificios,22,http://data.europa.eu/esco/skill/5bf756dd-a54a-47cd-80fe-3418fedd1c51,calculate solar panel orientation,wrong
+x0239,energia-nos-edificios,22,http://data.europa.eu/esco/skill/8570573a-937b-406a-b4b2-1def0387d0d1,maintain concentrated solar power systems,wrong
+x0561,energia-nos-edificios,22,http://data.europa.eu/esco/skill/9f719da2-5ba8-46b8-b20b-3d5f59208f49,solar panel mounting systems,wrong
+x0747,energia-nos-edificios,22,http://data.europa.eu/esco/skill/c4867766-50f8-489e-98d7-262da5589c0a,solar products,wrong
+x0133,energia-nos-edificios,23,http://data.europa.eu/esco/skill/03b9b491-fc9b-4868-914a-bf7cd47b5041,create solutions to problems,wrong
+x0213,energia-nos-edificios,23,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,solution deployment,wrong
+x0230,energia-nos-edificios,23,http://data.europa.eu/esco/skill/4efb00d2-e8b3-4d13-8ab7-70bc7a0a8af9,investigate microclimates for buildings,borderline
+x0643,energia-nos-edificios,23,http://data.europa.eu/esco/skill/75d8e5d9-bef3-418b-9011-01bff9f27207,lead others,wrong
+x0143,energia-nos-edificios,23,http://data.europa.eu/esco/skill/a17286c5-238d-4f0b-bc24-29e9121345de,listen actively,wrong
+x0733,energia-nos-edificios,23,http://data.europa.eu/esco/skill/c214d86e-fbb8-45c0-87d4-f2cefc954057,select sustainable technologies in design,borderline
+x0501,energia-nos-edificios,23,http://data.europa.eu/esco/skill/ce689fb5-2c21-4f96-a4b0-d02d4af35923,design passive energy measures,borderline
+x0596,energia-nos-edificios,23,http://data.europa.eu/esco/skill/df64a7cc-2e96-4304-95d3-56fe0ac2dd39,design thinking,wrong
+x0096,energia-nos-edificios,23,http://data.europa.eu/esco/skill/ef7562b2-f176-4d7c-a0b2-27ae8cce0b7d,react to physical changes or hazards,wrong
+x0120,energia-nos-edificios,24,http://data.europa.eu/esco/skill/34921476-4b44-4912-bc6b-bc7c47cf69d9,refurbish facilities,borderline
+x0316,energia-nos-edificios,24,http://data.europa.eu/esco/skill/44d5340c-45df-4478-9e55-2363342a7324,design building retrofitting solutions,borderline
+x0695,energia-nos-edificios,24,http://data.europa.eu/esco/skill/6c190890-d5ab-46ab-915b-04e995dc0d76,building construction principles,borderline
+x0758,energia-nos-edificios,24,http://data.europa.eu/esco/skill/79b40172-4439-4812-b6f6-67557a1bbf17,maintain construction structures,wrong
+x0546,energia-nos-edificios,24,http://data.europa.eu/esco/skill/7c3cde53-9ff7-4e82-8396-13fdfadd3432,design buildings,wrong
+x0201,energia-nos-edificios,24,http://data.europa.eu/esco/skill/98119761-07b9-4e27-ae16-23586ab4becb,examine the conditions of buildings,borderline
+x0526,energia-nos-edificios,24,http://data.europa.eu/esco/skill/d36178d1-07fa-44c5-8b19-0ca637256261,develop new installations,wrong
+x0478,energia-nos-edificios,24,http://data.europa.eu/esco/skill/ef2adfe8-d7a5-465d-bbe6-8f9e913ae7ed,set up temporary construction site infrastructure,wrong
+x0522,energia-nos-edificios,25,http://data.europa.eu/esco/skill/1e38f5be-bb7d-42c5-8301-c16cf400f8ee,energy,borderline
+x0648,energia-nos-edificios,25,http://data.europa.eu/esco/skill/2435cec5-38ed-4ec2-8cbe-57381ffcf353,assist patients with rehabilitation,wrong
+x0335,energia-nos-edificios,25,http://data.europa.eu/esco/skill/3fe9d11d-eae3-4e89-82ef-bf2187808b32,reiki,wrong
+x0676,energia-nos-edificios,25,http://data.europa.eu/esco/skill/684a597e-0d82-4f98-92f1-1e5888043764,contribute to the rehabilitation process,wrong
+x0250,energia-nos-edificios,25,http://data.europa.eu/esco/skill/6e7a67c0-832b-48cb-83b3-bab60f31fd73,energy therapy,wrong
+x0225,energia-nos-edificios,25,http://data.europa.eu/esco/skill/87669743-a291-4ea0-9a50-cac60d45649c,rehabilitation,wrong
+x0472,energia-nos-edificios,26,http://data.europa.eu/esco/skill/0ad6d5e8-593f-4191-843c-439b23a468ca,conduct energy audit,borderline
+x0123,energia-nos-edificios,26,http://data.europa.eu/esco/skill/4e09e2d2-e317-47d2-bf5e-1d6c66be3efc,energy performance of buildings,right
+x0014,energia-nos-edificios,26,http://data.europa.eu/esco/skill/7d7221d4-4d64-49e8-94a6-a3b19b7c3455,monitor building security,wrong
+x0705,energia-nos-edificios,26,http://data.europa.eu/esco/skill/83fc0b2b-6cd2-46af-b1ff-d3fc83604c26,energy efficiency,right
+x0479,energia-nos-edificios,26,http://data.europa.eu/esco/skill/885808f7-f42b-406e-95f2-28efcd45ddda,carry out energy management of facilities,borderline
+x0613,energia-nos-edificios,27,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,computer simulation,right
+x0534,energia-nos-edificios,27,http://data.europa.eu/esco/skill/4b3ae518-6746-4487-8d3b-4cfc063a43d0,use business simulation tools,wrong
+x0706,energia-nos-edificios,27,http://data.europa.eu/esco/skill/6b4f794c-062e-4e05-863a-ae1bad44f395,Monte Carlo simulation,wrong
+x0493,energia-nos-edificios,27,http://data.europa.eu/esco/skill/a432ffcd-b58d-4417-836c-ea3282b626ca,run simulations,borderline
+x0555,energia-nos-edificios,27,http://data.europa.eu/esco/skill/b9e451f5-a62f-4a16-a229-255fa5c222a5,perform virtual simulation,wrong
+x0292,energia-nos-edificios,27,http://data.europa.eu/esco/skill/bb2a71c4-ff2e-47cf-ab44-684797a1ee5d,computational mechanics,borderline
+x0028,energia-nos-edificios,28,http://data.europa.eu/esco/skill/01895f13-1989-4756-80d6-9b9ee19ddb32,perform a feasibility study for building management systems,wrong
+x0067,energia-nos-edificios,28,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,computer simulation,right
+x0257,energia-nos-edificios,28,http://data.europa.eu/esco/skill/6c190890-d5ab-46ab-915b-04e995dc0d76,building construction principles,wrong
+x0242,energia-nos-edificios,28,http://data.europa.eu/esco/skill/7c3cde53-9ff7-4e82-8396-13fdfadd3432,design buildings,wrong
+x0286,energia-nos-edificios,28,http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86,architectural theory,wrong
+x0062,energia-nos-edificios,28,http://data.europa.eu/esco/skill/fae7e545-5114-43cc-8e83-178e2549ecb9,building information modelling,wrong
+x0750,energia-nos-edificios,28,http://data.europa.eu/esco/skill/ffa1d58b-ba09-49bd-a982-e743b2237006,perform energy simulations,right
+x0322,fundamentos-do-design,0,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,design process,borderline
+x0473,fundamentos-do-design,0,http://data.europa.eu/esco/skill/33a0a2ea-025e-4107-8717-39ac45b3b78c,design management,wrong
+x0756,fundamentos-do-design,0,http://data.europa.eu/esco/skill/4c58528e-bdaa-43ad-8f5a-8ad0b8cd4bbb,design principles,borderline
+x0491,fundamentos-do-design,0,http://data.europa.eu/esco/skill/7159e587-c7cb-4ec0-a662-03e1dee2cccb,research design,wrong
+x0736,fundamentos-do-design,0,http://data.europa.eu/esco/skill/7364cc39-b9c0-449f-9416-57723e2fd9c4,use methodologies for user-centered design,borderline
+x0734,fundamentos-do-design,0,http://data.europa.eu/esco/skill/7fa93d7f-8ff9-4878-9ad0-1968d75476aa,teach design and applied arts principles,wrong
+x0266,fundamentos-do-design,0,http://data.europa.eu/esco/skill/b216873f-e339-406c-a5fb-17ac106689ee,make artistic processes explicit,wrong
+x0211,fundamentos-do-design,0,http://data.europa.eu/esco/skill/f03a3387-c4a7-41e3-a5d4-dd4577147940,integrated design,wrong
+x0212,fundamentos-do-design,1,http://data.europa.eu/esco/skill/469e19ed-a0bd-445a-ae2d-4ba9430e296b,promote sustainability,wrong
+x0215,fundamentos-do-design,1,http://data.europa.eu/esco/skill/4c3ab565-747c-4db3-8c47-79e8d6f98cf4,adopt ways to reduce negative impact of consumption,borderline
+x0709,fundamentos-do-design,1,http://data.europa.eu/esco/skill/6fe019dd-027f-45f3-b19c-d27f7ae00980,assess students,wrong
+x0506,fundamentos-do-design,1,http://data.europa.eu/esco/skill/97725325-5287-4ebb-9f83-1ba2c38f465c,produce sustainable products,borderline
+x0663,fundamentos-do-design,1,http://data.europa.eu/esco/skill/d56e2c2f-3e01-4b76-a7bb-ecb6d430172f,think holistically,borderline
+x0627,fundamentos-do-design,1,http://data.europa.eu/esco/skill/d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd,product comprehension,wrong
+x0470,fundamentos-do-design,1,http://data.europa.eu/esco/skill/f5bf985b-ac78-4d23-881a-18a359234528,corporate sustainability,borderline
+x0349,fundamentos-do-design,2,http://data.europa.eu/esco/skill/3812bbb9-4053-4685-aed5-af825d809501,concretise artistic concept,wrong
+x0464,fundamentos-do-design,2,http://data.europa.eu/esco/skill/48ae2e46-74c7-4c47-8600-a0f196f5d844,analyse the original actor's way of speaking,wrong
+x0008,fundamentos-do-design,2,http://data.europa.eu/esco/skill/6c6f0d6e-1f31-4413-b2ee-dabe135b29a7,art history,borderline
+x0038,fundamentos-do-design,2,http://data.europa.eu/esco/skill/7fa93d7f-8ff9-4878-9ad0-1968d75476aa,teach design and applied arts principles,wrong
+x0098,fundamentos-do-design,2,http://data.europa.eu/esco/skill/8bbf9c69-ba9d-4e6d-a50a-ba4f666e0d25,contextualise artistic work,borderline
+x0216,fundamentos-do-design,2,http://data.europa.eu/esco/skill/95930ceb-4d39-44d1-a361-b60bad7df2e5,speech techniques,wrong
+x0364,fundamentos-do-design,2,http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1,conduct research on trends in design,wrong
+x0490,fundamentos-do-design,2,http://data.europa.eu/esco/skill/c0733631-0c5e-4b5c-a291-aad52ca493ce,adapt existing designs to changed circumstances,wrong
+x0176,fundamentos-do-design,2,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,draw design sketches,wrong
+x0531,fundamentos-do-design,3,http://data.europa.eu/esco/skill/1ea17ca5-3550-408c-8500-7d18dfffee93,carry out de-icing activities,wrong
+x0029,fundamentos-do-design,3,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,product life-cycle,wrong
+x0337,fundamentos-do-design,3,http://data.europa.eu/esco/skill/373be061-01a2-421b-abf0-269ac36e847d,perceive context when interpreting,wrong
+x0600,fundamentos-do-design,3,http://data.europa.eu/esco/skill/ce6a9c03-7d45-4551-b47c-d6af1110f6a0,historical methods,wrong
+x0539,fundamentos-do-design,3,http://data.europa.eu/esco/skill/d51ca82a-1a70-449d-91b3-9465f7ba905c,cultural history,borderline
+x0567,fundamentos-do-design,3,http://data.europa.eu/esco/skill/d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd,product comprehension,wrong
+x0265,fundamentos-do-design,3,http://data.europa.eu/esco/skill/f5eae448-0e52-4550-b982-9ff108c2ef55,advise on historical context,wrong
+x0079,fundamentos-do-design,4,http://data.europa.eu/esco/skill/03b9453e-d14d-46bc-baf5-f6a6fbaa3bb7,develop leather goods collection,wrong
+x0499,fundamentos-do-design,4,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,design process,borderline
+x0175,fundamentos-do-design,4,http://data.europa.eu/esco/skill/4c58528e-bdaa-43ad-8f5a-8ad0b8cd4bbb,design principles,borderline
+x0027,fundamentos-do-design,4,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,develop new products,borderline
+x0471,fundamentos-do-design,4,http://data.europa.eu/esco/skill/e665d919-f28d-4ac4-adf0-8903ac66540e,develop design plans,borderline
+x0713,fundamentos-do-design,4,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,industrial design,right
+x0348,fundamentos-do-design,4,http://data.europa.eu/esco/skill/fd4386c5-96f0-4c6e-970c-c08729ae0cc6,develop product design,borderline
+x0088,fundamentos-do-design,5,http://data.europa.eu/esco/skill/0d90f823-6f6a-44df-8ab0-1771300d9660,monitor developments in technology used for design,wrong
+x0222,fundamentos-do-design,5,http://data.europa.eu/esco/skill/214f5792-a3a2-4995-a6cf-0fa3a96fc23d,design flying movements,wrong
+x0243,fundamentos-do-design,5,http://data.europa.eu/esco/skill/6c6f0d6e-1f31-4413-b2ee-dabe135b29a7,art history,borderline
+x0174,fundamentos-do-design,5,http://data.europa.eu/esco/skill/a38ce4b3-dcd6-40a2-b33b-bbc63ec0e54f,rehearse artist fly movements,wrong
+x0495,fundamentos-do-design,5,http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1,conduct research on trends in design,wrong
+x0311,fundamentos-do-design,5,http://data.europa.eu/esco/skill/ac802765-4098-4466-ac1e-4791f192c667,keep up-to-date to design industry trends,wrong
+x0536,fundamentos-do-design,6,http://data.europa.eu/esco/skill/1019423b-3368-4f83-b24f-19e5fa23e816,software UI design patterns,wrong
+x0326,fundamentos-do-design,6,http://data.europa.eu/esco/skill/1585fc98-bfe4-461f-97fc-734055a2c3ce,characteristics of products,right
+x0477,fundamentos-do-design,6,http://data.europa.eu/esco/skill/b3a186be-5f1b-45d3-a468-41183e9780f3,configuration of the tote room hardware,wrong
+x0373,fundamentos-do-design,6,http://data.europa.eu/esco/skill/b87f6102-5bab-4e99-a5d8-11b6be1b99c2,present artistic design proposals,wrong
+x0685,fundamentos-do-design,6,http://data.europa.eu/esco/skill/d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd,product comprehension,borderline
+x0553,fundamentos-do-design,6,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,system design,wrong
+x0156,fundamentos-do-design,6,http://data.europa.eu/esco/skill/fd4386c5-96f0-4c6e-970c-c08729ae0cc6,develop product design,borderline
+x0144,fundamentos-do-design,7,http://data.europa.eu/esco/skill/266ea734-31b2-4e44-9d00-0a3fd03fa454,foreign affairs,wrong
+x0040,fundamentos-do-design,7,http://data.europa.eu/esco/skill/4fc1d2b4-9645-4fda-be99-abdf8e66c88d,research new ideas,wrong
+x0548,fundamentos-do-design,7,http://data.europa.eu/esco/skill/77931759-69af-4637-8b26-c8376f9240e2,international business,borderline
+x0342,fundamentos-do-design,7,http://data.europa.eu/esco/skill/7fb699d9-182a-430e-b7a0-6d8ed05c284b,graphic design,wrong
+x0058,fundamentos-do-design,7,http://data.europa.eu/esco/skill/88c7c736-8f5f-4f39-a0ad-83e0b91cebe1,international development,wrong
+x0371,fundamentos-do-design,7,http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1,conduct research on trends in design,wrong
+x0628,fundamentos-do-design,7,http://data.europa.eu/esco/skill/ac802765-4098-4466-ac1e-4791f192c667,keep up-to-date to design industry trends,borderline
+x0036,fundamentos-do-design,7,http://data.europa.eu/esco/skill/f058bf62-70d1-4f5e-be2a-8b26fac24a96,design graphics,wrong
+x0224,fundamentos-do-design,8,http://data.europa.eu/esco/skill/0d90f823-6f6a-44df-8ab0-1771300d9660,monitor developments in technology used for design,wrong
+x0168,fundamentos-do-design,8,http://data.europa.eu/esco/skill/59669d0b-30fc-4c29-acb7-c80c96573ce1,renew artistic practice,borderline
+x0307,fundamentos-do-design,8,http://data.europa.eu/esco/skill/a8ea1f32-be7e-48ff-8ef5-7e2847beadb1,conduct research on trends in design,borderline
+x0535,fundamentos-do-design,8,http://data.europa.eu/esco/skill/ac802765-4098-4466-ac1e-4791f192c667,keep up-to-date to design industry trends,borderline
+x0086,fundamentos-do-design,8,http://data.europa.eu/esco/skill/b0096dc5-2e2d-4bc1-8172-05bf486c3968,design application interfaces,wrong
+x0746,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,0,http://data.europa.eu/esco/skill/245dc946-2c07-419f-a387-6a215305f8c1,inheritance council practices,borderline
+x0748,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,0,http://data.europa.eu/esco/skill/3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907,teach principles of architectural design,wrong
+x0570,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,0,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,right
+x0677,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,0,http://data.europa.eu/esco/skill/79b40172-4439-4812-b6f6-67557a1bbf17,maintain construction structures,wrong
+x0626,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,0,http://data.europa.eu/esco/skill/a79f7982-36b8-44e7-b19a-9b7366ca2e87,supervise projects for the conservation of heritage buildings,borderline
+x0372,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,0,http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd,architectural conservation,right
+x0138,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/0590ae63-2218-4ef9-9753-4393487772b3,materials in porcelain manufacturing,wrong
+x0502,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/07ebe761-763e-4bf8-8cb7-c16da0d66981,handle different pottery materials,wrong
+x0743,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/2b22f3b1-5de4-43f9-b6d1-b20f65871268,history,right
+x0396,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/30560a8b-e9e9-4988-8192-8bf15bac72b3,do historical research,borderline
+x0411,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/5333761a-9a0e-4150-ac1d-6ff8111e37a8,archaeology,borderline
+x0109,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,borderline
+x0450,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/c5afeb33-4291-44c9-a89a-373185d0bfef,"study the relationship between buildings, people and the environment",borderline
+x0324,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/ce6a9c03-7d45-4551-b47c-d6af1110f6a0,historical methods,wrong
+x0569,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,1,http://data.europa.eu/esco/skill/d51ca82a-1a70-449d-91b3-9465f7ba905c,cultural history,borderline
+x0125,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/50f2d23c-b3fb-48a5-967b-14fd0a6dd205,inspect construction supplies,wrong
+x0621,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/59a317ae-8b75-4ee3-9942-cceb10b39d4a,inspect electronics supplies,wrong
+x0333,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/70159320-b7f9-4d3e-9f00-99e0adf3f77e,perform inspection analysis,borderline
+x0099,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,right
+x0674,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86,architectural theory,borderline
+x0340,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/cc173f61-3386-44c5-a048-3889e1ec9114,construction methods,right
+x0645,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,2,http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd,architectural conservation,borderline
+x0329,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/0562cd60-cd92-47c3-bc63-30a55c5ca4fe,examine geochemical samples,wrong
+x0408,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/0af355f7-634c-4f1b-b499-90400000d777,analyse recorded sources,wrong
+x0487,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/0c1bbbd7-7827-4594-9254-a4b91cb8163f,conduct financial surveys,wrong
+x0752,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,laboratory equipment,wrong
+x0336,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/4bbb309f-9162-49b9-93da-fb2c371e5c5f,collect samples for analysis,borderline
+x0184,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/7fc4c18a-68f3-425a-aadf-f83633be47a1,learning technologies,wrong
+x0269,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/9dfab993-ecab-4292-9cb2-528a93eb3161,employ habitat survey techniques,wrong
+x0671,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/ce6a9c03-7d45-4551-b47c-d6af1110f6a0,historical methods,borderline
+x0214,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,3,http://data.europa.eu/esco/skill/e0081a56-7199-4d5b-965b-2386492cd354,geochronology,wrong
+x0571,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/0b8da079-f587-403f-a6ad-cd18b8150044,gather technical information,borderline
+x0355,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/49812c2d-3a36-4be8-bd41-8c0be3db7c6d,develop classification systems,borderline
+x0318,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/98119761-07b9-4e27-ae16-23586ab4becb,examine the conditions of buildings,borderline
+x0405,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/b554b1fd-cb47-4a59-8d22-85f9d074a473,identify damage to buildings,borderline
+x0719,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/c1b4aa1e-bc42-49e4-952a-0cbd45f1d57b,museum databases,wrong
+x0075,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/c5afeb33-4291-44c9-a89a-373185d0bfef,"study the relationship between buildings, people and the environment",wrong
+x0667,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/cc5c0498-ddbb-4f21-9cdc-1eb06efce075,manage construction archive,borderline
+x0205,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,4,http://data.europa.eu/esco/skill/f509c7cb-ec40-49b8-a2eb-c3bc35934bbc,maintain museum records,wrong
+x0253,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/245dc946-2c07-419f-a387-6a215305f8c1,inheritance council practices,right
+x0529,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519,study cultures,wrong
+x0460,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,borderline
+x0608,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/98a999db-72d5-4657-a0b0-2f850afd4368,appreciate diverse cultural and artistic expression,borderline
+x0011,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/a1a8e4ae-f1e3-44aa-9067-e587e69634cd,respect cultural preferences,wrong
+x0666,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/a79f7982-36b8-44e7-b19a-9b7366ca2e87,supervise projects for the conservation of heritage buildings,borderline
+x0512,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/b55f1863-706b-4587-a756-5100c3c7ce5c,examine conservation issues,borderline
+x0339,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/bc70f963-c1c0-49a5-b940-3e28e163db45,plan measures to safeguard cultural heritage,borderline
+x0740,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,5,http://data.europa.eu/esco/skill/cfb3026d-aefe-4069-badc-3b1dba72bdf9,select restoration activities,borderline
+x0073,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/6c08403c-a5bb-4868-b8c2-b7d039c0e511,design database scheme,wrong
+x0171,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,borderline
+x0414,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/84f58e3d-8669-4d83-8c1d-5dd1e73a654f,create database diagrams,wrong
+x0344,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/c1b4aa1e-bc42-49e4-952a-0cbd45f1d57b,museum databases,wrong
+x0357,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/cc173f61-3386-44c5-a048-3889e1ec9114,construction methods,borderline
+x0577,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/cc5c0498-ddbb-4f21-9cdc-1eb06efce075,manage construction archive,borderline
+x0624,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd,architectural conservation,borderline
+x0410,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,6,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,industrial design,wrong
+x0420,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/34406889-f522-47a7-b60d-8545b36d73bb,design harmonious architecture,wrong
+x0217,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/6c6f0d6e-1f31-4413-b2ee-dabe135b29a7,art history,borderline
+x0284,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,right
+x0010,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/80c042de-bc1a-4d78-b266-35bc80ba3093,architectural design,wrong
+x0612,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86,architectural theory,borderline
+x0590,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/cc173f61-3386-44c5-a048-3889e1ec9114,construction methods,right
+x0741,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,7,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,system design,wrong
+x0130,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,8,http://data.europa.eu/esco/skill/34406889-f522-47a7-b60d-8545b36d73bb,design harmonious architecture,wrong
+x0744,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,8,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,right
+x0356,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,8,http://data.europa.eu/esco/skill/80c042de-bc1a-4d78-b266-35bc80ba3093,architectural design,borderline
+x0589,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,8,http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86,architectural theory,borderline
+x0300,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,8,http://data.europa.eu/esco/skill/cc173f61-3386-44c5-a048-3889e1ec9114,construction methods,borderline
+x0585,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,8,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,system design,wrong
+x0035,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,9,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,right
+x0444,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,9,http://data.europa.eu/esco/skill/9b5297a6-baa9-481d-b508-82287b0a6e5f,remove coating,wrong
+x0389,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,9,http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86,architectural theory,wrong
+x0142,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,9,http://data.europa.eu/esco/skill/a311f8ae-8244-45ef-9c3a-40e767940942,coating substances,borderline
+x0048,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,9,http://data.europa.eu/esco/skill/b56080be-f835-4c25-8b8b-b3d78c26a85a,apply coating to patterns,wrong
+x0486,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,9,http://data.europa.eu/esco/skill/ee762b34-5a0e-4dc6-b386-5930bb3e3c25,metal coating technologies,wrong
+x0651,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,10,http://data.europa.eu/esco/skill/5119a6dd-64ca-48e5-a906-85b9ab84aefd,store archival documents,wrong
+x0085,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,10,http://data.europa.eu/esco/skill/6e3e5c17-0d46-4376-9928-8dbaaea27164,conserve new media,wrong
+x0551,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,10,http://data.europa.eu/esco/skill/77a9c736-154e-4a19-8476-4246ed25fd54,historic architecture,right
+x0167,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,10,http://data.europa.eu/esco/skill/a79f7982-36b8-44e7-b19a-9b7366ca2e87,supervise projects for the conservation of heritage buildings,wrong
+x0511,historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas,10,http://data.europa.eu/esco/skill/eb15dded-296d-4d7f-a5f4-549ece8b34fd,architectural conservation,borderline
+x0081,legislacao-e-administracao-urbanistica,0,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,meet commitments,wrong
+x0226,legislacao-e-administracao-urbanistica,0,http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800,develop strategy to solve problems,wrong
+x0182,legislacao-e-administracao-urbanistica,0,http://data.europa.eu/esco/skill/7a93e22f-54d8-4bf0-9213-d711f6601b49,work efficiently,wrong
+x0190,legislacao-e-administracao-urbanistica,0,http://data.europa.eu/esco/skill/c09bf6d4-f8a7-40f3-aead-ef01643f2352,achieve sales targets,wrong
+x0025,legislacao-e-administracao-urbanistica,0,http://data.europa.eu/esco/skill/db9463b7-5c24-46d2-8419-002e03bae1dc,meet productivity targets,wrong
+x0304,legislacao-e-administracao-urbanistica,0,http://data.europa.eu/esco/skill/fc54bd7f-0c03-4fdd-af8c-5eb4021e716d,identify with the company's goals,wrong
+x0503,legislacao-e-administracao-urbanistica,1,http://data.europa.eu/esco/skill/17702c40-e963-4593-847e-a332b1c9357e,Edmodo,wrong
+x0053,legislacao-e-administracao-urbanistica,1,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,borderline
+x0533,legislacao-e-administracao-urbanistica,1,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,urban sustainability,wrong
+x0754,legislacao-e-administracao-urbanistica,1,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,right
+x0260,legislacao-e-administracao-urbanistica,1,http://data.europa.eu/esco/skill/f1f5eb7f-1776-456b-83a4-f3e06df2da5a,apply territory planning,wrong
+x0328,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/0ba0717c-3a7a-45a3-834c-59c554e56c72,translate formulae into processes,wrong
+x0708,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/18f36e41-209a-4691-8381-e830eddbaae1,organize chemical reagents,wrong
+x0256,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/4df04290-0084-499a-b52c-a43ff074e198,operations department processes,wrong
+x0566,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/4fb87cb4-6442-4b5d-8bd0-eb1aa743a9ee,application process,wrong
+x0755,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/56042303-972b-41be-9310-58467599ff7e,analyse business processes,wrong
+x0508,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/897b393f-e7e0-4248-a40d-d77119694e83,distributed computing,wrong
+x0366,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/940a70fa-7c58-423b-8d03-34920b59f0f7,manage processes,wrong
+x0722,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/9e84a506-df06-4be3-874a-fa01293e3dd5,business processes,wrong
+x0369,legislacao-e-administracao-urbanistica,2,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,principles of artificial intelligence,wrong
+x0401,legislacao-e-administracao-urbanistica,3,http://data.europa.eu/esco/skill/379ec127-c158-4ce3-90dc-9996678bf05c,conveyancing,wrong
+x0244,legislacao-e-administracao-urbanistica,3,http://data.europa.eu/esco/skill/77e1563f-84fb-48dd-98f2-59a4e33908ca,cadastral taxation,borderline
+x0315,legislacao-e-administracao-urbanistica,3,http://data.europa.eu/esco/skill/b1a1149a-9bc5-468d-9d09-f6d171cfd619,value properties,wrong
+x0055,legislacao-e-administracao-urbanistica,3,http://data.europa.eu/esco/skill/b3a4924a-f793-485c-8dc1-54e12198d95d,property law,right
+x0469,legislacao-e-administracao-urbanistica,3,http://data.europa.eu/esco/skill/f1621a21-ea45-4ee0-b738-5a5ca3882184,monitor title procedures,wrong
+x0116,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/05e432cf-ac9d-4596-8b1b-2cea064e801e,typology of meat parts,wrong
+x0672,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/080a3bf6-c8e8-481e-b97e-8fbc964ebab7,typography,wrong
+x0381,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/2267e532-303d-460c-9acf-56a70ea60c0a,city road network,wrong
+x0540,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/2f573172-298a-4345-bddb-a619df747709,transportation sector policies,wrong
+x0714,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/387ee646-0aaa-4161-ab3b-cde87ec09fdf,public finance,borderline
+x0070,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/9f419402-ceea-4e44-bae2-9f11fbcf8f08,monitor swimming-pool infrastructure,wrong
+x0209,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/f3a313b1-315b-490c-8f4c-35e8d2d07e3e,national road network,wrong
+x0436,legislacao-e-administracao-urbanistica,4,http://data.europa.eu/esco/skill/f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855,typology,wrong
+x0002,legislacao-e-administracao-urbanistica,5,http://data.europa.eu/esco/skill/0a71a150-17fd-448e-a5b8-19fbea76d569,develop urban transport studies,wrong
+x0745,legislacao-e-administracao-urbanistica,5,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,borderline
+x0135,legislacao-e-administracao-urbanistica,5,http://data.europa.eu/esco/skill/2db7ca4d-89ed-460b-9cb6-404acdb80209,landscape architectural instruments,wrong
+x0581,legislacao-e-administracao-urbanistica,5,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,urban sustainability,wrong
+x0727,legislacao-e-administracao-urbanistica,5,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,right
+x0362,legislacao-e-administracao-urbanistica,5,http://data.europa.eu/esco/skill/b4b28d82-0a26-4b1c-a932-38d4378c189e,local geography,wrong
+x0147,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/1b7c716e-af95-4cda-a42f-6479c8b139f5,MDX,wrong
+x0321,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/a5a9b4b1-087a-4588-ae8c-8212013b7bd5,draw up reference documents for performance,wrong
+x0179,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/b42b1578-709f-4b59-b23a-fe4bfc7f6b9b,check system parameters against reference values,wrong
+x0419,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/c33dd5ae-ae72-49d7-8dcf-8bc72e59fe78,civil law,wrong
+x0661,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,MATLAB,wrong
+x0223,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/c6f01d70-2376-4c6a-a586-638b30d72a62,gather reference materials,wrong
+x0481,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/e23c32a2-eff1-4d77-b2b0-724a3a600a95,refer social service users,wrong
+x0723,legislacao-e-administracao-urbanistica,6,http://data.europa.eu/esco/skill/eccf3b4f-881f-4ae6-b96a-666be929d780,access to documents regulations,wrong
+x0197,legislacao-e-administracao-urbanistica,7,http://data.europa.eu/esco/skill/77e1563f-84fb-48dd-98f2-59a4e33908ca,cadastral taxation,right
+x0515,legislacao-e-administracao-urbanistica,7,http://data.europa.eu/esco/skill/9fa06999-9ba9-4d74-9b15-edfc788b55f7,develop taxation policies,borderline
+x0057,legislacao-e-administracao-urbanistica,7,http://data.europa.eu/esco/skill/b3a4924a-f793-485c-8dc1-54e12198d95d,property law,borderline
+x0166,legislacao-e-administracao-urbanistica,7,http://data.europa.eu/esco/skill/b5feaf25-3975-4e74-85fd-4470e344ba2e,advise on tax policy,borderline
+x0689,legislacao-e-administracao-urbanistica,7,http://data.europa.eu/esco/skill/ccbdd86c-852c-4e82-998f-4f31e5735845,real estate underwriting,wrong
+x0638,legislacao-e-administracao-urbanistica,7,http://data.europa.eu/esco/skill/d669af41-756c-48d9-a286-1443253f54b1,tax legislation,right
+x0646,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,right
+x0207,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/404b3fcd-306a-4d18-b5db-d90c517ff72f,issue licences,borderline
+x0160,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/4cf23ce3-e157-4261-aa5f-dd7b14148a60,coordinate sale of video and motion picture production products,wrong
+x0103,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/76654176-5cc8-4cb3-b307-4ef1b6c2543c,zoning codes,borderline
+x0320,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/81e812e6-cf9e-4166-9b3c-b0b8492fe354,manage development of promotional material,wrong
+x0367,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/9ea42b8b-1eb5-4984-8877-6a39ba49cc85,obtain permits for use of public spaces,wrong
+x0557,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/ab944aef-09dc-4047-a4ac-0048d8405fb3,licences regulation,right
+x0652,legislacao-e-administracao-urbanistica,8,http://data.europa.eu/esco/skill/d3050294-0ab4-4377-a46f-80d894d72228,coordinate artistic production,wrong
+x0527,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,borderline
+x0668,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,urban sustainability,wrong
+x0721,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,right
+x0443,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/992b79df-dc2b-4c64-ab1c-c43e610e62f8,evacuate people from buildings,wrong
+x0422,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/9ea42b8b-1eb5-4984-8877-6a39ba49cc85,obtain permits for use of public spaces,wrong
+x0432,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/b1daf957-3424-40e6-870c-d00d4317a45e,perform in a public space,wrong
+x0545,legislacao-e-administracao-urbanistica,9,http://data.europa.eu/esco/skill/ef5ac37b-f46d-40fe-8fba-f47ee34a6779,evacuate people from heights,wrong
+x0295,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/10ff3d22-1f29-48bc-98e4-63fc61c78034,social alliances,borderline
+x0518,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,borderline
+x0235,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,urban sustainability,wrong
+x0249,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,borderline
+x0303,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/816cb632-848e-43ee-9be0-d13b685498f8,joint ventures,wrong
+x0538,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/8c1e6867-3404-4676-ab79-8ad6fa55d9a4,engage with offenders,wrong
+x0218,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/992b79df-dc2b-4c64-ab1c-c43e610e62f8,evacuate people from buildings,wrong
+x0170,legislacao-e-administracao-urbanistica,10,http://data.europa.eu/esco/skill/ab1b190f-754c-4a7a-b70b-f6ef6bbdcb68,work with authorities related to mortuary services,wrong
+x0629,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,right
+x0497,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/4264f3aa-037e-44f4-bb08-90d2337953ee,write Portuguese,wrong
+x0346,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/48c82c54-fc6d-48f3-91f5-c9adc2a70f4b,mechanical requirements for vehicles in urban areas,wrong
+x0392,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,urban sustainability,wrong
+x0157,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/584c13e8-fd06-4ca3-a45b-cca5b2f147a7,Portuguese,wrong
+x0579,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,borderline
+x0007,legislacao-e-administracao-urbanistica,11,http://data.europa.eu/esco/skill/88680a21-57f9-46b6-8268-7d8e42aef849,architecture regulations,borderline
+x0297,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,borderline
+x0101,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/27c7910a-c3b5-4d8d-a713-a6c334929a42,spatial planning,borderline
+x0023,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/4c598891-db23-4b7c-9b39-233ba8eaf848,landscape architecture,wrong
+x0575,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/7c3cde53-9ff7-4e82-8396-13fdfadd3432,design buildings,wrong
+x0241,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,right
+x0690,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/992b79df-dc2b-4c64-ab1c-c43e610e62f8,evacuate people from buildings,wrong
+x0588,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/c2c8566a-ad52-4c28-b963-029d36a65111,belay techniques,wrong
+x0475,legislacao-e-administracao-urbanistica,12,http://data.europa.eu/esco/skill/ef5ac37b-f46d-40fe-8fba-f47ee34a6779,evacuate people from heights,wrong
+x0060,legislacao-e-administracao-urbanistica,13,http://data.europa.eu/esco/skill/6f6163dc-a801-416c-86e9-ce857d71c24d,real estate market,right
+x0152,legislacao-e-administracao-urbanistica,13,http://data.europa.eu/esco/skill/b1a1149a-9bc5-468d-9d09-f6d171cfd619,value properties,wrong
+x0093,legislacao-e-administracao-urbanistica,13,http://data.europa.eu/esco/skill/c1013d55-b503-428f-aa58-f45412350e28,initiate contact with buyers,wrong
+x0305,legislacao-e-administracao-urbanistica,13,http://data.europa.eu/esco/skill/ccbdd86c-852c-4e82-998f-4f31e5735845,real estate underwriting,wrong
+x0279,legislacao-e-administracao-urbanistica,13,http://data.europa.eu/esco/skill/e77cbe19-1830-4c24-b43e-38767929e75a,perform property market research,borderline
+x0681,legislacao-e-administracao-urbanistica,14,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,borderline
+x0402,legislacao-e-administracao-urbanistica,14,http://data.europa.eu/esco/skill/27c7910a-c3b5-4d8d-a713-a6c334929a42,spatial planning,borderline
+x0492,legislacao-e-administracao-urbanistica,14,http://data.europa.eu/esco/skill/4ac715f8-7c4e-4e78-a96d-2398b8bdc49d,plan public housing,wrong
+x0591,legislacao-e-administracao-urbanistica,14,http://data.europa.eu/esco/skill/5cede168-97f8-47a4-89fd-8f7188c55c5d,verify feasibility,wrong
+x0282,legislacao-e-administracao-urbanistica,14,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,right
+x0066,legislacao-e-administracao-urbanistica,14,http://data.europa.eu/esco/skill/c0733631-0c5e-4b5c-a291-aad52ca493ce,adapt existing designs to changed circumstances,wrong
+x0039,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/03b9b491-fc9b-4868-914a-bf7cd47b5041,create solutions to problems,borderline
+x0341,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/1f632076-fd9b-4b18-a9a2-b59a59181d3e,urban planning law,right
+x0635,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/4264f3aa-037e-44f4-bb08-90d2337953ee,write Portuguese,wrong
+x0083,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,urban sustainability,borderline
+x0521,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/7f18039d-dfae-471b-9daa-507f6b2d2842,urban planning,right
+x0452,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/a32e7fb1-af9e-4c09-8ea7-72b7442e9cda,solve problems in healthcare,wrong
+x0730,legislacao-e-administracao-urbanistica,15,http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869,solve problems,borderline
+x0586,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/1b6a5461-942e-43a0-a521-c6ef1e3ef66d,evaluate practice in psychotherapy,wrong
+x0388,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/1e80fa2a-df90-461e-a531-727e4921c69c,prescribe tests for physiotherapy,borderline
+x0418,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0530,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/8f5d6a1b-32fa-4c3f-b3d6-5f070d2e0f74,therapy in health care,borderline
+x0204,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0673,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/c983dbc8-8b2e-4f7e-aa66-f9042a898ea8,combine multiple fields of knowledge,wrong
+x0398,metodologias-de-avaliacao-em-fisioterapia,0,http://data.europa.eu/esco/skill/f4d1fce0-6d7f-4a5e-b317-2040b64758f2,physiotherapy,right
+x0680,metodologias-de-avaliacao-em-fisioterapia,1,http://data.europa.eu/esco/skill/1d7fd6c8-10e3-43cc-b0af-6172eaedf087,make clinical decisions,right
+x0517,metodologias-de-avaliacao-em-fisioterapia,1,http://data.europa.eu/esco/skill/87a708d8-a14d-42ce-8f03-c8a199f999d5,use clinical reasoning,borderline
+x0043,metodologias-de-avaliacao-em-fisioterapia,1,http://data.europa.eu/esco/skill/a5a21732-eb04-4f94-a72f-c138b3f7c33f,clinical decision-making at advanced practice,borderline
+x0698,metodologias-de-avaliacao-em-fisioterapia,1,http://data.europa.eu/esco/skill/d5145a9a-602e-40bf-b3e1-f04cf9c3ef86,leadership principles,wrong
+x0731,metodologias-de-avaliacao-em-fisioterapia,1,http://data.europa.eu/esco/skill/fd02e17b-05ea-4449-963d-95273199159d,formulate a treatment plan,borderline
+x0301,metodologias-de-avaliacao-em-fisioterapia,1,http://data.europa.eu/esco/skill/fe30a4b0-1a99-4fc7-afff-b162b8c834ba,communication principles,wrong
+x0163,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/06d09f70-6ca8-4078-be72-4c2c2a11ee61,program management,wrong
+x0233,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/3d96dc4c-d812-4015-b1f9-8307c086c595,evaluate marketing content,wrong
+x0753,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed,use automatic programming,wrong
+x0158,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/96a67da1-881f-4d09-927e-ac75fcff4d93,compile content,wrong
+x0234,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/b01df0d7-f56e-48ef-bd3a-85e7f85362e0,develop program ideas,wrong
+x0227,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/d0245e61-204f-48ca-911b-45e564732682,reconstruct program theory,wrong
+x0510,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,authoring software,wrong
+x0288,metodologias-de-avaliacao-em-fisioterapia,2,http://data.europa.eu/esco/skill/edff6d20-660d-4d33-b412-9a5b664a14be,curriculum objectives,wrong
+x0054,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0696,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/457c2e47-07e6-4073-827e-e1c21f3e5869,evaluation theory,wrong
+x0749,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/6fe019dd-027f-45f3-b19c-d27f7ae00980,assess students,wrong
+x0595,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/a6145363-e52f-4f82-bac7-800fb268e54c,apply music therapy assessment methods,wrong
+x0374,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/ca1844f3-933d-468f-9c2a-ae67c618ce88,revise questionnaires,wrong
+x0403,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/cb65d537-9a5e-4e73-914f-f4ed2b67301c,use questioning techniques for assessment,wrong
+x0092,metodologias-de-avaliacao-em-fisioterapia,3,http://data.europa.eu/esco/skill/ef3b0fe7-236f-4910-994a-5cf8f126cb9d,types of evaluation,wrong
+x0455,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f,deliberate prior learning assessment results,wrong
+x0126,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/2f4e1ff6-1191-4fd8-b1bf-043af19cec65,perform sensory evaluation of food products,wrong
+x0087,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0141,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/7dd94ad3-13d6-43fe-8b94-51fcbf67ced9,think critically,wrong
+x0524,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/9f4b0bcb-e2eb-4e8c-b866-f868073af856,monitor assessment,wrong
+x0164,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0520,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/a90fa5ff-5b4f-4152-8160-ad80a6d3d13e,assess others feelings,wrong
+x0137,metodologias-de-avaliacao-em-fisioterapia,4,http://data.europa.eu/esco/skill/ef3b0fe7-236f-4910-994a-5cf8f126cb9d,types of evaluation,wrong
+x0601,metodologias-de-avaliacao-em-fisioterapia,5,http://data.europa.eu/esco/skill/0b82924b-6741-4d58-b38d-16731cb14f53,provide objective assessments of calls,wrong
+x0384,metodologias-de-avaliacao-em-fisioterapia,5,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0377,metodologias-de-avaliacao-em-fisioterapia,5,http://data.europa.eu/esco/skill/9f4b0bcb-e2eb-4e8c-b866-f868073af856,monitor assessment,wrong
+x0252,metodologias-de-avaliacao-em-fisioterapia,5,http://data.europa.eu/esco/skill/aa2a10db-ba2d-4e2c-a6e0-14848c64c10b,show impartiality in an assessment situation,wrong
+x0620,metodologias-de-avaliacao-em-fisioterapia,5,http://data.europa.eu/esco/skill/f1f5093b-0b26-4d59-984b-0531c6ccf205,define evaluation objectives and scope,wrong
+x0146,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/6eae917f-7ff1-4ef5-9cdf-82a0d0d83593,tolerate sitting for long periods,wrong
+x0231,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/7c228b9e-4989-4572-a9d1-f73963631361,conduct physical examinations,right
+x0056,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42,diagnose musculoskeletal conditions,borderline
+x0219,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/80892692-0400-4f82-8023-00574ecf1b16,provide chiropractic diagnosis,wrong
+x0378,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/96d04e79-b290-4275-8ca2-df5ff4845737,adopt a relaxed posture,wrong
+x0737,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/c672c8e0-92f3-4018-a5e2-4a72f7109a8f,conduct chiropractic examination,wrong
+x0547,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/f1e1a05d-49a6-492f-ae99-88533ef26d13,analyse animal locomotion,wrong
+x0003,metodologias-de-avaliacao-em-fisioterapia,6,http://data.europa.eu/esco/skill/f2c49982-7fe7-444e-9df7-dff5f8fd8113,perform chiropractic examinations,borderline
+x0641,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/43438fd0-3af5-48f9-8984-495dfc447b0f,analgesics,wrong
+x0290,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/6a1092f5-e5f6-4f34-a5b4-64b350104987,types of spa,wrong
+x0603,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/b469a01e-2d3c-4143-8af8-687630fb4ee5,provide palliative care,wrong
+x0504,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/c0c08d3e-3215-4197-ac64-00a4f7371d80,methods of differential diagnosis,borderline
+x0395,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/c5a80bb0-31e6-4de0-868c-00a0f9b88b47,palliative care,wrong
+x0240,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/ea8aa053-2ac6-4f8e-b5d7-8e52b55966c2,manage acute pain,borderline
+x0704,metodologias-de-avaliacao-em-fisioterapia,7,http://data.europa.eu/esco/skill/ee4d0595-5b1e-490d-bd66-5fa3688ec323,quantitative sensory testing,wrong
+x0013,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/1a59af95-f36a-4d99-a5ca-6a7a46e2ecb0,body language,wrong
+x0592,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/3abfda93-0f26-46ac-bf92-d5917047e90b,yoga,wrong
+x0606,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/96d04e79-b290-4275-8ca2-df5ff4845737,adopt a relaxed posture,wrong
+x0380,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/aa3b806d-1ea6-49f9-ae8b-b30bb66f3b36,animal positions,wrong
+x0001,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,borderline
+x0416,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95,movement techniques,borderline
+x0404,metodologias-de-avaliacao-em-fisioterapia,8,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0358,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/7c228b9e-4989-4572-a9d1-f73963631361,conduct physical examinations,borderline
+x0140,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/95a2acfe-3399-447d-bce1-bbe7c1643703,correct fitness customers,wrong
+x0576,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/96d04e79-b290-4275-8ca2-df5ff4845737,adopt a relaxed posture,wrong
+x0715,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/ac846964-c171-4d43-8834-cc83ff96f582,correct potentially harmful movements,wrong
+x0095,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/e6b31fc5-97c4-45b3-bb5b-5c93e5711d5d,ergonomics in footwear and leather goods design,wrong
+x0111,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/f2c49982-7fe7-444e-9df7-dff5f8fd8113,perform chiropractic examinations,borderline
+x0063,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/f70dda6d-aded-4d24-a02b-103bb2b8b1d2,balance disorders,wrong
+x0132,metodologias-de-avaliacao-em-fisioterapia,9,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0574,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/0238dd62-d407-4a87-ae0c-e08cd7b4ea8d,manage documentation of prior learning assessments,wrong
+x0700,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/1adec82b-e32b-4acc-bd89-e7d61d387161,record audio materials,wrong
+x0195,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f,deliberate prior learning assessment results,wrong
+x0532,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0669,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/5038b9bb-5eb0-4156-93c2-16ae1a299d65,guide analysis of a recorded performance,wrong
+x0334,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/7c794fa9-7b30-40a4-a3c8-a34c6bdc367a,assess sound quality,wrong
+x0659,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/b9127c16-955c-4aa3-9786-2c784ae378f9,record the outcome of psychotherapy,wrong
+x0245,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/d56a2182-14e0-4319-ab2f-0133aa67672b,follow ethical code of conduct in assessment situations,wrong
+x0391,metodologias-de-avaliacao-em-fisioterapia,10,http://data.europa.eu/esco/skill/e07a0fbf-7ffe-47d0-9636-e25cbb5fd475,plan audiovisual recording,wrong
+x0682,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a,kinetics,borderline
+x0644,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/6360a934-cc87-4954-9656-b32db20592e3,quantitative analysis,wrong
+x0657,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/9c6974e1-8d8b-43e9-b6b0-75da7634bfc9,fundamental analysis,wrong
+x0640,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/d512d178-37a6-4eab-a660-412d2bb0824a,test procedures,wrong
+x0562,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/d5a7a793-78d2-4a11-baa1-1c9376f5e508,assess equid footcare requirements,wrong
+x0080,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/f1e1a05d-49a6-492f-ae99-88533ef26d13,analyse animal locomotion,wrong
+x0263,metodologias-de-avaliacao-em-fisioterapia,11,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0188,metodologias-de-avaliacao-em-fisioterapia,12,http://data.europa.eu/esco/skill/1b9899a4-5b50-44b0-a21a-e2f86c51ac5a,assess physical conditions of clients,borderline
+x0323,metodologias-de-avaliacao-em-fisioterapia,12,http://data.europa.eu/esco/skill/ac846964-c171-4d43-8834-cc83ff96f582,correct potentially harmful movements,borderline
+x0183,metodologias-de-avaliacao-em-fisioterapia,12,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,right
+x0675,metodologias-de-avaliacao-em-fisioterapia,12,http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95,movement techniques,borderline
+x0150,metodologias-de-avaliacao-em-fisioterapia,12,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0602,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/0238dd62-d407-4a87-ae0c-e08cd7b4ea8d,manage documentation of prior learning assessments,wrong
+x0285,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f,deliberate prior learning assessment results,wrong
+x0697,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0332,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/4238dbb8-2ada-43a6-b33b-f2eb98825b49,prepare the assessment of prior learning,wrong
+x0077,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/5038b9bb-5eb0-4156-93c2-16ae1a299d65,guide analysis of a recorded performance,wrong
+x0102,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/b9127c16-955c-4aa3-9786-2c784ae378f9,record the outcome of psychotherapy,wrong
+x0426,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/ca1844f3-933d-468f-9c2a-ae67c618ce88,revise questionnaires,wrong
+x0415,metodologias-de-avaliacao-em-fisioterapia,13,http://data.europa.eu/esco/skill/ef3b0fe7-236f-4910-994a-5cf8f126cb9d,types of evaluation,wrong
+x0347,metodologias-de-avaliacao-em-fisioterapia,14,http://data.europa.eu/esco/skill/87c15b2e-6e80-4b3b-bbb4-8b0b0977b993,perform orthopaedic examinations,borderline
+x0440,metodologias-de-avaliacao-em-fisioterapia,14,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,borderline
+x0259,metodologias-de-avaliacao-em-fisioterapia,14,http://data.europa.eu/esco/skill/b053a782-1e05-43fa-ae9b-e2cc68ff76ac,kinesitherapy,wrong
+x0519,metodologias-de-avaliacao-em-fisioterapia,14,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,right
+x0441,metodologias-de-avaliacao-em-fisioterapia,14,http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95,movement techniques,borderline
+x0434,metodologias-de-avaliacao-em-fisioterapia,14,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0251,metodologias-de-avaliacao-em-fisioterapia,15,http://data.europa.eu/esco/skill/78143be8-5479-45ad-bc18-716a1e925011,move bodies of deceased persons,wrong
+x0276,metodologias-de-avaliacao-em-fisioterapia,15,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0703,metodologias-de-avaliacao-em-fisioterapia,15,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,right
+x0031,metodologias-de-avaliacao-em-fisioterapia,15,http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95,movement techniques,wrong
+x0382,metodologias-de-avaliacao-em-fisioterapia,15,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0376,metodologias-de-avaliacao-em-fisioterapia,16,http://data.europa.eu/esco/skill/87c15b2e-6e80-4b3b-bbb4-8b0b0977b993,perform orthopaedic examinations,borderline
+x0110,metodologias-de-avaliacao-em-fisioterapia,16,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0274,metodologias-de-avaliacao-em-fisioterapia,16,http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3,applied kinesiology,wrong
+x0186,metodologias-de-avaliacao-em-fisioterapia,16,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,right
+x0692,metodologias-de-avaliacao-em-fisioterapia,16,http://data.europa.eu/esco/skill/f150e743-1313-48e5-9948-4179a3c7ad95,movement techniques,borderline
+x0020,metodologias-de-avaliacao-em-fisioterapia,16,http://data.europa.eu/esco/skill/fd04fd5e-3573-4f50-b845-32fa2422991b,kinanthropometry,borderline
+x0717,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef,musculoskeletal anatomy,borderline
+x0030,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/2aa8d1eb-4c9f-4ba8-bb53-e35ed36fb14b,exercise physiology,wrong
+x0605,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53,test electromechanical systems,wrong
+x0656,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/51e53aff-6f8a-42ca-9cb9-47335130f4d7,human physiology,borderline
+x0154,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/7c228b9e-4989-4572-a9d1-f73963631361,conduct physical examinations,borderline
+x0148,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/951cf2b2-cff4-4079-8bd3-3e14aa839cef,conduct fitness risk assessment,borderline
+x0210,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0625,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3,applied kinesiology,wrong
+x0044,metodologias-de-avaliacao-em-fisioterapia,17,http://data.europa.eu/esco/skill/f464be1f-4bb2-4501-a7d2-3ff74daca3bd,test lift operation,wrong
+x0757,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/0238dd62-d407-4a87-ae0c-e08cd7b4ea8d,manage documentation of prior learning assessments,wrong
+x0107,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/1cbeb169-76fe-4865-be00-6c7618c5fd9f,deliberate prior learning assessment results,wrong
+x0611,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190,assessment processes,wrong
+x0560,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/4238dbb8-2ada-43a6-b33b-f2eb98825b49,prepare the assessment of prior learning,wrong
+x0427,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/5038b9bb-5eb0-4156-93c2-16ae1a299d65,guide analysis of a recorded performance,wrong
+x0496,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/b9127c16-955c-4aa3-9786-2c784ae378f9,record the outcome of psychotherapy,wrong
+x0409,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/ca1844f3-933d-468f-9c2a-ae67c618ce88,revise questionnaires,wrong
+x0151,metodologias-de-avaliacao-em-fisioterapia,18,http://data.europa.eu/esco/skill/ef3b0fe7-236f-4910-994a-5cf8f126cb9d,types of evaluation,wrong
+x0351,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef,musculoskeletal anatomy,borderline
+x0759,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53,test electromechanical systems,wrong
+x0294,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42,diagnose musculoskeletal conditions,borderline
+x0255,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/87c15b2e-6e80-4b3b-bbb4-8b0b0977b993,perform orthopaedic examinations,borderline
+x0264,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0616,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/a3d1e341-ca81-4db8-9921-17132827b81b,conduct neurological examination,wrong
+x0128,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3,applied kinesiology,wrong
+x0513,metodologias-de-avaliacao-em-fisioterapia,19,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,borderline
+x0072,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/2aa8d1eb-4c9f-4ba8-bb53-e35ed36fb14b,exercise physiology,wrong
+x0129,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/3cb69f14-c297-474a-8950-5e7af4da0049,perform physical stress tests on models,wrong
+x0435,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53,test electromechanical systems,wrong
+x0033,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42,diagnose musculoskeletal conditions,borderline
+x0262,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,right
+x0433,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3,applied kinesiology,wrong
+x0180,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/dbf04479-0dd1-437f-a6ed-3b43157e5d35,kinesiology,borderline
+x0688,metodologias-de-avaliacao-em-fisioterapia,20,http://data.europa.eu/esco/skill/f2c49982-7fe7-444e-9df7-dff5f8fd8113,perform chiropractic examinations,wrong
+x0732,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef,musculoskeletal anatomy,borderline
+x0202,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/1e80fa2a-df90-461e-a531-727e4921c69c,prescribe tests for physiotherapy,wrong
+x0446,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/4babe92a-68a1-4718-b1ab-640735c2cd53,test electromechanical systems,wrong
+x0712,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/7e5f5597-74bd-4b7f-9443-d8880ab48e42,diagnose musculoskeletal conditions,borderline
+x0049,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/87c15b2e-6e80-4b3b-bbb4-8b0b0977b993,perform orthopaedic examinations,borderline
+x0701,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/a3aff665-ab4a-4a9a-9eba-0cd60cba6517,conduct physiotherapy assessment,borderline
+x0068,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/a3d1e341-ca81-4db8-9921-17132827b81b,conduct neurological examination,wrong
+x0200,metodologias-de-avaliacao-em-fisioterapia,21,http://data.europa.eu/esco/skill/c416bcc9-df5a-42fd-abc9-9949ec072ef3,applied kinesiology,wrong
+x0270,metodologias-de-avaliacao-em-fisioterapia,22,http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e,give massages,borderline
+x0488,metodologias-de-avaliacao-em-fisioterapia,22,http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5,develop personalised massage plan,borderline
+x0459,metodologias-de-avaliacao-em-fisioterapia,22,http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44,massage theory,right
+x0237,metodologias-de-avaliacao-em-fisioterapia,22,http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8,massage types,borderline
+x0387,metodologias-de-avaliacao-em-fisioterapia,22,http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb,shiatsu,wrong
+x0302,metodologias-de-avaliacao-em-fisioterapia,22,http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26,apply massage therapy,borderline
+x0271,metodologias-de-avaliacao-em-fisioterapia,23,http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e,give massages,wrong
+x0489,metodologias-de-avaliacao-em-fisioterapia,23,http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44,massage theory,borderline
+x0246,metodologias-de-avaliacao-em-fisioterapia,23,http://data.europa.eu/esco/skill/95992467-644f-4178-97ad-b0e50a8ab084,therapeutic massage,borderline
+x0094,metodologias-de-avaliacao-em-fisioterapia,23,http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8,massage types,right
+x0220,metodologias-de-avaliacao-em-fisioterapia,23,http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb,shiatsu,borderline
+x0573,metodologias-de-avaliacao-em-fisioterapia,23,http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26,apply massage therapy,wrong
+x0609,metodologias-de-avaliacao-em-fisioterapia,24,http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e,give massages,borderline
+x0505,metodologias-de-avaliacao-em-fisioterapia,24,http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44,massage theory,right
+x0498,metodologias-de-avaliacao-em-fisioterapia,24,http://data.europa.eu/esco/skill/95992467-644f-4178-97ad-b0e50a8ab084,therapeutic massage,right
+x0189,metodologias-de-avaliacao-em-fisioterapia,24,http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26,apply massage therapy,borderline
+x0314,metodologias-de-avaliacao-em-fisioterapia,24,http://data.europa.eu/esco/skill/f99965f2-63ef-45ad-9060-1377fb9627f8,manual lymphatic drainage massage,borderline
+x0076,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef,musculoskeletal anatomy,right
+x0542,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/20b6a6ff-4c28-4eac-9fd5-8ea24b8c7cb9,provide osteopathic diagnosis,wrong
+x0738,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/5ca788c2-dca7-44d3-bb54-7a706ae3e837,identify parts requested by customers,wrong
+x0632,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/7f78b76d-cfc6-4655-8dbb-c14a0203755b,measure the human body for wearing apparel,wrong
+x0718,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/9ec4252d-cbe8-4134-88fa-549dee1883f3,human anatomy,right
+x0298,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/c672c8e0-92f3-4018-a5e2-4a72f7109a8f,conduct chiropractic examination,borderline
+x0196,metodologias-de-avaliacao-em-fisioterapia,25,http://data.europa.eu/esco/skill/e286eddc-75e5-4ae3-966b-ec89c1c046ba,anatomy of animals,wrong
+x0484,metodologias-de-avaliacao-em-fisioterapia,26,http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e,give massages,right
+x0289,metodologias-de-avaliacao-em-fisioterapia,26,http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44,massage theory,right
+x0554,metodologias-de-avaliacao-em-fisioterapia,26,http://data.europa.eu/esco/skill/95992467-644f-4178-97ad-b0e50a8ab084,therapeutic massage,right
+x0711,metodologias-de-avaliacao-em-fisioterapia,26,http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8,massage types,right
+x0022,metodologias-de-avaliacao-em-fisioterapia,26,http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb,shiatsu,borderline
+x0724,metodologias-de-avaliacao-em-fisioterapia,26,http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26,apply massage therapy,right
+x0281,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/24513b22-fed9-4f28-9c37-8b4d198b42b6,recognize cytologic abnormalities,wrong
+x0248,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/30281a0e-a82a-4d13-bd74-4b0fd9964e02,radiology,wrong
+x0238,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/4db7e244-5360-4ba1-9470-96c1b1b924d8,somatic integrated modalities,borderline
+x0221,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4,contraindications,right
+x0082,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/76395873-7fe2-4f9a-b4b6-9932f8cbd0b4,follow clinical guidelines,borderline
+x0751,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/8f394713-08f9-4c2d-bb91-f5cbed29ba62,interpret prescriptions,wrong
+x0177,metodologias-de-avaliacao-em-fisioterapia,27,http://data.europa.eu/esco/skill/ef69c0d3-0203-4de5-848f-9329c7fe8440,write prescriptions for medication in dentistry,wrong
+x0112,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b,give shiatsu massages,borderline
+x0296,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e,give massages,borderline
+x0630,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44,massage theory,right
+x0203,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/95992467-644f-4178-97ad-b0e50a8ab084,therapeutic massage,right
+x0165,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8,massage types,right
+x0173,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb,shiatsu,borderline
+x0583,metodologias-de-avaliacao-em-fisioterapia,28,http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26,apply massage therapy,borderline
+x0113,quimica-de-materiais-agro-florestais,0,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0194,quimica-de-materiais-agro-florestais,0,http://data.europa.eu/esco/skill/297259c4-7f91-455b-bf24-1ce7f9d4cc63,teach chemistry,wrong
+x0594,quimica-de-materiais-agro-florestais,0,http://data.europa.eu/esco/skill/44e2906f-48f2-48ee-88f8-351ecdb53f18,manipulate wood,wrong
+x0482,quimica-de-materiais-agro-florestais,0,http://data.europa.eu/esco/skill/4646bd22-2067-42d0-a02e-e20ef771b4da,advise on timber-based products,wrong
+x0541,quimica-de-materiais-agro-florestais,0,http://data.europa.eu/esco/skill/c9026b8f-7c5c-44b4-9e59-ae1e72fb29c0,wood products,wrong
+x0136,quimica-de-materiais-agro-florestais,0,http://data.europa.eu/esco/skill/cf2005ee-c788-4283-81d9-b443dfdf2c2e,types of wood,wrong
+x0500,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907,teach principles of architectural design,wrong
+x0572,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/4f6e68b2-85c8-446e-a96d-b306ec7e0091,training subject expertise,wrong
+x0155,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/650f4fed-b22f-4b39-b2df-c7064fb26085,create animal structure,wrong
+x0268,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/6e8f6e7d-0194-4adf-a2d1-5ec95dfe6035,create musical structures,wrong
+x0006,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/72731261-d7b0-4e6d-bbde-5c76c85934d0,define the corporate structure,wrong
+x0678,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/9f5e899e-a53f-4b7a-a137-aade7fb18b86,architectural theory,wrong
+x0647,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/b4a2b029-bf54-4ea2-9750-65c8ad79beeb,finish shells,wrong
+x0617,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/c4272323-cce6-4535-ac71-4f6841f4f89a,organisational structure,wrong
+x0463,quimica-de-materiais-agro-florestais,1,http://data.europa.eu/esco/skill/cc9b4fbb-65f1-4c92-9229-1392d03b6e20,structure information,wrong
+x0343,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/0f9098d1-9bcd-453c-a9ec-e8b635705976,woodworking processes,borderline
+x0461,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/1536a96f-9dab-4386-85e7-29f2a2edef9e,wood moisture content,borderline
+x0206,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0383,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/2336b108-a59b-4ff0-84c4-d838b4d297bd,timber products,borderline
+x0287,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/44e2906f-48f2-48ee-88f8-351ecdb53f18,manipulate wood,wrong
+x0370,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/6044d62b-7499-4c5d-81ae-2fea443013b2,wood preservation,wrong
+x0317,quimica-de-materiais-agro-florestais,2,http://data.europa.eu/esco/skill/c9026b8f-7c5c-44b4-9e59-ae1e72fb29c0,wood products,borderline
+x0192,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/072f35a1-98e7-4a6c-9a19-474ace5644da,cultivate crops for biomass,wrong
+x0631,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/1b718a43-4295-44cc-9530-78323bbeb663,lab scale fermentation,wrong
+x0413,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/609d6bb4-db16-4578-87fc-57b11a701cc2,bioeconomy,right
+x0261,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/63e21f22-0aa9-4337-87e4-46e8008f1524,adapt to new design materials,wrong
+x0272,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/929a997b-d56c-4383-b36d-6de9fa0e1721,work with chemicals,wrong
+x0360,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/a886afe5-6a20-40ac-b660-562d46f94d9e,develop advanced materials,borderline
+x0614,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/da896663-08b3-409d-aa3d-31f39a8e8d2b,perform a feasibility study on biomass systems,wrong
+x0108,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/f8413360-6114-40de-a276-c59b764b9913,renewable energy,right
+x0457,quimica-de-materiais-agro-florestais,3,http://data.europa.eu/esco/skill/fc0ea6f4-8182-4127-a92b-fd53be15ec30,develop biocatalytic processes,borderline
+x0439,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/0f9098d1-9bcd-453c-a9ec-e8b635705976,woodworking processes,wrong
+x0394,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0275,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/5f5e9350-1d13-4391-b9e1-07f6b2047fc5,e-learning,wrong
+x0277,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/608a5d9d-0007-4797-bd51-361e3aa51a48,paper production processes,right
+x0474,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/6c80d53c-d8c9-41fe-998f-091fca208834,learning management systems,wrong
+x0121,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403,treat wood,wrong
+x0406,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/8a6394d1-f44f-4b0d-81d5-7201fc025ba8,develop e-learning plan,wrong
+x0131,quimica-de-materiais-agro-florestais,4,http://data.europa.eu/esco/skill/cde9911c-f92e-4de1-811f-336e177ac4ce,chemistry,right
+x0258,quimica-de-materiais-agro-florestais,5,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0078,quimica-de-materiais-agro-florestais,5,http://data.europa.eu/esco/skill/2336b108-a59b-4ff0-84c4-d838b4d297bd,timber products,wrong
+x0065,quimica-de-materiais-agro-florestais,5,http://data.europa.eu/esco/skill/44e2906f-48f2-48ee-88f8-351ecdb53f18,manipulate wood,wrong
+x0191,quimica-de-materiais-agro-florestais,5,http://data.europa.eu/esco/skill/6044d62b-7499-4c5d-81ae-2fea443013b2,wood preservation,wrong
+x0437,quimica-de-materiais-agro-florestais,5,http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403,treat wood,wrong
+x0679,quimica-de-materiais-agro-florestais,5,http://data.europa.eu/esco/skill/c9026b8f-7c5c-44b4-9e59-ae1e72fb29c0,wood products,wrong
+x0642,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/1536a96f-9dab-4386-85e7-29f2a2edef9e,wood moisture content,wrong
+x0024,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0267,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/44e2906f-48f2-48ee-88f8-351ecdb53f18,manipulate wood,wrong
+x0598,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/4c1ff5b1-fec0-4e07-a313-ec3df804a687,inspect wood materials,wrong
+x0604,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403,treat wood,wrong
+x0045,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/c9026b8f-7c5c-44b4-9e59-ae1e72fb29c0,wood products,wrong
+x0662,quimica-de-materiais-agro-florestais,6,http://data.europa.eu/esco/skill/cf2005ee-c788-4283-81d9-b443dfdf2c2e,types of wood,wrong
+x0338,quimica-de-materiais-agro-florestais,7,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0710,quimica-de-materiais-agro-florestais,7,http://data.europa.eu/esco/skill/2336b108-a59b-4ff0-84c4-d838b4d297bd,timber products,wrong
+x0368,quimica-de-materiais-agro-florestais,7,http://data.europa.eu/esco/skill/44e2906f-48f2-48ee-88f8-351ecdb53f18,manipulate wood,wrong
+x0159,quimica-de-materiais-agro-florestais,7,http://data.europa.eu/esco/skill/6044d62b-7499-4c5d-81ae-2fea443013b2,wood preservation,wrong
+x0254,quimica-de-materiais-agro-florestais,7,http://data.europa.eu/esco/skill/815d1585-1706-4d01-b178-535df35bf403,treat wood,wrong
+x0593,quimica-de-materiais-agro-florestais,7,http://data.europa.eu/esco/skill/c9026b8f-7c5c-44b4-9e59-ae1e72fb29c0,wood products,wrong
+x0742,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339,information structure,wrong
+x0610,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,right
+x0359,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/1a6d5cbc-74e5-444c-8fb7-00cd7daf245e,solid-state chemistry,wrong
+x0549,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/37f621a7-8346-472a-b6fd-a226751a27d8,organic chemistry,right
+x0454,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/72731261-d7b0-4e6d-bbde-5c76c85934d0,define the corporate structure,wrong
+x0634,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/870ac739-6eb1-42ed-8c3e-82af7c9e71d0,polymer chemistry,borderline
+x0607,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/cde9911c-f92e-4de1-811f-336e177ac4ce,chemistry,right
+x0037,quimica-de-materiais-agro-florestais,8,http://data.europa.eu/esco/skill/fb8464e3-949e-4cc0-b50b-be7cf9c3e250,basic chemicals,wrong
+x0097,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/254951ed-59f2-4d04-8236-eed23110187c,grade pulp,borderline
+x0507,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/2feb46a1-a654-4ec0-bb69-19540fc35bda,concentrate pulp slurry,wrong
+x0293,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095,paper chemistry,right
+x0483,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/56b27c76-c9b6-4e4e-9927-3f6931834c0b,feed pulp mixing vat,wrong
+x0694,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/608a5d9d-0007-4797-bd51-361e3aa51a48,paper production processes,right
+x0494,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/8e54b014-4f36-4859-8584-0020919dc6a8,operate digester machine,wrong
+x0306,quimica-de-materiais-agro-florestais,9,http://data.europa.eu/esco/skill/dc2a04ca-61b6-4e37-a8b1-ff9f6f208c49,types of pulp,borderline
+x0582,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,production processes,borderline
+x0091,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/561a6713-1a87-4a60-8de8-9818eb16f453,post-process of food,wrong
+x0720,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/608a5d9d-0007-4797-bd51-361e3aa51a48,paper production processes,right
+x0544,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/77558a0f-5e48-44bb-80d2-6380592080de,develop food production processes,wrong
+x0365,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/7976294b-215b-4310-a53f-5b0b5ee23d16,fermentation processes of food,wrong
+x0310,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/8bbb4eda-7964-4d30-8cbf-2742efbec484,starch production processes,wrong
+x0390,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/ad6df7dc-b78a-413f-a10d-da929d7a9225,manufacture prepared meals,wrong
+x0655,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/e14472b6-6b74-4289-9aa4-903abf58b4f7,prepare pasta,wrong
+x0187,quimica-de-materiais-agro-florestais,10,http://data.europa.eu/esco/skill/f3c3e51d-f4dc-49a8-8725-2a2d3160446e,processes of foods and beverages manufacturing,wrong
+x0615,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/16cd7594-f518-45db-bd9a-9cf2b5a59691,chemistry of wood,borderline
+x0127,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/254951ed-59f2-4d04-8236-eed23110187c,grade pulp,borderline
+x0559,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/2feb46a1-a654-4ec0-bb69-19540fc35bda,concentrate pulp slurry,wrong
+x0458,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095,paper chemistry,right
+x0161,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/608a5d9d-0007-4797-bd51-361e3aa51a48,paper production processes,right
+x0100,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/8e54b014-4f36-4859-8584-0020919dc6a8,operate digester machine,borderline
+x0429,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/92f73327-7606-4046-8aa8-4b447e35f142,wash fibres,borderline
+x0185,quimica-de-materiais-agro-florestais,11,http://data.europa.eu/esco/skill/dc2a04ca-61b6-4e37-a8b1-ff9f6f208c49,types of pulp,borderline
+x0361,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/24603607-640c-41a9-93a1-d2420399d55c,sulphur recovery processes,wrong
+x0523,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/2feb46a1-a654-4ec0-bb69-19540fc35bda,concentrate pulp slurry,wrong
+x0331,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/4f012a77-a344-467f-9f54-70f48e090095,paper chemistry,right
+x0119,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/8e54b014-4f36-4859-8584-0020919dc6a8,operate digester machine,borderline
+x0761,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/b4193ea3-548c-4e2b-a4e9-27a59632b04c,fertiliser catalysts,wrong
+x0089,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/ca484f72-3ae0-4670-97d8-5aa2d456155a,sour gas sweetening processes,wrong
+x0026,quimica-de-materiais-agro-florestais,12,http://data.europa.eu/esco/skill/dc2a04ca-61b6-4e37-a8b1-ff9f6f208c49,types of pulp,borderline
+x0693,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/27fea4a5-b07e-4fd0-a46a-45cd45e154fe,tend bleacher,borderline
+x0327,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/51f3b50a-3b51-4259-98e7-c17f527ad494,types of bleach,right
+x0199,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/63bd12f5-d580-415c-9137-8e58008398e7,textile chemistry,wrong
+x0597,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/dbc20527-0852-4dde-a2e9-d25d8356115f,dye hair,wrong
+x0004,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/e3c4e9f9-f25a-4859-ab95-266fdb2dab34,leather colour chemistry,wrong
+x0397,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/e43ecf07-e89c-4a1e-8ef9-78c68b7f91e9,source colour chemicals,wrong
+x0691,quimica-de-materiais-agro-florestais,13,http://data.europa.eu/esco/skill/f7f139ba-c5c2-43ac-8d0f-78aadad910f6,bioleaching,wrong
