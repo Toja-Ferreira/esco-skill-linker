@@ -1,0 +1,75 @@
+{
+ "what": "course_lines_rerank minus EC tool, P@3 per course, final test (experiment 18), post hoc",
+ "statistic": "mean of per-course differences; exact two-sided sign-flip over 2^n patterns",
+ "smallest_possible_p": 0.03125,
+ "results": [
+  {
+   "rater": "claude-uniform",
+   "rule": "lenient",
+   "per_course": {
+    "energia-nos-edificios": 0.1149,
+    "fundamentos-do-design": 0.1481,
+    "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 0.2121,
+    "legislacao-e-administracao-urbanistica": -0.0833,
+    "metodologias-de-avaliacao-em-fisioterapia": 0.023,
+    "quimica-de-materiais-agro-florestais": 0.1905
+   },
+   "positive": 5,
+   "negative": 1,
+   "mean_of_courses": 0.1009,
+   "pooled_difference": 0.0833,
+   "p_two_sided": 0.09375
+  },
+  {
+   "rater": "claude-uniform",
+   "rule": "strict",
+   "per_course": {
+    "energia-nos-edificios": -0.0115,
+    "fundamentos-do-design": 0.037,
+    "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 0.0909,
+    "legislacao-e-administracao-urbanistica": 0.0208,
+    "metodologias-de-avaliacao-em-fisioterapia": 0.0115,
+    "quimica-de-materiais-agro-florestais": 0.2143
+   },
+   "positive": 5,
+   "negative": 1,
+   "mean_of_courses": 0.0605,
+   "pooled_difference": 0.0432,
+   "p_two_sided": 0.09375
+  },
+  {
+   "rater": "gemini-uniform",
+   "rule": "lenient",
+   "per_course": {
+    "energia-nos-edificios": 0.1034,
+    "fundamentos-do-design": 0.1111,
+    "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 0.1212,
+    "legislacao-e-administracao-urbanistica": 0.0,
+    "metodologias-de-avaliacao-em-fisioterapia": -0.0805,
+    "quimica-de-materiais-agro-florestais": 0.0952
+   },
+   "positive": 4,
+   "negative": 1,
+   "mean_of_courses": 0.0584,
+   "pooled_difference": 0.0401,
+   "p_two_sided": 0.125
+  },
+  {
+   "rater": "gemini-uniform",
+   "rule": "strict",
+   "per_course": {
+    "energia-nos-edificios": -0.046,
+    "fundamentos-do-design": 0.0,
+    "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 0.0606,
+    "legislacao-e-administracao-urbanistica": -0.0208,
+    "metodologias-de-avaliacao-em-fisioterapia": -0.1379,
+    "quimica-de-materiais-agro-florestais": 0.1905
+   },
+   "positive": 2,
+   "negative": 3,
+   "mean_of_courses": 0.0077,
+   "pooled_difference": -0.0216,
+   "p_two_sided": 0.875
+  }
+ ]
+}
